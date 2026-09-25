@@ -1,164 +1,193 @@
 # Team 6 Trivia
+
 A trivia website built with Django and MySQL.
 
-## Requirements
+---
+
+## 🐳 Quick Start (Docker — Recommended)
+
+> **Requirements:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) must be installed and running. That's it — no Python, no MySQL, nothing else needed.
+
+From the **root of the repository**, run:
+
+```bash
+docker compose up --build
+```
+
+Docker will automatically:
+1. Pull and start a MySQL 8.0 database
+2. Build the Django application image
+3. Wait for the database to be fully ready
+4. Run all database migrations
+5. Create an admin superuser
+6. Start the web server
+
+Once you see `Starting Django development server...` in the logs, the app is ready:
+
+| | URL |
+|---|---|
+| **App** | http://localhost:8000/ |
+| **Admin Panel** | http://localhost:8000/admin/ |
+
+**Admin login credentials:**
+
+| Username | Password |
+|----------|----------|
+| `admin`  | `admin`  |
+
+### Stopping the app
+
+```bash
+docker compose down
+```
+
+To also delete the database volume (full reset):
+
+```bash
+docker compose down -v
+```
+
+---
+
+## 🛠️ Development Workflow
+
+You only need to run `docker compose up --build` **once**. After that, your local files are mounted directly into the container — so saving a file is all it takes to see your changes.
+
+### Live code reloading
+
+Django's development server watches for file changes automatically. When you edit and save any `.py` file (views, models, URLs, etc.), you'll see the server restart in the terminal output within a second or two:
+
+```
+web-1  | Watching for file changes with StatReloader
+web-1  | /app/trivia/views.py changed, reloading.
+```
+
+No need to restart Docker or rebuild the image.
+
+### When you DO need to rebuild
+
+Run `docker compose up --build` again if you:
+
+| Scenario | Reason |
+|---|---|
+| Added a package to `requirements.txt` | `pip install` only runs during image build |
+| Changed `Dockerfile` or `entrypoint.sh` | Container config changed |
+
+### Running Django management commands
+
+Use `docker compose exec web` to run commands inside the already-running container:
+
+```bash
+# Create a new migration after editing models.py
+docker compose exec web python manage.py makemigrations
+
+# Apply migrations
+docker compose exec web python manage.py migrate
+
+# Open the Django shell
+docker compose exec web python manage.py shell
+```
+
+### Full reset
+
+If you want to wipe the database and start completely fresh:
+
+```bash
+docker compose down -v   # removes containers AND the database volume
+docker compose up --build
+```
+
+---
+
+## Manual Setup (without Docker)
+
+<details>
+<summary>Click to expand manual setup instructions</summary>
+
+### Requirements
 - Python 3.8+
 - MySQL 8.0
 - Git
 
----
-
-## 1. Clone the Repository
+### 1. Clone the Repository
 ```bash
 git clone <repository-url>
 cd team-6-trivia
 ```
 
----
-
-## 2. Install MySQL 8.0
-
-If MySQL is not already installed:
+### 2. Install MySQL 8.0
 
 1. Download the **MySQL Installer for Windows** from https://dev.mysql.com/downloads/installer/
    - Choose the larger `mysql-installer-community` file (~300 MB)
 2. Run the installer and select **"Server only"** as the setup type
 3. Leave the default port as **3306**
-4. When prompted, set a root password — **write it down**, you'll need it in the next step
+4. Set a root password when prompted
 
-### Add MySQL to your PATH (Windows)
-After installation, add MySQL to your system PATH so the `mysql` command works from any terminal:
+#### Add MySQL to your PATH (Windows)
 
-1. Press **Win + S** → search "Environment Variables" → click "Edit the system environment variables"
-2. Click **Environment Variables** → under "System variables" find **Path** → click **Edit**
-3. Click **New** and add: `C:\Program Files\MySQL\MySQL Server 8.0\bin`
-4. Click OK on all dialogs, then **close your current terminal and open a brand new one** (existing terminals won't pick up the change)
+1. Press **Win + S** → search "Environment Variables" → "Edit the system environment variables"
+2. Under "System variables" find **Path** → **Edit** → **New**
+3. Add: `C:\Program Files\MySQL\MySQL Server 8.0\bin`
+4. Click OK, then close and reopen your terminal
 
-Verify it works:
-```bash
-mysql --version
-```
+Verify: `mysql --version`
 
----
+### 3. Set Up the MySQL Database
 
-## 3. Set Up the MySQL Database
-
-Make sure the MySQL service is running, then run the provided setup script.
-
-### Windows (PowerShell)
-PowerShell does not support `<` input redirection. Use this instead:
+**Windows (PowerShell):**
 ```powershell
 Get-Content database\database_setup.sql | mysql -u root -p
-```
-Enter your root password when prompted.
-
-### macOS / Linux
-```bash
-mysql -u root -p < database/database_setup.sql
-```
-
-This script will:
-- Create the `trivia_game` database
-- Create a `trivia_user` account with password `Team6!`
-- Grant the user full access to the database
-
----
-
-## 4. Set Up the Backend
-
-### Navigate to the backend directory
-```bash
-cd src/backend
-```
-
-### Create a Python virtual environment
-```bash
-python -m venv DjangoEnv
-```
-
-### Activate the virtual environment
-
-**Windows:**
-```powershell
-.\DjangoEnv\Scripts\activate
 ```
 
 **macOS / Linux:**
 ```bash
-source DjangoEnv/bin/activate
+mysql -u root -p < database/database_setup.sql
 ```
 
-### Install dependencies
+This creates the `trivia_game` database and a `trivia_user` account (password: `Team6!`).
+
+### 4. Set Up the Backend
+
 ```bash
+cd src/backend
+python -m venv DjangoEnv
+
+# Windows
+.\DjangoEnv\Scripts\activate
+# macOS / Linux
+source DjangoEnv/bin/activate
+
 pip install -r requirements.txt
 ```
 
----
+### 5. Run Migrations & Create Admin
 
-## 5. Database Configuration
-
-The database settings in `src/backend/backend/settings.py` are already configured to match the setup script:
-
-| Setting  | Value        |
-|----------|--------------|
-| Database | trivia_game  |
-| User     | trivia_user  |
-| Password | Team6!       |
-| Host     | localhost    |
-| Port     | 3306         |
-
-No changes needed unless you customized the setup script.
-
----
-
-## 6. Run Django Migrations
-
-From `src/backend` with the virtual environment active:
 ```bash
 python manage.py migrate
-```
-
----
-
-## 7. Create an Admin Account
-```bash
 python manage.py createsuperuser
 ```
-Follow the prompts to set a username and password you'll remember.
 
----
-
-## 8. Run the Backend
+### 6. Run the Server
 
 ```bash
 python manage.py runserver
 ```
 
-The backend will be running at: http://127.0.0.1:8000/
+- App: http://127.0.0.1:8000/
+- Admin: http://127.0.0.1:8000/admin/
 
-The Django admin panel is available at: http://127.0.0.1:8000/admin/
+### Troubleshooting
 
----
-
-## Troubleshooting
-
-**`mysql` command not found on Windows**
-MySQL is installed but not on your PATH. Either add `C:\Program Files\MySQL\MySQL Server 8.0\bin` to your PATH (see Step 2), or prefix all `mysql` commands with the full path:
+**`mysql` command not found** — Add MySQL bin to PATH (see Step 2), or use the full path:
 ```powershell
 & "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p
 ```
 
-**`The '<' operator is reserved for future use` (PowerShell)**
-PowerShell does not support the `<` redirection operator. Use the `Get-Content | mysql` approach shown in Step 3.
-
-**`Can't connect to MySQL server` (Error 10061)**
-The MySQL service is not running. Start it from an administrator PowerShell:
+**`Can't connect to MySQL server` (Error 10061)** — Start the MySQL service:
 ```powershell
 net start MySQL80
 ```
 
-**`Access denied for user 'root'`**
-The password you entered is incorrect. If you've forgotten your root password, uninstall and reinstall MySQL cleanly — see Step 2.
+**`No module named 'mysqlclient'`** — Make sure your virtual environment is activated before running `pip install`.
 
-**`No module named 'mysqlclient'`**
-Make sure your virtual environment is activated before running `pip install -r requirements.txt`.
+</details>
