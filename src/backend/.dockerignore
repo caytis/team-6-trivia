@@ -1,0 +1,22 @@
+# Ignore the virtual environment
+DjangoEnv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Git
+.git/
+.gitignore
+
+# Docs & Meeting Logs (not needed in the image)
+docs/
+Meeting\ Logs/
+
+# IDE files
+.vscode/
+.idea/
+*.swp
