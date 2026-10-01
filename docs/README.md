@@ -99,8 +99,6 @@ docker compose up --build
 
 ---
 
----
-
 ## Playing a Quiz from the Terminal
 
 Quizzes are played through a Django management command. With the app running (`docker compose up`), open a second terminal tab in the project root and run:
@@ -154,6 +152,8 @@ docker compose exec web python manage.py play_quiz
 ```
 
 Play through the quiz you just created to confirm every question and answer behaves the way you expect.
+
+---
 
 ## Manual Setup (without Docker)
 
