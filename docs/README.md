@@ -99,6 +99,62 @@ docker compose up --build
 
 ---
 
+## Playing a Quiz from the Terminal
+
+Quizzes are played through a Django management command. With the app running (`docker compose up`), open a second terminal tab in the project root and run:
+
+```bash
+docker compose exec web python manage.py play_quiz
+```
+
+You'll be asked for your name, then shown a numbered list of available quizzes. Select one by number, then answer each question by typing the letter of your choice (A, B, C...) and pressing Enter. The correct answer is revealed immediately after each question, and your final score is shown once the quiz is complete.
+
+> **Note:** You need the app already running in order to play. If you don't want to dedicate a whole terminal window to watching logs, start Docker in detached mode instead:
+>
+> ```bash
+> docker compose up -d
+> ```
+>
+> This frees up your terminal immediately. You can then run `play_quiz` and any other command in that same window. To check the logs later, run:
+>
+> ```bash
+> docker compose logs -f web
+> ```
+
+---
+
+## Creating a Quiz
+
+Quizzes are currently created through the Django admin panel at http://localhost:8000/admin/.
+
+### 1. Create the quiz
+
+1. Go to **Trivia → Quizzes → Add Quiz**
+2. Enter a **Title** and **Description**
+3. Scroll down to the **Questions** section on the same page and enter your question text, one row per question (click **Add another Question** for more)
+4. Click **Save**
+
+### 2. Add answer choices
+
+Choices are added separately, after the quiz itself has been saved:
+
+1. Go to **Trivia → Questions**
+2. Click into a question
+3. Scroll to the **Choices** section and enter each answer option, one per row (click **Add another Choice** for more)
+4. Check **Is correct** on exactly one row, the rest should stay unchecked
+5. Click **Save**
+6. Repeat for every other question in the quiz
+
+### 3. Test it
+
+```bash
+docker compose exec web python manage.py play_quiz
+```
+
+Play through the quiz you just created to confirm every question and answer behaves the way you expect.
+
+---
+
 ## Manual Setup (without Docker)
 
 <details>
