@@ -99,6 +99,46 @@ docker compose up --build
 
 ---
 
+## 🧪 Running Tests
+
+The test suite uses Django's built-in test runner. It automatically switches to a fast in-memory SQLite database when running tests, so **no Docker or MySQL server is required**.
+
+### Option 1 — Local (recommended, no Docker needed)
+
+```powershell
+# From src/backend with the virtual environment active:
+cd src\backend
+.\DjangoEnv\Scripts\activate
+python manage.py test trivia --verbosity=2
+```
+
+### Option 2 — Inside Docker (if already running)
+
+```bash
+docker compose exec web python manage.py test trivia --verbosity=2
+```
+
+### Expected output
+
+```
+Ran 48 tests in 0.068s
+
+OK
+```
+
+### Useful flags
+
+| Command | What it does |
+|---|---|
+| `python manage.py test trivia` | Run all tests (minimal output) |
+| `python manage.py test trivia --verbosity=2` | Show each test name as it runs |
+| `python manage.py test trivia.tests.ScoreCalculatorTests` | Run one test class |
+| `python manage.py test trivia.tests.ScoreCalculatorTests.test_mixed_answers` | Run a single test |
+
+> See [`docs/sprint1_testing_plan.md`](sprint1_testing_plan.md) for the full test case descriptions and QA plan.
+
+---
+
 ## Playing a Quiz from the Terminal
 
 Quizzes are played through a Django management command. With the app running (`docker compose up`), open a second terminal tab in the project root and run:

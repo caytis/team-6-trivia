@@ -20,7 +20,7 @@ try:
 except Exception as e:
     exit(1)
 " 2>/dev/null; do
-    echo "  MySQL not ready yet — retrying in 2s..."
+    echo "  MySQL not ready yet â€” retrying in 2s..."
     sleep 2
 done
 echo "  MySQL is ready!"
@@ -33,7 +33,7 @@ echo ""
 echo "[3/4] Creating superuser (skipped if already exists)..."
 python manage.py createsuperuser --no-input 2>/dev/null \
     && echo "  Superuser created: ${DJANGO_SUPERUSER_USERNAME}" \
-    || echo "  Superuser already exists — skipping."
+    || echo "  Superuser already exists â€” skipping."
 
 echo ""
 echo "[4/4] Starting Django development server..."

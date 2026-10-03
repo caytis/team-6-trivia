@@ -1,59 +1,104 @@
-# Architecture Diagram Guide — Trivia Web App (Team 6)
+# Architecture Documentation — Trivia Web App (Team 6)
 
-## What Your Project Is
+## 1. Overview
 
-A **trivia quiz web application** where users create and play quizzes. Sprint 1 covers guest quiz creation and guest play.
+This document describes the software architecture of the **Team 6 Trivia Web Application**, a quiz creation and quiz-playing platform built with the Django web framework. The architecture follows a **3-Tier Layered** design pattern, consistent with the Shaw & Garlan categorization of software architectures, and incorporates a **Repository (Database-Centric)** pattern due to the central role of a shared relational database.
 
-**Tech stack:** Django (Python) · HTML/CSS/JS frontend · Relational DB via Django ORM · Pytest · GitHub
+**Technology Stack**
 
----
-
-## What Architecture Type to Use
-
-Based on **Slide 3 (Shaw & Garlan Categorization)** and your tech stack, the best fit is a **3-Tier (Layered) Architecture** — possibly combined with a **Repository/Database-Centric** element.
-
-| Architecture Type | Why it fits (or doesn't) |
+| Component | Technology |
 |---|---|
-| ✅ **3-Tier / Layered** | You have a clear Presentation tier (HTML/JS), Middle tier (Django views/logic), and Data tier (DB). The professor explicitly uses a video store app as the textbook 3-tier example (Slides 24–26). |
-| ✅ **Repository / Database-centric** | Your data (quizzes, questions, scores) is central; all processes read/write the same DB. |
-| ❌ Pipes & Filters | No streaming data transformation pipeline. |
-| ❌ Parallel/Client-Server | No concurrent processes or separate server nodes in Sprint 1. |
-
-> [!IMPORTANT]
-> The professor's slide 24 shows exactly this 3-tier model: **Presentation → Middle → Data**. Using this pattern directly maps to what was taught and is easiest to defend.
-
----
-
-## What to Include in the Diagram
-
-Based on the deliverables list in the Project Description and the IEEE 1016 SDD outline shown in Slide 27:
-
-### Three Tiers / Layers
-
-#### Tier 1 — Presentation (Frontend)
-- Browser (HTML/CSS/JS)
-- Quiz Creator Page
-- Quiz Player Page
-- Results Page
-
-#### Tier 2 — Middle / Application (Django Backend)
-- **Views** (request handlers for each user story)
-  - `QuizCreateView` — create quiz with questions
-  - `QuizListView` — browse by category
-  - `QuizPlayView` — serve questions with timer state
-  - `AnswerSubmitView` — evaluate answer, return correct answer
-  - `ScoreView` — compute final score & summary
-- **URLs** (routing layer)
-- **Forms** (data validation)
-- **Models** (business logic layer — the Django ORM classes)
-
-#### Tier 3 — Data (Database)
-- Relational DB (SQLite for dev / PostgreSQL for prod via Django ORM)
-- Tables: `Quiz`, `Category`, `Question`, `Choice`, `GameSession`, `PlayerAnswer`
+| Frontend | HTML, CSS, JavaScript |
+| Backend Framework | Django (Python) |
+| Data Access | Django ORM |
+| Database (Development) | SQLite |
+| Database (Production) | PostgreSQL |
+| Testing | Pytest |
+| Version Control | GitHub |
 
 ---
 
-## The Diagram (Mermaid — paste into Mermaid Live or your docs)
+## 2. Architecture Pattern
+
+The application follows a **3-Tier Layered Architecture**, organized into three distinct tiers:
+
+1. **Presentation Tier** — The browser-rendered frontend responsible for all user interaction.
+2. **Application Tier** — The Django backend responsible for business logic, request routing, data validation, and ORM-based data access.
+3. **Data Tier** — The relational database that persists all application data.
+
+This pattern maps directly to Django's MTV (Model–Template–View) structure:
+
+| Django Concept | Architectural Tier |
+|---|---|
+| Templates | Presentation Tier |
+| Views & URL Router | Application Tier |
+| Models (ORM) | Application Tier / Data Tier boundary |
+| Relational Database | Data Tier |
+
+A **Repository pattern** is also present: all application-tier components access a single shared database through the Django ORM, making the database a centralized data store for all read and write operations.
+
+---
+
+## 3. Tier Definitions
+
+### 3.1 Presentation Tier (Browser — HTML/CSS/JS)
+
+The Presentation Tier encompasses all browser-rendered pages served to the user. In Sprint 1, this includes three primary views:
+
+| Page | Responsibility |
+|---|---|
+| **Quiz Creator Page** | Allows a guest user to create a quiz with questions and answer choices. |
+| **Quiz Player Page** | Renders quiz questions one at a time; manages the countdown timer and progress bar in client-side JavaScript. |
+| **Results / Score Page** | Displays the user's final score and a per-question summary after quiz completion. |
+
+All user interactions in this tier generate HTTP requests (GET or POST) directed to the Application Tier.
+
+---
+
+### 3.2 Application Tier (Django — Python)
+
+The Application Tier contains all server-side business logic. It is composed of the following components:
+
+#### URL Router
+The URL Router (`urls.py`) maps incoming HTTP requests to the appropriate view handler. It is the single entry point for all requests arriving from the Presentation Tier.
+
+#### Views
+Each view handles a specific user story or interaction:
+
+| View | HTTP Method(s) | Responsibility |
+|---|---|---|
+| `QuizCreateView` | POST | Receives quiz form data; validates and persists a new quiz with associated questions and choices. |
+| `QuizListView` | GET | Returns a list of available quizzes, filterable by category. |
+| `QuizPlayView` | GET | Retrieves and serves quiz questions for active gameplay; initializes a `GameSession`. |
+| `AnswerSubmitView` | POST | Receives a submitted answer; evaluates correctness; records a `PlayerAnswer`; returns the correct choice. |
+| `ScoreView` | GET | Aggregates `PlayerAnswer` records for a session; computes and returns the final score and summary. |
+
+#### Forms & Validators
+Django form classes (`forms.py`) handle input validation for all data submitted from the Presentation Tier before it reaches the ORM layer. This layer enforces data integrity at the application level prior to any database interaction.
+
+#### Django ORM Models
+The ORM Models layer translates between Python objects and relational database records. All database reads and writes pass through this layer.
+
+---
+
+### 3.3 Data Tier (Relational Database via Django ORM)
+
+The Data Tier consists of the relational database managed through Django's ORM. The following tables constitute the data model for Sprint 1:
+
+| Table | Description |
+|---|---|
+| `Quiz` | Stores quiz metadata including title, description, and publish status. |
+| `Category` | Stores quiz category labels used for browsing and filtering. |
+| `Question` | Stores individual questions associated with a `Quiz`. |
+| `Choice` | Stores answer choices for each `Question`, including the correct answer flag. |
+| `GameSession` | Records a single guest play-through of a quiz, including timestamps and final score. |
+| `PlayerAnswer` | Records each answer submitted by a player during a `GameSession`. |
+
+---
+
+## 4. Architecture Diagram
+
+The following diagram depicts the complete 3-tier architecture, including component relationships and inter-tier communication flows.
 
 ```mermaid
 graph TD
@@ -108,36 +153,45 @@ graph TD
 
 ---
 
-## How to Draw It Manually (if using a tool like draw.io or Figma)
+## 5. Manual Diagram Construction (draw.io / Figma)
 
-1. **Draw three horizontal swimlane boxes** (top to bottom): Presentation, Application, Data.
-2. **Presentation box** — three rectangles for the three main pages.
-3. **Application box** — one small box for URL Router, then boxes for each View, plus Forms and ORM Models.
-4. **Data box** — database cylinder symbols for each DB table.
-5. **Arrows** — HTTP arrows from pages → URL Router; method-call arrows from Views → Models; ORM arrows from Models → DB tables.
-6. Label arrows with the type of interaction (HTTP GET, HTTP POST, SQL via ORM).
+When producing the architecture diagram in a visual design tool, use the following layout specifications:
+
+1. **Create three horizontal swimlane boxes**, stacked top to bottom, labeled: `Presentation Tier`, `Application Tier`, and `Data Tier`.
+2. **Presentation Tier** — Place three rectangles for `Quiz Creator Page`, `Quiz Player Page`, and `Results / Score Page`.
+3. **Application Tier** — Place one box for `URL Router`, individual boxes for each of the five Views, and separate boxes for `Django Forms & Validators` and `Django ORM Models`.
+4. **Data Tier** — Use database cylinder symbols for each of the six database tables.
+5. **Arrows (Presentation → Application)** — Draw labeled arrows from each page to the URL Router indicating the HTTP method(s) used (`HTTP GET`, `HTTP POST`).
+6. **Arrows (Application internal)** — Draw arrows from the URL Router to each View; draw arrows from each View through Forms/Validators to ORM Models where applicable.
+7. **Arrows (Application → Data)** — Draw arrows from the ORM Models component to each database table, labeled `SQL via ORM`.
 
 ---
 
-## Connecting It to User Stories (to justify your diagram)
+## 6. Component-to-User-Story Mapping
 
-| User Story | Which component handles it |
+The table below traces each Sprint 1 user story to the architectural components responsible for fulfilling it.
+
+| User Story | Responsible Components |
 |---|---|
-| Create a quiz | QuizCreateView + Quiz/Question/Choice tables |
-| Organize by category | Category table + QuizListView |
-| Publish quiz / share by link | QuizCreateView generates a slug/link → URL Router |
-| Play without account (guest) | QuizPlayView + GameSession (no auth required) |
-| Countdown timer & progress bar | Frontend JS (Presentation tier) |
-| Show correct answer after submit | AnswerSubmitView returns correct choice |
-| Final score + summary | ScoreView reads PlayerAnswer table |
-| Average quiz score comparison | ScoreView aggregates GameSession scores |
+| Create a quiz | `QuizCreateView`, `Django Forms & Validators`, `Quiz`, `Question`, `Choice` tables |
+| Organize quizzes by category | `QuizListView`, `Category` table |
+| Publish quiz and share by link | `QuizCreateView` (generates slug/link), `URL Router` |
+| Play a quiz without an account (guest) | `QuizPlayView`, `GameSession` table (no authentication required) |
+| Countdown timer and progress bar | Presentation Tier — client-side JavaScript |
+| Display correct answer after submission | `AnswerSubmitView` returns the correct `Choice` record |
+| Show final score and per-question summary | `ScoreView`, `PlayerAnswer` table |
+| Compare score to quiz average | `ScoreView` aggregates across `GameSession` records |
 
 ---
 
-## Tips for the Writeup
+## 7. Future Architecture Considerations
 
-- State your chosen architecture type upfront: **"We use a 3-tier layered architecture."**
-- Cite the Shaw & Garlan categorization from class (Slide 3).
-- Mention how Django's MTV (Model–Template–View) pattern maps cleanly to the three tiers.
-- Note that the **Repository pattern** is also present since all tiers access a shared central DB.
-- For backlog items (multiplayer, accounts), note these would add a **WebSocket/event layer** and an **Auth service** without changing the core 3-tier structure.
+The following planned features (currently in the product backlog) will extend the existing architecture without altering the core 3-tier structure:
+
+| Planned Feature | Architectural Impact |
+|---|---|
+| User accounts and authentication | Addition of an **Auth service** (Django `allauth` or equivalent) within the Application Tier; a `User` table in the Data Tier. |
+| Multiplayer / real-time gameplay | Addition of a **WebSocket layer** (Django Channels) alongside the existing HTTP request cycle in the Application Tier. |
+| Leaderboards | New aggregation views and queries against existing `GameSession` and `PlayerAnswer` tables. |
+
+These additions extend the architecture horizontally and vertically within the existing tiers and do not require a fundamental change in architectural pattern.

@@ -74,16 +74,30 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': os.environ.get('DB_NAME', 'trivia_game'),
-        'USER': os.environ.get('DB_USER', 'trivia_user'),
-        'PASSWORD': os.environ.get('DB_PASSWORD', 'Team6!'),
-        'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
-        'PORT': os.environ.get('DB_PORT', '3306'),
+# Use a fast in-memory SQLite database when running `manage.py test` so that
+# the test suite can run locally without Docker or a MySQL server.
+# All other commands (runserver, migrate, etc.) continue to use MySQL.
+import sys as _sys
+
+if _sys.argv[1:2] == ['test']:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': BASE_DIR / 'test_db.sqlite3',
+        }
     }
-}
+else:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.mysql',
+            'NAME': os.environ.get('DB_NAME', 'trivia_game'),
+            'USER': os.environ.get('DB_USER', 'trivia_user'),
+            'PASSWORD': os.environ.get('DB_PASSWORD', 'Team6!'),
+            'HOST': os.environ.get('DB_HOST', '127.0.0.1'),
+            'PORT': os.environ.get('DB_PORT', '3306'),
+        }
+    }
+
 
 
 # Password validation
