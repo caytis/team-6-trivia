@@ -12,8 +12,8 @@ This document describes the software architecture of the **Team 6 Trivia Web App
 | Backend Framework | Django (Python) |
 | Data Access | Django ORM |
 | Database (Development) | SQLite |
-| Database (Production) | PostgreSQL |
-| Testing | Pytest |
+| Database (Production) | MySQL 8.4 |
+| Testing | Django TestCase (unittest) |
 | Version Control | GitHub |
 
 ---
