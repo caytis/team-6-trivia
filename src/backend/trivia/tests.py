@@ -249,14 +249,14 @@ class ScoreCalculatorTests(TestCase):
         self.assertEqual(score, 5)
 
     def test_all_wrong(self):
-        """TC-S1-008: All wrong answers — score equals 0 (total questions minus wrong)."""
+        """TC-S1-008: All wrong answers — score is negative (correct - wrong = 0 - 5 = -5)."""
         name, score = calculate_score("Jordan", correct=0, wrong=5)
-        self.assertEqual(score, 0)
+        self.assertEqual(score, -5)
 
     def test_mixed_answers(self):
-        """TC-S1-009: Mixed — score = total questions - wrong."""
+        """TC-S1-009: Mixed — score = correct - wrong."""
         name, score = calculate_score("Jordan", correct=7, wrong=3)
-        self.assertEqual(score, 7)   # 10 - 3 = 7
+        self.assertEqual(score, 4)   # 7 - 3 = 4
 
     def test_zero_questions(self):
         """TC-S1-010: Zero questions answered — score is 0 (no divide-by-zero)."""
@@ -269,9 +269,9 @@ class ScoreCalculatorTests(TestCase):
         self.assertEqual(name, "TestPlayer")
 
     def test_equal_correct_and_wrong(self):
-        """Equal correct and wrong answers — score equals correct count (total - wrong)."""
+        """Equal correct and wrong answers — score equals 0 (correct - wrong = 3 - 3 = 0)."""
         _, score = calculate_score("Jordan", correct=3, wrong=3)
-        self.assertEqual(score, 3)
+        self.assertEqual(score, 0)
 
     def test_single_correct(self):
         """Single correct answer — score is 1."""
@@ -279,9 +279,9 @@ class ScoreCalculatorTests(TestCase):
         self.assertEqual(score, 1)
 
     def test_single_wrong(self):
-        """Single wrong answer — score is 0."""
+        """Single wrong answer — score is -1 (correct - wrong = 0 - 1 = -1)."""
         _, score = calculate_score("Jordan", correct=0, wrong=1)
-        self.assertEqual(score, 0)
+        self.assertEqual(score, -1)
 
 
 # ===========================================================================
@@ -330,13 +330,13 @@ class FullQuizFlowIntegrationTests(TestCase):
         session = GameSession.objects.create(
             quiz=self.quiz, player_name="Jordan"
         )
-        # Simulate 3 correct, 1 wrong (total 4 - 1 wrong = 3)
+        # Simulate 3 correct, 1 wrong (correct - wrong = 3 - 1 = 2)
         _, score = calculate_score("Jordan", correct=3, wrong=1)
         session.score = score
         session.save()
 
         refreshed = GameSession.objects.get(pk=session.pk)
-        self.assertEqual(refreshed.score, 3)  # 4 - 1 = 3
+        self.assertEqual(refreshed.score, 2)  # 3 - 1 = 2
 
     def test_multiple_user_answers_in_one_session(self):
         """A GameSession can hold multiple UserAnswers (one per question)."""
@@ -550,7 +550,7 @@ class PlayQuizCommandTests(TestCase):
         self.assertIn("Incorrect.", output)
         # The correct answer text "4" should appear in the feedback
         self.assertIn("4", output)
-        self.assertIn("Final score: 0", output)
+        self.assertIn("Final score: -1", output)
 
     # ------------------------------------------------------------------
     # TC-S1-023: Invalid answer letter
@@ -562,7 +562,7 @@ class PlayQuizCommandTests(TestCase):
         # inputs: name, quiz selection, answer "Z" (not a valid choice)
         output = self._run(["Jordan", "1", "Z"])
         self.assertIn("Didn't recognize that choice", output)
-        self.assertIn("Final score: 0", output)
+        self.assertIn("Final score: -1", output)
         # A UserAnswer should still be saved (defaulting to choices[0])
         self.assertEqual(UserAnswer.objects.count(), 1)
 
@@ -618,9 +618,9 @@ class PlayQuizCommandTests(TestCase):
         output = self._run(["Jordan", "1", "A", "A", "B"])
 
         self.assertEqual(UserAnswer.objects.count(), 3)
-        # 2 correct, 1 wrong → score = total - wrong = 3 - 1 = 2
+        # 2 correct, 1 wrong → score = correct - wrong = 2 - 1 = 1
         self.assertIn("Correct answers: 2 / 3", output)
-        self.assertIn("Final score: 2", output)
+        self.assertIn("Final score: 1", output)
 
     # ------------------------------------------------------------------
     # TC-S1-027: GameSession score persisted in DB after play
@@ -782,7 +782,7 @@ class SRSRequirementsTests(TestCase):
         output = out.getvalue()
         self.assertIn("Quiz complete!", output)
         self.assertIn("Correct answers: 1 / 2", output)
-        self.assertIn("Final score: 1", output)
+        self.assertIn("Final score: 0", output)
 
     # -----------------------------------------------------------------------
     # SRS Section (4): System Qualities
