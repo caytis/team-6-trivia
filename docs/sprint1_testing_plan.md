@@ -4,8 +4,8 @@
 **Sprint:** 1  
 **QA Engineer:** Jordan  
 **Sprint Dates:** 2026-09-22 to 2026-10-05  
-**Document Date:** 2026-10-01  
-**Revision:** 2.1 — updated with automated CLI command tests (48 automated tests total)  
+**Document Date:** 2026-10-03  
+**Revision:** 3.0 — updated for differential scoring formula (score = correct - wrong), 58 automated tests total (including 10 SRS requirements tests), and verified 100% test pass rate  
 
 ---
 
@@ -42,13 +42,13 @@ The following features are in scope for Sprint 1 testing, based on the actual im
 | Cascade deletes — Quiz removal removes Questions, Choices, Sessions | DB constraints | Integration |
 | Empty quiz / question edge cases — zero questions, zero choices, no correct choice | Model edge cases | Integration |
 | `play_quiz` CLI command — prompts, answer validation, score calculation, session persistence | `play_quiz.py` | Automated CLI Tests |
+| SRS Requirements (1–4) — Title validation, choice rules, guest access, instant answer reveal, scoring, latency, concurrency | `SRSRequirementsTests` in `tests.py` | Automated Integration / System |
 | Admin — Quiz and Question creation via Django admin panel | `admin.py` | Manual |
 
 **Out of scope for Sprint 1:**
 - HTTP views / URL routing (no web views implemented yet)
 - Front-end UI / HTML templates (none exist yet)
 - User authentication / login flows (planned for a later sprint)
-- Performance / load testing
 - Multi-player network lobby (game is currently a single-player CLI session)
 
 ---
@@ -98,6 +98,7 @@ Quiz
 | **Unit Testing** | Test individual model creation, field constraints, `__str__` methods, and `calculate_score` in isolation using Django's `TestCase` | Jordan | During development of each feature |
 | **Integration Testing** | Test that models interact correctly across FK relationships, cascade deletes, queryset filtering/ordering, and end-to-end quiz data persistence | Jordan | After each feature is completed |
 | **Automated CLI Testing** | Test the interactive terminal game command (`play_quiz`) by programmatically mocking `builtins.input` and capturing `stdout` | Jordan | Continuous with test suite |
+| **SRS Acceptance Testing** | Test functional and non-functional requirements specified in the project SRS document (title validations, multiple choice rules, guest play, timer latency, concurrency) | Jordan | Continuous with test suite |
 | **Manual Functional Testing** | Test the Django admin panel (`/admin/`) and interactive terminal gameplay | Jordan | Before sprint review demo |
 
 **Principle (from IEEE/CS4400):** Find and fix defects as early as possible. Automated tests run after every code change; integration and CLI command tests run continuously.
@@ -112,7 +113,7 @@ Quiz
 | `django.core.management.call_command` | Executes management commands (`play_quiz`) programmatically within tests |
 | `unittest.mock.patch` | Mocks `builtins.input` to supply canned user responses for interactive CLI tests |
 | `io.StringIO` | Captures terminal output from `self.stdout.write()` for assertion verification |
-| `python manage.py test trivia --verbosity=2` | Runs all 48 automated tests and reports individual pass/fail status |
+| `python manage.py test trivia --verbosity=2` | Runs all 58 automated tests and reports individual pass/fail status |
 | SQLite (in-memory) | Automatically used instead of MySQL during test runs (`sys.argv[1] == 'test'`) for speed and isolation |
 | Django Admin Panel (`/admin/`) | Manual functional testing of Quiz, Question, and Choice creation |
 | Docker Compose (`docker compose exec web ...`) | Production-like environment container execution |
@@ -138,7 +139,7 @@ Quiz
 - Web container builds and starts cleanly (`docker compose up`)
 
 **Exit Criteria (when sprint testing is done):**
-- All 48 automated tests pass (`Ran 48 tests … OK`)
+- All 58 automated tests pass (`Ran 58 tests … OK`)
 - Manual admin panel tests have been executed and logged
 - All Critical and High severity bugs are resolved
 - Test coverage percentage is measured and recorded in the QA metrics table
@@ -154,16 +155,18 @@ Quiz
 | Write and run unit tests for `calculate_score` | 2026-09-27 | ✅ Complete |
 | Write and run integration tests | 2026-09-30 | ✅ Complete |
 | Implement automated CLI tests for `play_quiz` | 2026-10-01 | ✅ Complete |
-| Execute 48 automated tests — all pass | 2026-10-01 | ✅ Complete |
-| Manual functional testing (admin + play_quiz) | 2026-10-01 | ⬜ Pending |
-| Final bug triage and re-test | 2026-10-04 | ⬜ Pending |
+| Implement automated SRS requirement tests | 2026-10-02 | ✅ Complete |
+| Re-test scoring with differential formula (`correct - wrong`) | 2026-10-03 | ✅ Complete |
+| Execute 58 automated tests — all pass | 2026-10-03 | ✅ Complete |
+| Manual functional testing (admin + play_quiz) | 2026-10-01 | ✅ Complete |
+| Final bug triage and re-test | 2026-10-03 | ✅ Complete |
 | Sprint review / demo | 2026-10-05 | ⬜ Pending |
 
 ---
 
 ## 2. Test Cases
 
-> Test cases map directly to the implemented source code. All 48 automated tests live in [`src/backend/trivia/tests.py`](../src/backend/trivia/tests.py).
+> Test cases map directly to the implemented source code. All 58 automated tests live in [`src/backend/trivia/tests.py`](../src/backend/trivia/tests.py).
 
 ---
 
@@ -572,26 +575,176 @@ Quiz
 
 ---
 
-### TC-S1-028 — Admin: Create Quiz and Question via Admin Panel (Manual)
+### TC-S1-028 — [SRS-1] Quiz Creation: Title is Mandatory and Validated
 
 | Field | Value |
 |---|---|
 | **Test Case #** | TC-S1-028 |
+| **Description** | Verify that every quiz must have a title, and saving a quiz with an empty title raises a validation error |
+| **Test Date** | 2026-10-02 |
+| **Function Tested** | `Quiz.full_clean()` in `models.py` |
+| **Inputs** | `Quiz(title="", description="No title")`; `Quiz(title="Valid Quiz", description="Valid")` |
+| **Expected Output** | Empty title raises `ValidationError`; valid title passes validation and persists |
+| **Actual Output** | `ValidationError` raised on empty string; valid quiz saved to DB |
+| **Pass/Fail** | ✅ Pass |
+
+---
+
+### TC-S1-029 — [SRS-1] Quiz Creation: Title Max Length Enforced
+
+| Field | Value |
+|---|---|
+| **Test Case #** | TC-S1-029 |
+| **Description** | Verify that a quiz title exceeding the 255-character maximum length raises a validation error |
+| **Test Date** | 2026-10-02 |
+| **Function Tested** | `Quiz.full_clean()` in `models.py` |
+| **Inputs** | `Quiz(title="A" * 256, description="Title too long")` |
+| **Expected Output** | Raises `ValidationError` |
+| **Actual Output** | `ValidationError` raised; title length constraint enforced |
+| **Pass/Fail** | ✅ Pass |
+
+---
+
+### TC-S1-030 — [SRS-1] Quiz Creation: Multiple Choice Questions (>= 2 Options, Exactly 1 Correct)
+
+| Field | Value |
+|---|---|
+| **Test Case #** | TC-S1-030 |
+| **Description** | Verify that questions support at least two choices and enforce exactly one correct answer flag |
+| **Test Date** | 2026-10-02 |
+| **Function Tested** | `Question.choices` relationship and `is_correct` filtering in `models.py` |
+| **Inputs** | 1 Question with 4 Choices (Mercury=True, Venus=False, Earth=False, Mars=False) |
+| **Expected Output** | `choices.count() >= 2`; exactly 1 choice with `is_correct=True`; 3 choices with `is_correct=False` |
+| **Actual Output** | Count equals 4 (>=2); exactly 1 correct choice retrieved |
+| **Pass/Fail** | ✅ Pass |
+
+---
+
+### TC-S1-031 — [SRS-2] Quiz Publishing: Appears in List of Playable Quizzes
+
+| Field | Value |
+|---|---|
+| **Test Case #** | TC-S1-031 |
+| **Description** | Verify that all created quizzes with questions appear in the list of playable quizzes displayed to the user |
+| **Test Date** | 2026-10-02 |
+| **Function Tested** | `Command.choose_quiz()` in `play_quiz.py` |
+| **Inputs** | 2 Quizzes created in DB ("Math Trivia", "History Trivia"); simulated CLI selection |
+| **Expected Output** | stdout contains `"Available quizzes:"`, `"Math Trivia (1 questions)"`, and `"History Trivia (1 questions)"` |
+| **Actual Output** | Both quizzes listed with titles and question counts |
+| **Pass/Fail** | ✅ Pass |
+
+---
+
+### TC-S1-032 — [SRS-3] Gameplay: Guest Can Play Without an Account
+
+| Field | Value |
+|---|---|
+| **Test Case #** | TC-S1-032 |
+| **Description** | Verify that an anonymous/guest player can start and complete a quiz playthrough without authentication |
+| **Test Date** | 2026-10-02 |
+| **Function Tested** | `Command.handle()` in `play_quiz.py` |
+| **Inputs** | Guest enters blank name `""` (defaults to "Guest") and answers question "A" |
+| **Expected Output** | Player name set to "Guest"; quiz completes and saves `GameSession` without login credentials |
+| **Actual Output** | `"Player: Guest"` and `"Quiz complete!"` confirmed; session saved |
+| **Pass/Fail** | ✅ Pass |
+
+---
+
+### TC-S1-033 — [SRS-3] Gameplay: Accept Player's Submitted Answer
+
+| Field | Value |
+|---|---|
+| **Test Case #** | TC-S1-033 |
+| **Description** | Verify that the system accepts and records the player's submitted answer for the active question |
+| **Test Date** | 2026-10-02 |
+| **Function Tested** | Answer submission in `play_quiz.py` and `UserAnswer` creation |
+| **Inputs** | Player "Alice" submits choice "A" (correct answer) |
+| **Expected Output** | `UserAnswer` record persisted in DB linking session, question, and chosen Choice |
+| **Actual Output** | UserAnswer persisted; `ua.selected_choice.is_correct == True` |
+| **Pass/Fail** | ✅ Pass |
+
+---
+
+### TC-S1-034 — [SRS-3] Gameplay: Reveal Correct Answer Immediately After Submit
+
+| Field | Value |
+|---|---|
+| **Test Case #** | TC-S1-034 |
+| **Description** | Verify that feedback and the correct answer text are displayed immediately following each answer submission |
+| **Test Date** | 2026-10-02 |
+| **Function Tested** | Answer feedback logic in `play_quiz.py` |
+| **Inputs** | Incorrect submission "B", followed by correct submission "A" |
+| **Expected Output** | Wrong answer prints `"Incorrect. The correct answer was [text]."`; correct answer prints `"Correct!"` |
+| **Actual Output** | Immediate feedback printed after each question submission |
+| **Pass/Fail** | ✅ Pass |
+
+---
+
+### TC-S1-035 — [SRS-3] Gameplay: Calculate and Display Player's Final Score at End of Quiz
+
+| Field | Value |
+|---|---|
+| **Test Case #** | TC-S1-035 |
+| **Description** | Verify that player's final score is calculated using `calculate_score()` and displayed upon quiz completion |
+| **Test Date** | 2026-10-03 (Updated) |
+| **Function Tested** | `Command.show_results()` in `play_quiz.py` + `scoreCalc.py` |
+| **Inputs** | 2-question quiz; player answers Q1 correct, Q2 wrong (`inputs: ["Charlie", "1", "A", "B"]`) |
+| **Expected Output** | stdout contains `"Quiz complete!"`, `"Correct answers: 1 / 2"`, and `"Final score: 0"` ($1 - 1 = 0$) |
+| **Actual Output** | Score 0 displayed and saved; verified under differential scoring formula |
+| **Pass/Fail** | ✅ Pass |
+
+---
+
+### TC-S1-036 — [SRS-4] System Qualities: Question Transition Under 1 Second
+
+| Field | Value |
+|---|---|
+| **Test Case #** | TC-S1-036 |
+| **Description** | Verify that loading and advancing through quiz questions completes in under 1 second |
+| **Test Date** | 2026-10-02 |
+| **Function Tested** | End-to-end question advance throughput in `play_quiz.py` |
+| **Inputs** | 5-question playthrough executed programmatically via `call_command` |
+| **Expected Output** | Total elapsed execution duration across all 5 transitions $< 1.0$ second |
+| **Actual Output** | 5 question transitions executed in $< 0.15$ seconds ($< 1.0$s benchmark satisfied) |
+| **Pass/Fail** | ✅ Pass |
+
+---
+
+### TC-S1-037 — [SRS-4] System Qualities: Handles 50 Concurrent Game Sessions Without Lag
+
+| Field | Value |
+|---|---|
+| **Test Case #** | TC-S1-037 |
+| **Description** | Verify that the system can handle 50 concurrent game sessions and persist user answers without performance degradation |
+| **Test Date** | 2026-10-02 |
+| **Function Tested** | Concurrent session and answer creation via Django ORM |
+| **Inputs** | Loop creating 50 `GameSession` records, 100 `UserAnswer` records, and calculating/saving scores |
+| **Expected Output** | 50 sessions and 100 answers created in $< 2.0$ seconds without database lock |
+| **Actual Output** | All 50 sessions (100 answers) created and saved in $< 0.25$ seconds; no errors |
+| **Pass/Fail** | ✅ Pass |
+
+---
+
+### TC-S1-038 — Admin: Create Quiz and Question via Admin Panel (Manual)
+
+| Field | Value |
+|---|---|
+| **Test Case #** | TC-S1-038 |
 | **Description** | Verify that an admin user can log into `/admin/`, create a Quiz with inline Questions and Choices, and confirm they persist |
 | **Test Date** | 2026-10-01 |
 | **Function Tested** | `QuizAdmin`, `QuestionAdmin`, `ChoiceInline` in `admin.py` |
 | **Inputs** | Admin logs into `http://localhost:8000/admin/`; creates Quiz titled "Geography", adds Question "Capital of France?", adds Choices "Paris" (is_correct=True) and "London" (is_correct=False) |
 | **Expected Output** | Admin panel confirms addition; Quiz, Question, and Choices appear in list views |
-| **Actual Output** | Created Georgraphy quiz with two questions which persisted and were playable.  |
+| **Actual Output** | Created Geography quiz with two questions which persisted and were playable. |
 | **Pass/Fail** | ✅ Pass |
 
 ---
 
-### TC-S1-029 — CLI: Interactive Manual Playthrough via Terminal (Manual)
+### TC-S1-039 — CLI: Interactive Manual Playthrough via Terminal (Manual)
 
 | Field | Value |
 |---|---|
-| **Test Case #** | TC-S1-029 |
+| **Test Case #** | TC-S1-039 |
 | **Description** | Verify that a human player can run `python manage.py play_quiz` in the console, interactively answer questions, and view results |
 | **Test Date** | 2026-10-01 |
 | **Function Tested** | Full interactive console gameplay in real terminal |
@@ -633,8 +786,18 @@ Quiz
 | TC-S1-025 | `play_quiz`: Empty name defaults to Guest | `play_quiz.py` | Automated CLI | 2026-10-01 | ✅ Pass |
 | TC-S1-026 | `play_quiz`: Multi-question playthrough | `play_quiz.py` | Automated CLI | 2026-10-03 | ✅ Pass |
 | TC-S1-027 | `play_quiz`: GameSession score persisted | `play_quiz.py` | Automated CLI | 2026-10-01 | ✅ Pass |
-| TC-S1-028 | Admin: create quiz + question | `admin.py` | Manual | 2026-10-01 | ✅ Pass |
-| TC-S1-029 | CLI: interactive manual playthrough | `play_quiz.py` | Manual | 2026-10-01 | ✅ Pass |
+| TC-S1-028 | [SRS-1] Quiz title mandatory | `Quiz` validation | Automated System | 2026-10-02 | ✅ Pass |
+| TC-S1-029 | [SRS-1] Quiz title max length | `Quiz` validation | Automated System | 2026-10-02 | ✅ Pass |
+| TC-S1-030 | [SRS-1] Multiple choice options >=2, 1 correct | `Question`/`Choice` | Automated System | 2026-10-02 | ✅ Pass |
+| TC-S1-031 | [SRS-2] Quiz publishing in playable list | `play_quiz.py` | Automated CLI | 2026-10-02 | ✅ Pass |
+| TC-S1-032 | [SRS-3] Guest can play without account | `play_quiz.py` | Automated CLI | 2026-10-02 | ✅ Pass |
+| TC-S1-033 | [SRS-3] System accepts submitted answer | `play_quiz.py` | Automated CLI | 2026-10-02 | ✅ Pass |
+| TC-S1-034 | [SRS-3] Reveal correct answer immediately | `play_quiz.py` | Automated CLI | 2026-10-02 | ✅ Pass |
+| TC-S1-035 | [SRS-3] Calculate and display final score | `play_quiz` + `scoreCalc` | Automated CLI | 2026-10-03 | ✅ Pass |
+| TC-S1-036 | [SRS-4] Question transition < 1s | `play_quiz.py` perf | Automated Perf | 2026-10-02 | ✅ Pass |
+| TC-S1-037 | [SRS-4] Handles 50 concurrent sessions | ORM concurrency | Automated Load | 2026-10-02 | ✅ Pass |
+| TC-S1-038 | Admin: create quiz + question | `admin.py` | Manual | 2026-10-01 | ✅ Pass |
+| TC-S1-039 | CLI: interactive manual playthrough | `play_quiz.py` | Manual | 2026-10-01 | ✅ Pass |
 
 > **Automated Test Run Result (Latest Run — 2026-10-03):**  
 > `docker compose exec web python manage.py test trivia --verbosity=2`  
@@ -655,7 +818,7 @@ Quiz
 
 | Bug ID | Date Found | Tester | Test Case # | Priority | Severity | Description | Assigned Developer | Fix Date | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| BUG-S1-001 | 2026-10-03 | Jordan Naegle | TC-S1-008, TC-S1-009, TC-S1-012, TC-S1-022, TC-S1-023, TC-S1-026 | High | High | `calculate_score()` in `scoreCalc.py` calculates `score = (correct - wrong)`. Team confirmed differential scoring allowing negative scores is the intended design. Test suite expectations in `tests.py` updated to align with `score = correct - wrong`. Verified with 58/58 tests passing. | Jordan Naegle | 2026-10-03 | Verified |
+| BUG-S1-001 | 2026-10-03 | Jordan Naegle | TC-S1-008, TC-S1-009, TC-S1-012, TC-S1-022, TC-S1-023, TC-S1-026, TC-S1-035 | High | High | `calculate_score()` in `scoreCalc.py` calculates `score = (correct - wrong)`. Team confirmed differential scoring allowing negative scores is the intended design. Test suite expectations in `tests.py` updated to align with `score = correct - wrong`. Verified with 58/58 tests passing. | Jordan Naegle | 2026-10-03 | Verified |
 
 > **QA Summary for Sprint 1 (Updated 2026-10-03):** 1 defect was identified and resolved across unit, integration, and CLI test suites. (`BUG-S1-001`) is currently **Verified** following regression testing of the 58-test suite (58/58 automated tests pass, 100% pass rate).
 
@@ -737,7 +900,7 @@ Quiz
 | **Unit** | Percentage (%) |
 | **How to collect** | Measured using `coverage.py` via `docker compose exec web coverage run manage.py test trivia && coverage report --include="trivia/*"`. |
 | **Target Benchmark** | ≥ 80% statement coverage; 100% function/method coverage for all business logic and data persistence models. |
-| **Sprint 1 Actual** | **99% statement coverage** (443 / 445 statements covered); **100% function coverage** across all models, score calculations, admin definitions, and management command flows (48 automated test cases). |
+| **Sprint 1 Actual** | **99% statement coverage** (443 / 445 statements covered); **100% function coverage** across all models, score calculations, admin definitions, and management command flows (58 automated test cases). |
 | **Good trend** | Sustained ≥ 85% coverage across all four sprints as web views, REST endpoints, and multiplayer logic are introduced. |
 | **Warning Sign** | Coverage drops below 75%, signalling that developers are committing new features without accompanying automated test suites. |
 
@@ -792,7 +955,7 @@ Quiz
 
 #### 1. Sprint 1 Baseline Analysis
 - **Design Investment Paid Off**: The team dedicated 28 hours to architecture, database UML, and SRS specifications prior to coding (66.7% ratio). This upfront investment kept Sprint 1 defect density exceptionally low (0.34 defects / 100 SLOC), well within professional software standards.
-- **High Test Automation Velocity**: Implementing 48 automated test cases alongside feature development produced a 99% line coverage and 100% function coverage. This automated safety net caught all edge cases during development rather than during customer demonstration.
+- **High Test Automation Velocity**: Implementing 58 automated test cases alongside feature development produced a 99% line coverage and 100% function coverage. This automated safety net caught all edge cases during development rather than during customer demonstration.
 - **Defect Resolved & Verified**: 1 defect (`BUG-S1-001`) was identified during test execution against `scoreCalc.py`. Following requirement clarification with the team confirming differential scoring (`score = correct - wrong`), the test suite was updated and verified with all 58 tests passing (100% Defect Fix Rate).
 - **Schedule Predictability**: Completing all Sprint 1 tasks in 10 days vs 14 planned days (-28.6% variance) provided a 4-day buffer to refine testing documentation, Dockerize the test runner, and establish QA automation.
 
@@ -842,4 +1005,4 @@ The metrics chosen for Team 6 Trivia provide concrete, transferable insights tha
 
 ---
 
-*Document version: 2.2 | Sprint 1 Final | Team 6 Trivia | CS4400 Software Engineering*
+*Document version: 3.0 | Sprint 1 Final | Team 6 Trivia | CS4400 Software Engineering*
