@@ -1,0 +1,85 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team 6 Trivia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-text)]">
+
+    <nav class="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-[var(--color-accent)]">
+                Team 6 Trivia
+            </a>
+
+            <div class="flex gap-6">
+                <a href="index.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Home
+                </a>
+                <a href="quiz.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Play
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1">
+        <section class="max-w-6xl mx-auto px-6 py-24 text-center">
+            <p class="text-[var(--color-accent)] font-semibold uppercase tracking-widest mb-4">
+                Challenge Yourself
+            </p>
+
+            <h1 class="text-4xl md:text-6xl font-bold mb-6">
+                Think you know it all?
+            </h1>
+
+            <p class="text-lg md:text-xl text-[var(--color-text-muted)] max-w-2xl mx-auto mb-10">
+                Test your knowledge, answer trivia questions, create trivia games, and see how much you know!
+            </p>
+
+            <a href="quiz.html"
+               class="inline-block bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-button-text)] font-semibold px-8 py-4 rounded-xl transition">
+                Start Playing
+            </a>
+        </section>
+
+        <section class="max-w-6xl mx-auto px-6 pb-20">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-8">
+                    <div class="text-3xl mb-4">🧠</div>
+                    <h2 class="text-xl font-bold mb-3">Test Your Knowledge</h2>
+                    <p class="text-[var(--color-text-muted)]">
+                        Challenge yourself with trivia questions across different topics.
+                    </p>
+                </div>
+
+                <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-8">
+                    <div class="text-3xl mb-4">🎯</div>
+                    <h2 class="text-xl font-bold mb-3">Create Trivia Games</h2>
+                    <p class="text-[var(--color-text-muted)]">
+                        Make your own trivia games and choose the questions you want to ask.
+                    </p>
+                </div>
+
+                <div class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-8">
+                    <div class="text-3xl mb-4">🏆</div>
+                    <h2 class="text-xl font-bold mb-3">Track Your Score</h2>
+                    <p class="text-[var(--color-text-muted)]">
+                        See how well you perform and keep improving your trivia knowledge.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-[var(--color-border)] py-6 text-center text-[var(--color-text-muted)]">
+        Team 6 Trivia
+    </footer>
+
+</body>
+</html>
+```

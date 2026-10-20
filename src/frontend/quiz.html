@@ -1,0 +1,94 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Trivia | Team 6 Trivia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-text)]">
+
+    <nav class="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-[var(--color-accent)]">
+                Team 6 Trivia
+            </a>
+
+            <div class="flex gap-6">
+                <a href="index.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Home
+                </a>
+                <a href="quiz.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Play
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 w-full max-w-3xl mx-auto px-6 py-12">
+        <a href="index.html"
+           class="inline-flex items-center gap-2 text-[var(--color-text-muted)] hover:text-[var(--color-accent)] mb-8 transition">
+            ← Back to Home
+        </a>
+
+        <div class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold mb-3">Trivia Quiz</h1>
+            <p class="text-[var(--color-text-muted)]">
+                Choose the correct answer to the question below.
+            </p>
+        </div>
+
+        <section class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 md:p-8">
+            <div class="flex justify-between items-center mb-3">
+                <span class="text-sm font-medium">Question 1 of 10</span>
+                <span class="text-sm font-medium text-[var(--color-accent)]">10%</span>
+            </div>
+
+            <div class="w-full h-2 bg-[var(--color-progress-track)] rounded-full overflow-hidden mb-8">
+                <div class="h-full w-[10%] bg-[var(--color-primary)] rounded-full"></div>
+            </div>
+
+            <h2 class="text-xl md:text-2xl font-semibold mb-6">
+                Which planet is the largest in our solar system?
+            </h2>
+
+            <form>
+                <div class="space-y-3">
+                    <label class="flex items-center gap-3 p-4 border border-[var(--color-border)] rounded-xl cursor-pointer hover:bg-[var(--color-surface-hover)] transition has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-surface-hover)]">
+                        <input type="radio" name="answer" value="mars" class="h-4 w-4 accent-[var(--color-primary)]">
+                        <span>Mars</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 p-4 border border-[var(--color-border)] rounded-xl cursor-pointer hover:bg-[var(--color-surface-hover)] transition has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-surface-hover)]">
+                        <input type="radio" name="answer" value="earth" class="h-4 w-4 accent-[var(--color-primary)]">
+                        <span>Earth</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 p-4 border border-[var(--color-border)] rounded-xl cursor-pointer hover:bg-[var(--color-surface-hover)] transition has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-surface-hover)]">
+                        <input type="radio" name="answer" value="jupiter" class="h-4 w-4 accent-[var(--color-primary)]">
+                        <span>Jupiter</span>
+                    </label>
+
+                    <label class="flex items-center gap-3 p-4 border border-[var(--color-border)] rounded-xl cursor-pointer hover:bg-[var(--color-surface-hover)] transition has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-surface-hover)]">
+                        <input type="radio" name="answer" value="venus" class="h-4 w-4 accent-[var(--color-primary)]">
+                        <span>Venus</span>
+                    </label>
+                </div>
+
+                <button type="button"
+                        class="w-full mt-8 bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-button-text)] font-semibold py-3 rounded-xl transition">
+                    Submit Answer
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <footer class="border-t border-[var(--color-border)] py-6 text-center text-[var(--color-text-muted)]">
+        Team 6 Trivia
+    </footer>
+
+</body>
+</html>
+```

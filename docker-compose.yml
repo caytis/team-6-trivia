@@ -16,22 +16,28 @@ services:
       retries: 20
       start_period: 30s
 
+  
   web:
-    build: ./src/backend
-    restart: unless-stopped
-    ports:
-      - "8000:8000"
+    build:
+      context: ./src/backend
+      dockerfile: Dockerfile
     depends_on:
       db:
         condition: service_healthy
     environment:
       DB_HOST: db
       DB_NAME: trivia_game
+      DB_PASSWORD: Team6!
       DB_USER: trivia_user
-      DB_PASSWORD: "Team6!"
-      DJANGO_SUPERUSER_USERNAME: admin
-      DJANGO_SUPERUSER_PASSWORD: admin
       DJANGO_SUPERUSER_EMAIL: admin@trivia.com
+      DJANGO_SUPERUSER_PASSWORD: admin
+      DJANGO_SUPERUSER_USERNAME: admin
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./src/backend:/app
+    restart: unless-stopped
+
 
 volumes:
   mysql_data:
