@@ -3,3 +3,6 @@
 
 # Shell scripts must always use LF (never CRLF) — CRLF breaks the shebang in Linux containers
 *.sh text eol=lf
+
+# PDFs contain byte offsets and must not undergo line-ending conversion.
+*.pdf binary
