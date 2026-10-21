@@ -1,0 +1,16 @@
+{
+  "base_commit": "6332dc2a2f3b6862d2e03a9e2af10ec53ccd3d3e",
+  "branch": "jordansTickets",
+  "note": "Prototype files are uncommitted additions on this base commit.",
+  "sha256": {
+    "tools/architecture_probe/metrics.py": "05a36f13b3bcc226a6ec5379f8aeea84b2fef5810d9407f9e97ff6ee27f1ac01",
+    "tools/architecture_probe/probe_server.py": "5b742ea1f56399c1621380d99aacdcca2d86fbafba66e94c6e607f0d850f0eab",
+    "tools/architecture_probe/probe_settings.py": "e33ea6f17b37d7e8a1aa0ccb00f6939e8c4916616d056133c1157da7047ea983",
+    "tools/architecture_probe/run_probe.py": "2f53aebc822bc26e573d08f881e67e11d2efc956eb437570948fac3552edc5c4",
+    "tools/architecture_probe/test_metrics.py": "b7aeb7c64c9b590743c57c0504659e7a7d06356727764551d3c01c8180c97748",
+    "tools/architecture_probe/Dockerfile": "9c927c97078dfa5811f548468053ac413c5a3eb63fcba8fa22e03fda46ed3a6a",
+    "tools/architecture_probe/compose.yaml": "1d715dca2efbd1191273c2030def311ff845625a8c7f9e6ea5435c2ef8bd062d",
+    "src/backend/trivia/migrations/0001_initial.py": "10a867911160dbeff289636446d899174cb52c20320a4f16926037acfb67bab1",
+    "src/backend/requirements.txt": "b3bbc5a16c5398049556466dfe72b328dfb97a96898023f8a92493b8d07b5ad0"
+  }
+}

@@ -1,5 +1,7 @@
 # 📋 Team 6 Trivia — Sprint 1 QA Documentation
 
+> **Sprint 2 architecture-test addition (TRIVIA-23, 2026-10-20):** See the [early architecture prototype strategy](prototypes/trivia23/README.md) and its linked execution results. This addition validates selected Django/ORM/MySQL risks early; it does not replace the historical Sprint 1 cases or Sprint 3 system testing. The [consolidated historical case workbook](sprint-2-test-case-register.xlsx) separates test technique, stage and execution method.
+
 **Project:** Team 6 Trivia (Django + MySQL)  
 **Sprint:** 1  
 **QA Engineer:** Jordan  
