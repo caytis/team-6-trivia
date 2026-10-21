@@ -1,0 +1,31 @@
+# Dedicated ephemeral test database. No production Compose files/volumes are used.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: prototype-only-root
+      MYSQL_DATABASE: architecture_probe
+      MYSQL_USER: prototype
+      MYSQL_PASSWORD: prototype-only
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "--silent"]
+      interval: 2s
+      timeout: 3s
+      retries: 60
+  probe:
+    build:
+      context: ../..
+      dockerfile: tools/architecture_probe/Dockerfile
+    environment:
+      PROBE_DB_HOST: db
+      PROBE_DB_NAME: architecture_probe
+      PROBE_DB_USER: prototype
+      PROBE_DB_PASSWORD: prototype-only
+      PROBE_OUTPUT: /results/latest.json
+    volumes:
+      - ../../docs/prototypes/trivia23/results:/results
+    depends_on:
+      db:
+        condition: service_healthy

@@ -1,0 +1,27 @@
+ Container trivia23-prototype-db-1 Running
+ Container trivia23-prototype-db-1 Waiting
+ Container trivia23-prototype-db-1 Healthy
+ Container trivia23-prototype-probe-run-1dd4ce135ded Creating
+ Container trivia23-prototype-probe-run-1dd4ce135ded Created
+Found 1 test(s).
+System check identified no issues (0 silenced).
+E
+======================================================================
+ERROR: trivia.tests (unittest.loader._FailedTest.trivia.tests)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: trivia.tests
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/unittest/loader.py", line 396, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/unittest/loader.py", line 339, in _get_module_from_name
+    __import__(name)
+  File "/app/backend/trivia/tests.py", line 51, in <module>
+    from trivia.models import Choice, GameSession, Question, Quiz, UserAnswer
+ImportError: cannot import name 'UserAnswer' from 'trivia.models' (/app/backend/trivia/models.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
