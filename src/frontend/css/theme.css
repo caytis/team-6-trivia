@@ -11,6 +11,8 @@
     --color-accent: #A78BFA;
     --color-success: #22C55E;
     --color-error: #EF4444;
+    --color-success-soft: rgba(34, 197, 94, 0.12);
+    --color-error-soft: rgba(239, 68, 68, 0.12);
     --color-button-text: #FFFFFF;
     --color-progress-track: #334155;
 }

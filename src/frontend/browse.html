@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Quizzes | Team 6 Trivia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-text)]">
+
+    <nav class="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-[var(--color-accent)]">
+                Team 6 Trivia
+            </a>
+
+            <div class="flex gap-6">
+                <a href="index.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Home
+                </a>
+                <a href="browse.html" class="text-[var(--color-text)] font-semibold transition">
+                    Browse
+                </a>
+                <a href="create.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Create
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 w-full max-w-6xl mx-auto px-6 py-12">
+        <div class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold mb-3">Browse Quizzes</h1>
+            <p class="text-[var(--color-text-muted)]">
+                Pick a quiz to see what it's about and start playing.
+            </p>
+        </div>
+
+        <div class="flex flex-col md:flex-row gap-4 mb-4">
+            <input id="search" type="search" placeholder="Search quizzes..."
+                   class="flex-1 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-primary)]">
+
+            <select id="category"
+                    class="md:w-64 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--color-primary)]">
+                <option value="">All categories</option>
+            </select>
+        </div>
+
+        <p id="result-count" class="text-sm text-[var(--color-text-muted)] mb-6"></p>
+
+        <div id="quiz-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <p class="col-span-full text-center py-12 text-[var(--color-text-muted)]">Loading quizzes...</p>
+        </div>
+    </main>
+
+    <footer class="border-t border-[var(--color-border)] py-6 text-center text-[var(--color-text-muted)]">
+        Team 6 Trivia
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/browse.js"></script>
+</body>
+</html>

@@ -1,7 +1,40 @@
-from django.contrib import admin
+
 from django.urls import include, path
-from .views import QuizListView
+from rest_framework.routers import DefaultRouter
+from .views import (
+    UserViewSet,
+    CategoryViewSet,
+    QuizViewSet,
+    QuestionViewSet,
+    MultipleChoiceQuestionViewSet,
+    TrueFalseQuestionViewSet,
+    FillInTheBlankQuestionViewSet,
+    ChoiceViewSet,
+    GameSessionViewSet,
+    PlayerViewSet,
+    AnswerViewSet,
+    LeaderboardViewSet,
+    LeaderboardEntryViewSet,
+    GameResultViewSet,
+)
+
+router = DefaultRouter()
+
+router.register("users", UserViewSet)
+router.register("categories", CategoryViewSet)
+router.register("quizzes", QuizViewSet)
+router.register("questions", QuestionViewSet)
+router.register("multiple-choice-questions", MultipleChoiceQuestionViewSet)
+router.register("true-false-questions", TrueFalseQuestionViewSet)
+router.register("fill-in-the-blank-questions", FillInTheBlankQuestionViewSet)
+router.register("choices", ChoiceViewSet)
+router.register("game-sessions", GameSessionViewSet)
+router.register("players", PlayerViewSet)
+router.register("answers", AnswerViewSet)
+router.register("leaderboards", LeaderboardViewSet)
+router.register("leaderboard-entries", LeaderboardEntryViewSet)
+router.register("game-results", GameResultViewSet)
 
 urlpatterns = [
-    path("quizzes/", QuizListView.as_view(), name="quiz-list"),
+    path("", include(router.urls)),
 ]

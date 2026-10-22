@@ -5,6 +5,7 @@ from .models import (
     Answer,
     Category,
     Choice,
+    FillInTheBlankQuestion,
     GameResult,
     GameSession,
     Leaderboard,
@@ -62,6 +63,11 @@ class MultipleChoiceQuestionAdmin(admin.ModelAdmin):
 @admin.register(TrueFalseQuestion)
 class TrueFalseQuestionAdmin(admin.ModelAdmin):
     list_display = ("text", "quiz", "correct_answer")
+
+
+@admin.register(FillInTheBlankQuestion)
+class FillInTheBlankQuestionAdmin(admin.ModelAdmin):
+    list_display = ("text", "quiz", "accepted_answers")
 
 
 @admin.register(Choice)

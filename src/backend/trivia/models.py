@@ -1,3 +1,6 @@
+import re
+
+from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
 from django.contrib.auth.hashers import make_password, check_password
 
@@ -13,6 +16,7 @@ class GameStatus(models.TextChoices):
 class QuestionType(models.TextChoices):
     MULTIPLE_CHOICE = "MULTIPLE_CHOICE", "Multiple Choice"
     TRUE_FALSE = "TRUE_FALSE", "True/False"
+    FILL_IN_THE_BLANK = "FILL_IN_THE_BLANK", "Fill in the Blank"
 
 
 class Difficulty(models.TextChoices):
@@ -121,6 +125,14 @@ class Question(models.Model):
     def get_formatted_text(self):
         return self.text
 
+    def as_subclass(self):
+        for attr in ("multiplechoicequestion", "truefalsequestion", "fillintheblankquestion"):
+            try:
+                return getattr(self, attr)
+            except ObjectDoesNotExist:
+                continue
+        return self
+
     def is_correct(self, answer):
         return False
 
@@ -141,7 +153,9 @@ class MultipleChoiceQuestion(Question):
         return self.options.all()
 
     def is_correct(self, answer):
-        return str(answer) == str(self.correct_option.id)
+        if self.correct_option_id is None:
+            return False
+        return str(answer) == str(self.correct_option_id)
 
 
 class TrueFalseQuestion(Question):
@@ -152,6 +166,27 @@ class TrueFalseQuestion(Question):
             return answer == self.correct_answer
 
         return str(answer).lower() == str(self.correct_answer).lower()
+
+
+class FillInTheBlankQuestion(Question):
+    """Question text contains a blank (BLANK_MARKER) the player types the answer into."""
+
+    BLANK_MARKER = "___"
+    BLANK_PATTERN = re.compile(r"_{3,}")  # any run of 3+ underscores is the blank
+
+    # One accepted answer per line; matching ignores case and extra spaces.
+    accepted_answers = models.TextField()
+
+    @staticmethod
+    def normalize(answer):
+        return " ".join(str(answer).split()).casefold()
+
+    def get_accepted_answers(self):
+        return [line.strip() for line in self.accepted_answers.splitlines() if line.strip()]
+
+    def is_correct(self, answer):
+        normalized = self.normalize(answer)
+        return any(normalized == self.normalize(accepted) for accepted in self.get_accepted_answers())
 
 
 class Choice(models.Model):

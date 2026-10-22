@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Quiz | Team 6 Trivia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-text)]">
+
+    <nav class="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-[var(--color-accent)]">
+                Team 6 Trivia
+            </a>
+
+            <div class="flex gap-6">
+                <a href="index.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Home
+                </a>
+                <a href="browse.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Browse
+                </a>
+                <a href="create.html" class="text-[var(--color-text)] font-semibold transition">
+                    Create
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 w-full max-w-3xl mx-auto px-6 py-12">
+        <div class="mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold mb-3">Create a Quiz</h1>
+            <p class="text-[var(--color-text-muted)]">
+                Give your quiz a title, pick a category, and add as many questions as you like.
+            </p>
+        </div>
+
+        <form id="create-form" novalidate class="space-y-6">
+            <!-- Quiz details -->
+            <section class="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 md:p-8 space-y-5">
+                <h2 class="text-xl font-bold">Quiz Details</h2>
+
+                <div>
+                    <label for="title" class="block text-sm font-medium mb-2">Title</label>
+                    <input id="title" type="text" maxlength="255" required placeholder="e.g. World Capitals"
+                           class="w-full bg-[var(--color-background)] border border-[var(--color-border)] rounded-xl px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-primary)]">
+                </div>
+
+                <div>
+                    <label for="description" class="block text-sm font-medium mb-2">
+                        Description <span class="text-[var(--color-text-muted)]">(optional)</span>
+                    </label>
+                    <textarea id="description" rows="3" placeholder="What is this quiz about?"
+                              class="w-full bg-[var(--color-background)] border border-[var(--color-border)] rounded-xl px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-primary)]"></textarea>
+                </div>
+
+                <div>
+                    <label for="category" class="block text-sm font-medium mb-2">Category</label>
+                    <select id="category"
+                            class="w-full bg-[var(--color-background)] border border-[var(--color-border)] rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--color-primary)]">
+                        <option value="">Loading categories...</option>
+                    </select>
+                </div>
+
+                <div id="new-category-fields" class="hidden space-y-4 border-l-2 border-[var(--color-primary)] pl-4">
+                    <div>
+                        <label for="new-category-name" class="block text-sm font-medium mb-2">New category name</label>
+                        <input id="new-category-name" type="text" maxlength="255" placeholder="e.g. Geography"
+                               class="w-full bg-[var(--color-background)] border border-[var(--color-border)] rounded-xl px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-primary)]">
+                    </div>
+                    <div>
+                        <label for="new-category-description" class="block text-sm font-medium mb-2">
+                            Category description <span class="text-[var(--color-text-muted)]">(optional)</span>
+                        </label>
+                        <input id="new-category-description" type="text"
+                               class="w-full bg-[var(--color-background)] border border-[var(--color-border)] rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--color-primary)]">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Questions (rendered by js/create.js) -->
+            <div class="flex justify-between items-end">
+                <h2 class="text-xl font-bold">Questions</h2>
+                <span id="question-summary" class="text-sm text-[var(--color-text-muted)]"></span>
+            </div>
+
+            <div id="questions" class="space-y-6"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button type="button" data-add-question="MULTIPLE_CHOICE"
+                        class="border border-dashed border-[var(--color-border)] hover:border-[var(--color-primary)] hover:bg-[var(--color-surface)] text-[var(--color-accent)] font-semibold py-4 rounded-xl transition">
+                    + Multiple Choice Question
+                </button>
+                <button type="button" data-add-question="TRUE_FALSE"
+                        class="border border-dashed border-[var(--color-border)] hover:border-[var(--color-primary)] hover:bg-[var(--color-surface)] text-[var(--color-accent)] font-semibold py-4 rounded-xl transition">
+                    + True / False Question
+                </button>
+                <button type="button" data-add-question="FILL_IN_THE_BLANK"
+                        class="border border-dashed border-[var(--color-border)] hover:border-[var(--color-primary)] hover:bg-[var(--color-surface)] text-[var(--color-accent)] font-semibold py-4 rounded-xl transition">
+                    + Fill in the Blank
+                </button>
+            </div>
+
+            <div id="form-errors" class="hidden p-4 rounded-xl border border-[var(--color-error)] bg-[var(--color-error-soft)] text-[var(--color-error)]" role="alert"></div>
+
+            <button id="publish-btn" type="submit"
+                    class="w-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] disabled:opacity-50 disabled:cursor-not-allowed text-[var(--color-button-text)] font-semibold py-4 rounded-xl transition">
+                Publish Quiz
+            </button>
+        </form>
+    </main>
+
+    <footer class="border-t border-[var(--color-border)] py-6 text-center text-[var(--color-text-muted)]">
+        Team 6 Trivia
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/create.js"></script>
+</body>
+</html>

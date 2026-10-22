@@ -137,6 +137,10 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# The plain HTML/JS frontend (src/frontend) is served by Django so the pages and
+# the API share an origin. In Docker it is mounted at /frontend (see docker-compose.yml).
+FRONTEND_DIR = Path(os.environ.get('FRONTEND_DIR', BASE_DIR.parent / 'frontend'))
+
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
