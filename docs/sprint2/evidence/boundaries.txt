@@ -1,0 +1,68 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 16 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, rest_framework, staticfiles
+  Apply all migrations: admin, auth, contenttypes, sessions, trivia
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+  Applying trivia.0001_initial... OK
+  Applying trivia.0002_fill_in_the_blank_question...test_TC_S2_BVA_M1 (trivia.test_boundaries.ModelDatabaseBoundaryTests.test_TC_S2_BVA_M1)
+TC-S2-BVA-M1: model full_clean rejects title length 256. ... ok
+test_TC_S2_BVA_M2 (trivia.test_boundaries.ModelDatabaseBoundaryTests.test_TC_S2_BVA_M2)
+TC-S2-BVA-M2: SQLite save does not enforce varchar length 255. ... ok
+test_TC_S2_BVA_I1 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I1)
+TC-S2-BVA-I1: correct_index=-1, valid=False ... ok
+test_TC_S2_BVA_I2 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I2)
+TC-S2-BVA-I2: correct_index=0, valid=True ... ok
+test_TC_S2_BVA_I3 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I3)
+TC-S2-BVA-I3: correct_index=1, valid=True ... ok
+test_TC_S2_BVA_I4 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I4)
+TC-S2-BVA-I4: correct_index=2, valid=True ... ok
+test_TC_S2_BVA_I5 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I5)
+TC-S2-BVA-I5: correct_index=3, valid=False ... ok
+test_TC_S2_BVA_P1 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P1)
+TC-S2-BVA-P1: points=0, valid=False ... ok
+test_TC_S2_BVA_P2 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P2)
+TC-S2-BVA-P2: points=1, valid=True ... ok
+test_TC_S2_BVA_P3 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P3)
+TC-S2-BVA-P3: points=2, valid=True ... ok
+test_TC_S2_BVA_T1 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T1)
+TC-S2-BVA-T1: title=0, valid=False ... ok
+test_TC_S2_BVA_T2 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T2)
+TC-S2-BVA-T2: title=1, valid=True ... ok
+test_TC_S2_BVA_T3 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T3)
+TC-S2-BVA-T3: title=2, valid=True ... ok
+test_TC_S2_BVA_T4 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T4)
+TC-S2-BVA-T4: title=254, valid=True ... ok
+test_TC_S2_BVA_T5 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T5)
+TC-S2-BVA-T5: title=255, valid=True ... ok
+test_TC_S2_BVA_T6 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T6)
+TC-S2-BVA-T6: title=256, valid=False ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.005s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

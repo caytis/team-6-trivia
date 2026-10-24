@@ -2,6 +2,17 @@
 
 A trivia website built with Django and MySQL.
 
+The project currently runs locally; there is no active hosted deployment. The frontend supports quiz creation and play through Django REST Framework APIs, with multiple-choice, true/false, and fill-in-the-blank questions.
+
+## Sprint 2 updates
+
+- Question creation now delegates to `QuestionFactory`, preserving serializer validation and the existing transaction boundary. Three focused regression tests passed before and after extraction.
+- Sixteen boundary tests passed for quiz-title length, question points, correct-option indexes, and model validation versus SQLite storage. Cases and execution details are in the **Boundary cases** sheet of the [test register](sprint-2-test-case-register.xlsx).
+- [Bug records](sprint2/bugs.csv) now include discovery sprint, affected code, refactoring classification, and evidence. [Cumulative metrics](sprint2/metrics.md) retain the five existing categories and disclose mixed/unknown classifications and uncollected measurements.
+- The [design review](sprint2/design.md) documents actual class counts, proposed decomposition, updated UML, and the three-pattern plan. Model decomposition and its migrations remain pending; Simple Factory is implemented and Observer is planned.
+
+See the [Sprint 2 correction records](sprint2/README.md), [refactoring log](sprint2/refactoring-log.md), and [boundary analysis](sprint2/boundary-testing.md) for evidence and remaining acceptance work. Planning items remain unassigned until team planning.
+
 ---
 
 ## 🐳 Quick Start (Docker — Recommended)
@@ -103,95 +114,61 @@ docker compose up --build
 
 The test suite uses Django's built-in test runner. It automatically switches to a fast in-memory SQLite database when running tests, so **no Docker or MySQL server is required**.
 
-### Option 1 — Local (recommended, no Docker needed)
+### Focused local tests
 
-```powershell
-# From src/backend with the virtual environment active:
-cd src\backend
-.\DjangoEnv\Scripts\activate
-python manage.py test trivia --verbosity=2
-```
-
-### Option 2 — Inside Docker (if already running)
+From the repository root, using the local virtual environment:
 
 ```bash
-docker compose exec web python manage.py test trivia --verbosity=2
+python3 -m venv .venv
+.venv/bin/python -m pip install 'django>=5.2,<5.3' djangorestframework
+.venv/bin/python src/backend/manage.py test trivia.test_sprint2 trivia.test_boundaries --verbosity=2
 ```
 
-### Expected output
+On Windows, use `.venv\Scripts\python.exe` in place of `.venv/bin/python`.
 
+Recorded local runs used Python 3.14.5, Django 5.2.18, and Django REST Framework 3.18.3. The refactoring suite passed 3/3 before and after extraction; the boundary suite passed 16/16. These results validate the selected SQLite-backed flows; they do not establish production MySQL behavior or whole-project coverage. Raw output is in [Sprint 2 evidence](sprint2/evidence/).
+
+Reproduce the class audit and recorded defect counts from the repository root:
+
+```bash
+python3 tools/sprint2/report.py
 ```
-Ran 48 tests in 0.068s
 
-OK
+### Full-suite status
+
+```bash
+.venv/bin/python src/backend/manage.py test trivia --verbosity=2
 ```
 
-### Useful flags
+The historical suite currently fails to import the removed `UserAnswer` model. This existing incompatibility is tracked as **BUG-S2-001** in the [bug register](sprint2/bugs.csv). Earlier Sprint 1 pass counts describe historical code and do not represent the current full-suite status.
 
-| Command | What it does |
+If Docker is already running, the equivalent focused command is:
+
+```bash
+docker compose exec web python manage.py test trivia.test_sprint2 trivia.test_boundaries --verbosity=2
+```
+
+See the [historical Sprint 1 QA plan](sprint1_testing_plan.md) for original cases and the [boundary analysis](sprint2/boundary-testing.md) for current limits, techniques, stages, and results.
+
+---
+
+## Creating and Playing Quizzes Locally
+
+After starting the app, open http://localhost:8000/create.html to build a quiz and http://localhost:8000/browse.html to find a quiz to play. The builder supports an existing or new category and multiple-choice, true/false, and fill-in-the-blank questions.
+
+The frontend uses these API actions:
+
+| Endpoint | Purpose |
 |---|---|
-| `python manage.py test trivia` | Run all tests (minimal output) |
-| `python manage.py test trivia --verbosity=2` | Show each test name as it runs |
-| `python manage.py test trivia.tests.ScoreCalculatorTests` | Run one test class |
-| `python manage.py test trivia.tests.ScoreCalculatorTests.test_mixed_answers` | Run a single test |
+| `POST /api/quizzes/build/` | Validate and create a quiz with its questions in one transaction |
+| `GET /api/quizzes/<id>/play/` | Return quiz questions and options without accepted answers |
+| `POST /api/questions/<id>/check/` | Grade a submitted answer and return feedback and awarded points |
 
-> See [`docs/sprint1_testing_plan.md`](sprint1_testing_plan.md) for the full test case descriptions and QA plan.
+The admin panel remains available at http://localhost:8000/admin/ for managing models and question subtypes.
 
----
+### Terminal gameplay status
 
-## Playing a Quiz from the Terminal
-
-Quizzes are played through a Django management command. With the app running (`docker compose up`), open a second terminal tab in the project root and run:
-
-```bash
-docker compose exec web python manage.py play_quiz
-```
-
-You'll be asked for your name, then shown a numbered list of available quizzes. Select one by number, then answer each question by typing the letter of your choice (A, B, C...) and pressing Enter. The correct answer is revealed immediately after each question, and your final score is shown once the quiz is complete.
-
-> **Note:** You need the app already running in order to play. If you don't want to dedicate a whole terminal window to watching logs, start Docker in detached mode instead:
->
-> ```bash
-> docker compose up -d
-> ```
->
-> This frees up your terminal immediately. You can then run `play_quiz` and any other command in that same window. To check the logs later, run:
->
-> ```bash
-> docker compose logs -f web
-> ```
-
----
-
-## Creating a Quiz
-
-Quizzes are currently created through the Django admin panel at http://localhost:8000/admin/.
-
-### 1. Create the quiz
-
-1. Go to **Trivia → Quizzes → Add Quiz**
-2. Enter a **Title** and **Description**
-3. Scroll down to the **Questions** section on the same page and enter your question text, one row per question (click **Add another Question** for more)
-4. Click **Save**
-
-### 2. Add answer choices
-
-Choices are added separately, after the quiz itself has been saved:
-
-1. Go to **Trivia → Questions**
-2. Click into a question
-3. Scroll to the **Choices** section and enter each answer option, one per row (click **Add another Choice** for more)
-4. Check **Is correct** on exactly one row, the rest should stay unchecked
-5. Click **Save**
-6. Repeat for every other question in the quiz
-
-### 3. Test it
-
-```bash
-docker compose exec web python manage.py play_quiz
-```
-
-Play through the quiz you just created to confirm every question and answer behaves the way you expect.
+The legacy `play_quiz` management command also imports the removed `UserAnswer` model and is currently blocked by BUG-S2-001. Its quiz-selection boundary cases are recorded as **Blocked**, not passed. Use the browser flow for local gameplay; the command requires schema compatibility work before it can run again.
 
 ---
 
@@ -201,7 +178,7 @@ Play through the quiz you just created to confirm every question and answer beha
 <summary>Click to expand manual setup instructions</summary>
 
 ### Requirements
-- Python 3.8+
+- Python compatible with the installed Django version (local verification used Python 3.14.5)
 - MySQL 8.0
 - Git
 

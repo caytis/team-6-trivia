@@ -1,6 +1,7 @@
 
 from django.db import transaction
 from rest_framework import serializers
+from .question_factory import QuestionFactory
 from .models import (
     Difficulty,
     QuestionType,
@@ -222,29 +223,6 @@ class QuizBuilderSerializer(serializers.Serializer):
         )
 
         for question_data in validated_data["questions"]:
-            common = {
-                "quiz": quiz,
-                "text": question_data["text"],
-                "question_type": question_data["question_type"],
-                "difficulty": question_data["difficulty"],
-                "points": question_data["points"],
-                "media_url": question_data.get("media_url") or None,
-            }
-            if question_data["question_type"] == QuestionType.MULTIPLE_CHOICE:
-                question = MultipleChoiceQuestion.objects.create(**common)
-                choices = [
-                    Choice.objects.create(question=question, text=text)
-                    for text in question_data["options"]
-                ]
-                question.correct_option = choices[question_data["correct_index"]]
-                question.save(update_fields=["correct_option"])
-            elif question_data["question_type"] == QuestionType.TRUE_FALSE:
-                TrueFalseQuestion.objects.create(
-                    **common, correct_answer=question_data["correct_answer"]
-                )
-            else:
-                FillInTheBlankQuestion.objects.create(
-                    **common, accepted_answers="\n".join(question_data["accepted_answers"])
-                )
+            QuestionFactory.create(quiz, question_data)
 
         return quiz

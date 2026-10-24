@@ -814,6 +814,8 @@ Quiz
 
 ## 3. Bug Report Log
 
+> Sprint 2 extension: [cumulative bug records](sprint2/bugs.csv) retain these historical records and add discovery sprint, affected code, classification, and evidence. See the [counting policy and sprint totals](sprint2/metrics.md). Historical verification below does not describe the current source/test-suite status.
+
 > Record every defect found during testing. Update the Status field as bugs are worked and resolved.
 
 ### 3.1 Bug Report Table
@@ -853,6 +855,8 @@ Quiz
 ---
 
 ## 4. QA Metrics Plan
+
+> The five categories below continue. [Sprint 2 cumulative metrics](sprint2/metrics.md) separate reported historical values from uncollected future actuals and add refactored/non-refactored defect counts.
 
 > Per CS4400 requirements, the team has selected one metric for each of the five engineering dimensions: **design**, **testing**, **QA**, **process**, and **maintenance**. These metrics are tracked systematically across all four sprints.
 

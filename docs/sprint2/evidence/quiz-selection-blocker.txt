@@ -1,0 +1,21 @@
+play_quiz (unittest.loader._FailedTest.play_quiz) ... ERROR
+
+======================================================================
+ERROR: play_quiz (unittest.loader._FailedTest.play_quiz)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: play_quiz
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.5/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 137, in loadTestsFromName
+    module = __import__(module_name)
+  File "/Users/cooper/Documents/School/Current/TriviaSite/team-6-trivia/src/backend/trivia/management/commands/play_quiz.py", line 13, in <module>
+    from trivia.models import GameSession, Quiz, UserAnswer
+ImportError: cannot import name 'UserAnswer' from 'trivia.models' (/Users/cooper/Documents/School/Current/TriviaSite/team-6-trivia/src/backend/trivia/models.py)
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+FAILED (errors=1)
+Found 1 test(s).
+Skipping setup of unused database(s): default.
+System check identified no issues (0 silenced).
