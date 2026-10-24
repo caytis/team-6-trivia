@@ -1,0 +1,3 @@
+# SQLite UI test harness only; normal app requirements remain in src/backend.
+Django==5.2.18
+djangorestframework==3.18.3

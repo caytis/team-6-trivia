@@ -4,6 +4,8 @@ A trivia website built with Django and MySQL.
 
 The project currently runs locally; there is no active hosted deployment. The frontend supports quiz creation and play through Django REST Framework APIs, with multiple-choice, true/false, and fill-in-the-blank questions.
 
+See the [illustrated user manual](user-manual/README.md) for numbered startup, browsing, quiz-building, gameplay and results instructions with screenshots. The [teammate walkthrough record](user-manual/teammate-walkthrough.md) is pending independent validation for TRIVIA-13.
+
 ## Sprint 2 updates
 
 - Question creation now delegates to `QuestionFactory`, preserving serializer validation and the existing transaction boundary. Three focused regression tests passed before and after extraction.
@@ -26,7 +28,7 @@ docker compose up --build
 ```
 
 Docker will automatically:
-1. Pull and start a MySQL 8.0 database
+1. Pull and start a MySQL 8.4 database
 2. Build the Django application image
 3. Wait for the database to be fully ready
 4. Run all database migrations
@@ -112,7 +114,9 @@ docker compose up --build
 
 ## 🧪 Running Tests
 
-The test suite uses Django's built-in test runner. It automatically switches to a fast in-memory SQLite database when running tests, so **no Docker or MySQL server is required**.
+Backend tests use Django's built-in test runner. It automatically switches to a fast in-memory SQLite database when running tests, so **no Docker or MySQL server is required**.
+
+Browser UI regression tests use **Playwright Test**. See [setup and coverage](sprint2/ui-testing.md) and [recorded results](sprint2/ui-test-results.md). After installing the separate Python harness requirements and setting `UI_TEST_PYTHON` as documented, run `npm ci`, `npx playwright install chromium firefox webkit`, and `npm run test:ui`. Playwright starts the real app on a disposable SQLite database. The **UI cases** sheet of the [test register](sprint-2-test-case-register.xlsx) records these cases separately from historical/boundary results.
 
 ### Focused local tests
 
@@ -135,6 +139,8 @@ python3 tools/sprint2/report.py
 ```
 
 ### Full-suite status
+
+See the [TRIVIA-12 interim plan and execution report](sprint2/trivia12-testing-report.md) for the consolidated current results, measured coverage, function/requirement mapping and unresolved dependency work.
 
 ```bash
 .venv/bin/python src/backend/manage.py test trivia --verbosity=2

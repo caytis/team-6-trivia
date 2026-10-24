@@ -41,3 +41,9 @@ The original metric definitions, Sprint 1 values and targets remain in [QA secti
 Sprint 2 measurements for these five categories are pending: collect logged design/coding hours, defined production SLOC, executable statement coverage, approved planned/actual sprint dates, and verified status at sprint close. Do not derive schedule variance from today's date or coverage from pass counts. For zero defects, report fix rate N/A rather than divide by zero. Cumulative ratios must use summed numerators/denominators, not averages of sprint percentages; cumulative aggregates remain unavailable until source measurements are collected.
 
 Local regression evidence is supplemental: 3/3 focused tests pass before and after extraction; full suite has a pre-existing import error. These are not replacements for any of the five metrics.
+
+## TRIVIA-12 selected-source measurement (2026-10-24)
+
+The 19 existing focused backend cases passed under coverage.py 7.17.0. Five-file denominator (models, factory, scoreCalc, serializers, views): **368/461 statements = 79.83%**, **30/62 branches = 48.39%**. Raw [JSON](evidence/trivia12-coverage.json) and [text](evidence/trivia12-coverage.txt) are retained. The text report's 76% is a combined statement/branch value. This result does not include frontend JS or the browser server process and does not replace the pending sprint-wide QA metric above. The selected statement value falls below 80% before rounding; no threshold compliance is claimed.
+
+Latest browser run: **72/72 executions passed** across 24 cases in three engines; no skipped/flaky outcomes. The full backend suite still fails its historical module import, despite 19 current tests passing. [TRIVIA-12 report](trivia12-testing-report.md) explains denominators, gaps and evidence. Pass rate, statement coverage, branch coverage and defect fix rate are separate measurements.
