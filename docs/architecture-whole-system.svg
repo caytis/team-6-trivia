@@ -3,56 +3,56 @@
   PUBLIC '-//W3C//DTD SVG 1.0//EN'
   'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
 <svg width="900" height="555" preserveAspectRatio="xMinYMin meet" viewBox="0 0 900 555" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
-	<title>...</title>
-	<desc>...</desc>
+	<title>Team 6 Trivia whole-system architecture, 2026-10-24</title>
+	<desc>Implemented browser quiz workflows and APIs connect through Django ORM; remaining core and future extension components are dashed.</desc>
 	<clipPath id="clip">
 		<rect x="0" y="0" width="900" height="555"/>
 	</clipPath>
 	<g id="group" transform="scale(1,-1) translate(0,-555)" style="clip-path: url(#clip)">
 		<g transform="">
-			<text x="15" y="535" style="font-family: Helvetica-Bold; font-size: 17px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,1070) scale(1,-1)">Team 6 Trivia | Whole-system architecture</text>
-			<text x="15" y="516" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,1032) scale(1,-1)">Source/configuration snapshot: 2026-10-20. Present in source does not mean deployed or fully working.</text>
+			<text x="15" y="535" style="font-family: Arial; font-weight: bold; font-size: 17px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,1070) scale(1,-1)">Team 6 Trivia | Whole-system architecture</text>
+			<text x="15" y="516" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,1032) scale(1,-1)">Source/configuration reviewed: 2026-10-24. Source presence does not establish deployment or complete behavior.</text>
 			<rect x="8" y="375" width="884" height="130" style="stroke: rgb(86%,89%,86%); stroke-linecap: butt; stroke-width: 1; fill: rgb(96%,97%,96%); fill-rule: evenodd;"/>
-			<text x="18" y="488" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,976) scale(1,-1)">PRESENTATION | HTML / CSS / JavaScript</text>
+			<text x="18" y="488" style="font-family: Arial; font-weight: bold; font-size: 11px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,976) scale(1,-1)">PRESENTATION | HTML / CSS / JavaScript</text>
 			<rect x="8" y="160" width="884" height="203" style="stroke: rgb(86%,89%,86%); stroke-linecap: butt; stroke-width: 1; fill: rgb(96%,97%,96%); fill-rule: evenodd;"/>
-			<text x="18" y="346" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,692) scale(1,-1)">APPLICATION | Django / Python</text>
+			<text x="18" y="346" style="font-family: Arial; font-weight: bold; font-size: 11px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,692) scale(1,-1)">APPLICATION | Django / Python</text>
 			<rect x="8" y="35" width="884" height="113" style="stroke: rgb(86%,89%,86%); stroke-linecap: butt; stroke-width: 1; fill: rgb(96%,97%,96%); fill-rule: evenodd;"/>
-			<text x="18" y="131" style="font-family: Helvetica-Bold; font-size: 11px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,262) scale(1,-1)">DATA | Relational persistence</text>
+			<text x="18" y="131" style="font-family: Arial; font-weight: bold; font-size: 11px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,262) scale(1,-1)">DATA | Relational persistence</text>
 			<rect x="23" y="399" width="260" height="69" rx="5" ry="5" style="stroke: rgb(15%,34%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(89%,94%,91%); fill-rule: evenodd;"/>
-			<text x="32" y="451" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,902) scale(1,-1)">Existing static home/quiz mockups</text>
-			<text x="32" y="438" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,876) scale(1,-1)">HTML / CSS files; JS placeholders</text>
-			<text x="32" y="425" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,850) scale(1,-1)">Browser/API integration still planned</text>
+			<text x="32" y="451" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,902) scale(1,-1)">Home / browse / create / guest play</text>
+			<text x="32" y="438" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,876) scale(1,-1)">Feedback / progress / results</text>
+			<text x="32" y="425" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,850) scale(1,-1)">Browser-memory score and review</text>
 			<rect x="320" y="399" width="262" height="69" rx="5" ry="5" style="stroke: rgb(19%,36%,61%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(90%,93%,98%); fill-rule: evenodd; stroke-dasharray: 5, 3;"/>
-			<text x="329" y="451" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,902) scale(1,-1)">Planned core screens</text>
-			<text x="329" y="438" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,876) scale(1,-1)">Creator / catalogue / play / results</text>
-			<text x="329" y="425" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,850) scale(1,-1)">Timer and question progress</text>
+			<text x="329" y="451" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,902) scale(1,-1)">Remaining core screens</text>
+			<text x="329" y="438" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,876) scale(1,-1)">Publication visibility / saved attempts</text>
+			<text x="329" y="425" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,850) scale(1,-1)">Countdown / server timing display</text>
 			<rect x="619" y="399" width="256" height="69" rx="5" ry="5" style="stroke: rgb(60%,41%,10%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,94%,83%); fill-rule: evenodd; stroke-dasharray: 5, 3;"/>
-			<text x="628" y="451" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,902) scale(1,-1)">Future screens</text>
-			<text x="628" y="438" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,876) scale(1,-1)">Account / history / ghost / friends</text>
-			<text x="628" y="425" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,850) scale(1,-1)">Rooms / live scores / leaderboard</text>
+			<text x="628" y="451" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,902) scale(1,-1)">Future screens</text>
+			<text x="628" y="438" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,876) scale(1,-1)">Account / history / ghost / friends</text>
+			<text x="628" y="425" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,850) scale(1,-1)">Rooms / live scores / leaderboard</text>
 			<rect x="23" y="230" width="154" height="91" rx="5" ry="5" style="stroke: rgb(15%,34%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(89%,94%,91%); fill-rule: evenodd;"/>
-			<text x="32" y="304" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,608) scale(1,-1)">Existing routing / admin</text>
-			<text x="32" y="291" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,582) scale(1,-1)">DRF quiz-list endpoint</text>
-			<text x="32" y="278" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,556) scale(1,-1)">QuizSerializer</text>
+			<text x="32" y="304" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,608) scale(1,-1)">Routing / admin / quiz APIs</text>
+			<text x="32" y="291" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,582) scale(1,-1)">List / build / play / grade</text>
+			<text x="32" y="278" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,556) scale(1,-1)">Validation / question factory</text>
 			<rect x="198" y="230" width="154" height="91" rx="5" ry="5" style="stroke: rgb(19%,36%,61%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(90%,93%,98%); fill-rule: evenodd; stroke-dasharray: 5, 3;"/>
-			<text x="207" y="304" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,608) scale(1,-1)">Planned quiz flow</text>
-			<text x="207" y="291" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,582) scale(1,-1)">Validation / publish / attempts</text>
-			<text x="207" y="278" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,556) scale(1,-1)">Feedback / scoring / deadlines</text>
+			<text x="207" y="304" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,608) scale(1,-1)">Planned attempt rules</text>
+			<text x="207" y="291" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,582) scale(1,-1)">Persist attempts / publication</text>
+			<text x="207" y="278" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,556) scale(1,-1)">Final scores / deadlines</text>
 			<rect x="373" y="230" width="154" height="91" rx="5" ry="5" style="stroke: rgb(60%,41%,10%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,94%,83%); fill-rule: evenodd; stroke-dasharray: 5, 3;"/>
-			<text x="382" y="304" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,608) scale(1,-1)">Future identity / history</text>
-			<text x="382" y="291" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,582) scale(1,-1)">Auth + ownership checks</text>
-			<text x="382" y="278" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,556) scale(1,-1)">Optional account-linked results</text>
+			<text x="382" y="304" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,608) scale(1,-1)">Future identity / history</text>
+			<text x="382" y="291" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,582) scale(1,-1)">Auth + ownership checks</text>
+			<text x="382" y="278" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,556) scale(1,-1)">Optional account-linked results</text>
 			<rect x="548" y="230" width="154" height="91" rx="5" ry="5" style="stroke: rgb(60%,41%,10%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,94%,83%); fill-rule: evenodd; stroke-dasharray: 5, 3;"/>
-			<text x="557" y="304" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,608) scale(1,-1)">Future room coordination</text>
-			<text x="557" y="291" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,582) scale(1,-1)">Channels WebSocket candidate</text>
-			<text x="557" y="278" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,556) scale(1,-1)">Host / join / reconnect / scores</text>
+			<text x="557" y="304" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,608) scale(1,-1)">Future room coordination</text>
+			<text x="557" y="291" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,582) scale(1,-1)">Channels WebSocket candidate</text>
+			<text x="557" y="278" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,556) scale(1,-1)">Host / join / reconnect / scores</text>
 			<rect x="723" y="230" width="154" height="91" rx="5" ry="5" style="stroke: rgb(60%,41%,10%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,94%,83%); fill-rule: evenodd; stroke-dasharray: 5, 3;"/>
-			<text x="732" y="304" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,608) scale(1,-1)">Future comparisons / social</text>
-			<text x="732" y="291" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,582) scale(1,-1)">Friends / ghost / leaderboard</text>
-			<text x="732" y="278" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,556) scale(1,-1)">Average / history queries</text>
+			<text x="732" y="304" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,608) scale(1,-1)">Future comparisons / social</text>
+			<text x="732" y="291" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,582) scale(1,-1)">Friends / ghost / leaderboard</text>
+			<text x="732" y="278" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,556) scale(1,-1)">Average / history queries</text>
 			<rect x="23" y="173" width="854" height="32" rx="5" ry="5" style="stroke: rgb(15%,34%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(89%,94%,91%); fill-rule: evenodd;"/>
-			<text x="32" y="188" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,376) scale(1,-1)">Django ORM | existing model definitions + proposed feature relationships</text>
-			<path d="M 100,230 L 100,205 Z" style="stroke: rgb(40%,47%,43%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 3;"/>
+			<text x="32" y="188" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,376) scale(1,-1)">Django ORM | existing model definitions + proposed feature relationships</text>
+			<path d="M 100,230 L 100,205 Z" style="stroke: #285943; stroke-linecap: butt; stroke-width: 1.5;"/>
 			<polygon points="100 205, 102.3971 209.3879, 97.60287 209.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,47%,43%); fill-rule: evenodd;"/>
 			<path d="M 275,230 L 275,205 Z" style="stroke: rgb(40%,47%,43%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 3;"/>
 			<polygon points="275 205, 277.3971 209.3879, 272.6029 209.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,47%,43%); fill-rule: evenodd;"/>
@@ -71,10 +71,11 @@
 			<path d="M 100,382 L 800,382 Z" style="stroke: rgb(40%,47%,43%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 3;"/>
 			<path d="M 100,382 L 100,321 Z" style="stroke: rgb(40%,47%,43%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 3;"/>
 			<polygon points="100 321, 102.3971 325.3879, 97.60287 325.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,47%,43%); fill-rule: evenodd;"/>
-			<text x="110" y="370" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,740) scale(1,-1)">HTTP routing</text>
+			<path d="M 153,399 L 153,382 L 100,382 L 100,321" style="fill:none;stroke:#285943;stroke-width:1.5"/>
+			<text x="110" y="370" style="font-family: Arial; font-size: 9px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,740) scale(1,-1)">HTTP routing (solid current / dashed proposed)</text>
 			<path d="M 625,382 L 625,321 Z" style="stroke: rgb(40%,47%,43%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 3;"/>
 			<polygon points="625 321, 627.3971 325.3879, 622.6029 325.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,47%,43%); fill-rule: evenodd;"/>
-			<text x="636" y="370" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,740) scale(1,-1)">WebSocket + score broadcasts (proposed)</text>
+			<text x="636" y="370" style="font-family: Arial; font-size: 9px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,740) scale(1,-1)">WebSocket + score broadcasts (proposed)</text>
 			<path d="M 100,321 L 100,340 Z" style="stroke: rgb(40%,47%,43%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 3;"/>
 			<polygon points="100 340, 97.60287 335.6121, 102.3971 335.6121" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,47%,43%); fill-rule: evenodd;"/>
 			<path d="M 100,340 L 800,340 Z" style="stroke: rgb(40%,47%,43%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 3;"/>
@@ -84,26 +85,26 @@
 			<polygon points="450 321, 452.3971 325.3879, 447.6029 325.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,47%,43%); fill-rule: evenodd;"/>
 			<path d="M 800,340 L 800,321 Z" style="stroke: rgb(40%,47%,43%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 3;"/>
 			<polygon points="800 321, 802.3971 325.3879, 797.6029 325.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,47%,43%); fill-rule: evenodd;"/>
-			<text x="215" y="217" style="font-family: Helvetica; font-size: 9px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,434) scale(1,-1)">Shared scoring and identity rules; feature records persist through ORM</text>
+			<text x="215" y="217" style="font-family: Arial; font-size: 9px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,434) scale(1,-1)">Shared scoring and identity rules; feature records persist through ORM</text>
 			<rect x="23" y="51" width="420" height="61" rx="5" ry="5" style="stroke: rgb(15%,34%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(89%,94%,91%); fill-rule: evenodd;"/>
-			<text x="32" y="95" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,190) scale(1,-1)">Configured MySQL 8.4</text>
-			<text x="32" y="82" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,164) scale(1,-1)">Existing entities: quiz/category/questions, user, session/player,</text>
-			<text x="32" y="69" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,138) scale(1,-1)">answer, result and leaderboard definitions (not all integrated)</text>
+			<text x="32" y="95" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,190) scale(1,-1)">Configured MySQL 8.4</text>
+			<text x="32" y="82" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,164) scale(1,-1)">Existing entities: quiz/category/questions, user, session/player,</text>
+			<text x="32" y="69" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,138) scale(1,-1)">answer, result and leaderboard definitions (not all integrated)</text>
 			<rect x="462" y="51" width="187" height="61" rx="5" ry="5" style="stroke: rgb(60%,41%,10%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(100%,94%,83%); fill-rule: evenodd; stroke-dasharray: 5, 3;"/>
-			<text x="471" y="95" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,190) scale(1,-1)">Proposed relationships</text>
-			<text x="471" y="82" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,164) scale(1,-1)">Account/attempt + room code</text>
-			<text x="471" y="69" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,138) scale(1,-1)">Friendship + best-run links</text>
+			<text x="471" y="95" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,190) scale(1,-1)">Proposed relationships</text>
+			<text x="471" y="82" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,164) scale(1,-1)">Account/attempt + room code</text>
+			<text x="471" y="69" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,138) scale(1,-1)">Friendship + best-run links</text>
 			<rect x="668" y="51" width="207" height="61" rx="5" ry="5" style="stroke: rgb(15%,34%,26%); stroke-linecap: butt; stroke-width: 1.2; fill: rgb(89%,94%,91%); fill-rule: evenodd;"/>
-			<text x="677" y="95" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,190) scale(1,-1)">SQLite for Django tests</text>
-			<text x="677" y="82" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,164) scale(1,-1)">Selected only by test command</text>
-			<text x="677" y="69" style="font-family: Helvetica; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,138) scale(1,-1)">Not another production store</text>
+			<text x="677" y="95" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,190) scale(1,-1)">SQLite for isolated tests</text>
+			<text x="677" y="82" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,164) scale(1,-1)">Django tests / Playwright server</text>
+			<text x="677" y="69" style="font-family: Arial; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,138) scale(1,-1)">Not another production store</text>
 			<path d="M 233,173 L 233,112 Z" style="stroke: rgb(40%,47%,43%); stroke-linecap: butt; stroke-width: 1;"/>
 			<polygon points="233 112, 235.3971 116.3879, 230.6029 116.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,47%,43%); fill-rule: evenodd;"/>
 			<path d="M 555,173 L 555,112 Z" style="stroke: rgb(40%,47%,43%); stroke-linecap: butt; stroke-width: 1; stroke-dasharray: 4, 3;"/>
 			<polygon points="555 112, 557.3971 116.3879, 552.6029 116.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,47%,43%); fill-rule: evenodd;"/>
 			<path d="M 771,173 L 771,112 Z" style="stroke: rgb(40%,47%,43%); stroke-linecap: butt; stroke-width: 1;"/>
 			<polygon points="771 112, 773.3971 116.3879, 768.6029 116.3879" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(40%,47%,43%); fill-rule: evenodd;"/>
-			<text x="15" y="14" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,28) scale(1,-1)">LEGEND: green solid = source/config present | blue dashed = planned core | amber dashed = future / candidate</text>
+			<text x="15" y="14" style="font-family: Arial; font-weight: bold; font-size: 10px;fill: rgb(12%,19%,16%); stroke:none;" transform="translate(0,28) scale(1,-1)">LEGEND: green solid = source/config present | blue dashed = planned core | amber dashed = future / candidate</text>
 		</g>
 	</g>
 </svg>

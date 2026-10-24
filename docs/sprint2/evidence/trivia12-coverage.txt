@@ -1,0 +1,9 @@
+Name                                     Stmts   Miss Branch BrPart  Cover
+--------------------------------------------------------------------------
+src\backend\trivia\models.py               233     73     20      2    65%
+src\backend\trivia\question_factory.py      14      0      4      0   100%
+src\backend\trivia\scoreCalc.py              6      6      2      0     0%
+src\backend\trivia\serializers.py          132      6     28      8    91%
+src\backend\trivia\views.py                 76      8      8      2    83%
+--------------------------------------------------------------------------
+TOTAL                                      461     93     62     12    76%

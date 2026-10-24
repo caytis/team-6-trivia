@@ -34,3 +34,9 @@ Repository evidence used: `docs/sprint1_testing_plan.md`, `docs/updated trivia c
 ## Boundary testing addition
 
 See [boundary value analysis](boundary-testing.md) and the **Boundary cases** sheet in the [test register](../sprint-2-test-case-register.xlsx): 16 local tests passed; CLI selection is explicitly blocked by BUG-S2-001. Application behavior is unchanged.
+
+## Browser testing addition
+
+The [TRIVIA-12 interim testing plan/report](trivia12-testing-report.md) consolidates current unit/integration/browser execution, selected-source coverage, technique derivation, [function mapping](function-test-map.csv), pending dependencies and the later-update checklist. It is partial ticket evidence, not a claim that other students' work or full acceptance is complete.
+
+[Playwright UI testing](ui-testing.md) covers the integrated frontend using real browsers, Django APIs and a fresh SQLite database. See [execution outcomes](ui-test-results.md), the **UI cases** sheet in the cumulative register, and `tests/ui/`. This evidence is separate from earlier HTTP-client, historical and boundary runs. Product bugs are documented in Jira without fixes in this change.

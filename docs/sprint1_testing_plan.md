@@ -93,6 +93,12 @@ Quiz
 
 ---
 
+### Sprint 2 addition: Playwright browser regression
+
+The [TRIVIA-12 interim testing plan/report](sprint2/trivia12-testing-report.md) now provides the consolidated Sprint 2 scope, execution schedule, technique strategy, current results, measured selected-source coverage and pending acceptance work. It supersedes no historical execution claim below.
+
+Playwright Test covers the integrated browser UI against Django/DRF using a disposable SQLite database. See [setup, scope, techniques and limits](sprint2/ui-testing.md), [execution results](sprint2/ui-test-results.md), and the **UI cases** sheet of [the cumulative test register](sprint-2-test-case-register.xlsx). These selected system regression scenarios supplement backend and architecture-prototype tests. They do not establish complete system/acceptance coverage. Historical Sprint 1 dates, counts and descriptions below remain as originally reported.
+
 ### 1.4 Testing Approach
 
 | Test Type | Description | Who | When |

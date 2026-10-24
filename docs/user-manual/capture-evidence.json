@@ -1,0 +1,35 @@
+{
+  "capturedAtUTC": "2026-10-24T19:40:34.185Z",
+  "browser": "Chromium",
+  "browserVersion": "156.0.8078.4",
+  "viewport": {
+    "width": 1280,
+    "height": 900
+  },
+  "database": "Disposable SQLite via tools/ui_tests/server.py",
+  "source": "Actual frontend and Django REST APIs; no mocked API responses",
+  "annotations": "Numbered yellow outlines added to live DOM for screenshots only; application source unchanged",
+  "screenshots": [
+    "01-home.png",
+    "02-browse.png",
+    "10-validation.png",
+    "03-quiz-details.png",
+    "04-multiple-choice.png",
+    "05-true-false.png",
+    "06-fill-blank.png",
+    "07-quiz-intro.png",
+    "08-answer-question.png",
+    "09-feedback.png",
+    "11-results.png"
+  ],
+  "verified": [
+    "home/browse navigation and filtering",
+    "build all 3 question types/new category",
+    "saved quiz reload",
+    "guest feedback/results 40/60"
+  ],
+  "limitations": [
+    "Docker/MySQL startup not independently exercised in this capture",
+    "teammate walkthrough pending"
+  ]
+}

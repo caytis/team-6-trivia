@@ -1,12 +1,12 @@
 # Architecture Documentation - Trivia Web App (Team 6)
 
-Revision: Sprint 2 / TRIVIA-21, 2026-10-20. This guide and its PDF replace the earlier diagram that kept future components in a separate table. The team confirmed that its architecture decisions remain unchanged.
+Revision: Sprint 2 / TRIVIA-21, updated 2026-10-24. The integrated diagram reflects the implemented frontend and APIs while distinguishing remaining core work and future extensions. Section 8 records the browser testing approach and results.
 
 ## 1. Scope and architectural decisions
 
-The intended complete system retains the three tiers: HTML/CSS/JavaScript presentation, Python/Django application logic, and relational storage through Django ORM. No new product framework or service has been adopted by this documentation change. The current repository also includes Django REST Framework for quiz listing; that existing endpoint is shown rather than removed or described as a newly approved architecture.
+The intended complete system retains the three tiers: HTML/CSS/JavaScript presentation, Python/Django application logic, and relational storage through Django ORM. No new product framework or service has been adopted by this documentation change. Django REST Framework provides category/quiz listing, quiz construction, playable questions and answer grading.
 
-MySQL 8.4 is configured for normal operation in docker-compose.yml. SQLite is selected by backend/settings.py for the Django test command; it is a separate test database, not a second production database. GitHub controls source versions. Django TestCase/unittest is the existing test runner. The older project description names pytest; this guide does not change test tooling. Figma remains the documented design tool.
+MySQL 8.4 is configured for normal operation in docker-compose.yml. SQLite is selected by backend/settings.py for the Django test command and by the isolated Playwright server settings; it is a separate test database, not a second production database. GitHub controls source versions. Django TestCase/unittest remains the backend test runner; Playwright Test is now used for browser UI regression. The older project description names pytest. Figma remains the documented design tool.
 
 ## 2. Main whole-system architecture diagram
 
@@ -19,13 +19,13 @@ Legend: green solid boxes/lines = present in the inspected source/configuration;
 ```mermaid
 flowchart TB
   subgraph P[Presentation tier - HTML / CSS / JavaScript]
-    B[Existing static home and quiz mockups]
-    C[Planned creator / catalogue / guest play / results / timer]
+    B[Implemented home / browse / creator / guest play / feedback / progress / results; browser-memory score and review]
+    C[Remaining countdown / publication visibility / saved-attempt UI]
     U[Future account / history / ghost / friends / room / leaderboard screens]
   end
   subgraph A[Application tier - Python / Django]
-    R[Existing URL router / admin / DRF quiz-list endpoint]
-    Q[Planned quiz validation / publication / attempts / scoring]
+    R[Existing router / admin / DRF category and quiz APIs; validation / factory / answer grading]
+    Q[Planned publication policy / persistent attempts / authoritative scores and deadlines]
     H[Future account authentication / ownership / history]
     W[Future room coordination / WebSocket consumers]
     G[Future friends / ghost comparison / leaderboard aggregation]
@@ -33,10 +33,10 @@ flowchart TB
   end
   subgraph D[Data tier]
     M[(Configured MySQL 8.4)]
-    T[(SQLite - Django tests only)]
+    T[(SQLite - isolated Django and Playwright tests)]
     F[Existing model definitions plus proposed account-attempt / room-code / friendship / best-run relationships]
   end
-  B -. HTTP integration planned .-> R
+  B -->|HTTP: list / build / play / check| R
   C -. HTTP .-> R
   U -. HTTP .-> R
   U -. WebSocket proposed .-> W
@@ -66,16 +66,16 @@ flowchart TB
 
 The source snapshot is evidence of component presence only. It does not replace functional testing or the model/migration repair in TRIVIA-28.
 
-- Presentation: src/frontend/index.html and quiz.html provide static mockups; css/theme.css and js files exist. The API and main JS files are currently empty. Browser/API integration, complete creator/results pages, and authoritative gameplay timing remain planned in this diagram.
-- Routing: backend/urls.py exposes admin/ and api/. trivia/urls.py exposes quizzes/; QuizListView and QuizSerializer list quiz metadata through Django REST Framework. This is a listing endpoint, not evidence of public publishing, sharing, answer submission, or multiplayer.
+- Presentation: implemented home, browse, create and quiz pages call the APIs. The browser displays feedback, progress and results and keeps current-run scores/review in memory. Countdown timing and saved attempts remain planned.
+- Routing: category/quiz listing, quiz building, playable question retrieval and per-answer grading are implemented as described in section 8. They do not establish publication visibility controls, persistent guest attempts or multiplayer.
 - Models: trivia/models.py defines User, Category, Quiz, Question, Choice, GameSession, Player, Answer, Leaderboard, LeaderboardEntry and GameResult, including question subclasses. Existing names differ from the old guide's PlayerAnswer. Model presence does not establish complete authentication, guest persistence, migrations, friendship, or room-code behavior.
 - Serving: Django WSGI/ASGI entry-point files exist. Channels consumers, WebSocket routes, a channel layer, and a verified real-time deployment are not configured in the inspected files. An ASGI file alone is not multiplayer support.
 
 ## 4. Core flow and data ownership
 
-The planned core is guest quiz creation with multiple-choice/free-response validation, category assignment and filtering, publication/share links, guest play, answer evaluation, feedback, score/summary, and configurable timer/progress. These interactions remain in the same application tier; the diagram does not prescribe replacing the current REST listing or introducing a new frontend framework.
+The implemented core supports guest quiz creation with multiple-choice, true/false and fill-in-the-blank validation, category assignment/filtering, guest play, answer grading, feedback, progress and browser-memory score/review. Remaining core responsibilities include publication visibility, durable attempts/results and countdown deadlines. These interactions remain in the same application tier; no new frontend framework is prescribed.
 
-Creator input travels from browser to Django routing, forms/validators or equivalent request validation, then ORM records. Listing/share requests return playable published quizzes. Guest answer submissions pass through attempt-state validation and scoring before persistence. Only then should the server reveal feedback and return progress/results. The browser displays countdown/progress; the intended server validates deadlines and accepts at most one finalized answer per attempt/question. These are planned responsibilities, not implemented guarantees.
+Creator input travels from the browser to DRF serializers and the question factory, then ORM records. Listing and play requests retrieve saved quizzes/questions. Answer-check requests grade an answer and return awarded points and the correct answer; the browser accumulates the current run's score and review. This path does not persist a guest attempt or enforce a question deadline. Planned attempt-state validation must persist authoritative results, validate deadlines and accept at most one finalized answer per attempt/question before returning finalized progress/results. The remaining countdown UI will render that server timing policy.
 
 Account links are optional for guest attempts. A future authenticated user may own quizzes and retain history; adding accounts must preserve SRS section 3 guest access. Completed attempts/results feed average-score, personal-best, ghost and leaderboard queries. The exact schema relationships and migration changes must be finalized with the model work; the diagram names responsibilities rather than claiming those relationships already exist.
 
@@ -118,8 +118,18 @@ References use the existing SRS section numbers and story numbers, not invented 
 - Acceptance 3: section 5 maps future components to all seven backlog stories plus average comparison, with rationale; section 6 aligns NFR assumptions and validation ownership with TRIVIA-20.
 - Acceptance 4: the complete-system design includes future responsibilities without committing them to this sprint or requiring their implementation this semester.
 
-Sources: docs/Project Description.pdf (backlog stories 1-7 and technology stack); docs/SRS.pdf (sections 1-4); the prior Architecture Diagram Guide.md section 7; sprint-1-grade.docx Design feedback item 3 and Sprint-1-transcript.docx 18:39-19:55 (LocalUVU parent folder); current source/configuration paths cited above. The professor requested future considerations in the main diagram. Source review date: 2026-10-20. Runtime verification and milestone compilation are separate work.
+Sources: docs/Project Description.pdf (backlog stories 1-7 and technology stack); docs/SRS.pdf (sections 1-4); the prior Architecture Diagram Guide.md section 7; sprint-1-grade.docx Design feedback item 3 and Sprint-1-transcript.docx 18:39-19:55 (LocalUVU parent folder); current source/configuration paths cited above. The professor requested future considerations in the main diagram. Current implementation inventory reviewed 2026-10-24. Runtime evidence is linked in section 8; milestone compilation remains separate work.
 
-## 8. Maintaining the diagram
+## 8. Integrated UI and Playwright testing addendum (2026-10-24)
+
+The newer frontend has working home, browse, create and quiz pages. JavaScript calls Django REST Framework on the same origin: quiz/category listing, `POST /api/quizzes/build/`, `GET /api/quizzes/<id>/play/`, and `POST /api/questions/<id>/check/`. The builder supports multiple-choice, true/false and fill-in-the-blank questions. Browser play presents per-question feedback, progress and a final review. The server grades each answer, while the browser accumulates score and answer history in memory. This does not implement durable guest attempts, a countdown deadline, accounts or multiplayer.
+
+The diagram, Mermaid source and PDF reflect this implementation boundary as of 2026-10-24. Current UI/API interactions are solid green; remaining core responsibilities and future extension flows retain their separate dashed styles.
+
+Playwright Test is a development dependency, outside the deployed application tiers. It drives real browsers through the frontend, Django HTTP APIs and ORM using a dedicated temporary SQLite database. The test launcher applies migrations and refuses to reuse a running app, protecting the normal MySQL database. Backend unit/integration tests still use Django TestCase/unittest. The MySQL architecture-concurrency prototype remains a separate validation activity.
+
+See docs/sprint2/ui-testing.md for setup, case mapping, deliberate API fault injection and limits; docs/sprint2/ui-test-results.md records observed results. The initial run passed 24 cases per engine in Chromium and WebKit, totaling 48 passing executions; all 24 Firefox executions were blocked by a local runtime error. The later user run at 18:51 UTC on 2026-10-24 passed all 72 executions across Chromium, Firefox and WebKit. This resolves the Firefox environment blocker, not all NFRs or branded Chrome/Edge/Safari compatibility. The interim plan/report is docs/sprint2/trivia12-testing-report.md. Historical Sprint 1 results are unchanged.
+
+## 9. Maintaining the diagram
 
 Use architecture-whole-system.svg for insertion into the cumulative document and the Mermaid source in section 2 for editable relationships. Keep the PDF, SVG and guide consistent after implementation changes. Update status using source and execution evidence rather than Jira status alone. Figma/draw.io versions should retain the same legend and flows if the team recreates the diagram there.
