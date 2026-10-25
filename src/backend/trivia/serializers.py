@@ -198,6 +198,14 @@ class QuizBuilderSerializer(serializers.Serializer):
     category = serializers.PrimaryKeyRelatedField(queryset=Category.objects.all(), required=False)
     new_category_name = serializers.CharField(max_length=255, required=False, allow_blank=True)
     new_category_description = serializers.CharField(required=False, allow_blank=True, default="")
+    # Omit or send null for an untimed quiz.
+    time_limit_seconds = serializers.IntegerField(
+        required=False,
+        allow_null=True,
+        default=None,
+        min_value=Quiz.MIN_TIME_LIMIT_SECONDS,
+        max_value=Quiz.MAX_TIME_LIMIT_SECONDS,
+    )
     questions = NewQuestionSerializer(many=True)
 
     def validate(self, data):
@@ -220,6 +228,7 @@ class QuizBuilderSerializer(serializers.Serializer):
             category=category,
             title=validated_data["title"],
             description=validated_data["description"],
+            time_limit_seconds=validated_data["time_limit_seconds"],
         )
 
         for question_data in validated_data["questions"]:

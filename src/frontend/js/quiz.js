@@ -31,6 +31,9 @@ const els = {
     playAgainBtn: document.getElementById("play-again-btn"),
     resultsReview: document.getElementById("results-review"),
     reviewTally: document.getElementById("review-tally"),
+    timer: document.getElementById("timer"),
+    timerText: document.getElementById("timer-text"),
+    resultsTime: document.getElementById("results-time"),
 };
 
 const game = {
@@ -39,9 +42,25 @@ const game = {
     index: 0,
     score: 0,
     correctCount: 0,
-    // One entry per answered question, shown on the results screen:
-    // { question, yourAnswer, correctAnswer, correct, pointsAwarded }
+    // One entry per question, shown on the results screen:
+    // { question, yourAnswer, correctAnswer, correct, pointsAwarded, unanswered }
     history: [],
+    // Bumped on every (re)start so answer checks from an earlier attempt are ignored.
+    attempt: 0,
+    finished: false,
+    // Timer (only for quizzes with time_limit_seconds)
+    startedAt: 0,
+    deadline: null,
+    timerId: null,
+    timedOut: false,
+};
+
+const TIMER_TICK_MS = 250;
+const TIMER_BASE_CLASSES =
+    "inline-flex items-center gap-2 px-3 py-1 rounded-full border text-sm font-semibold tabular-nums transition";
+const TIMER_STATE_CLASSES = {
+    normal: "border-[var(--color-border)] text-[var(--color-text)]",
+    low: "border-[var(--color-error)] text-[var(--color-error)] bg-[var(--color-error-soft)] animate-pulse",
 };
 
 const OPTION_BASE_CLASSES =
@@ -91,7 +110,13 @@ function renderIntro() {
     els.category.textContent = quiz.category_name;
     els.title.textContent = quiz.title;
     els.description.textContent = quiz.description || "No description yet.";
-    els.stats.textContent = `${pluralize(questions.length, "question")} · ${pluralize(totalPoints(), "point")} possible`;
+    els.stats.textContent = [
+        pluralize(questions.length, "question"),
+        `${pluralize(totalPoints(), "point")} possible`,
+        quiz.time_limit_seconds
+            ? `⏱ ${formatTimeLimit(quiz.time_limit_seconds)} time limit (the quiz ends when time runs out)`
+            : "No time limit",
+    ].join(" · ");
 
     if (questions.length === 0) {
         els.startBtn.disabled = true;
@@ -108,8 +133,53 @@ function startQuiz() {
     game.score = 0;
     game.correctCount = 0;
     game.history = [];
+    game.attempt += 1;
+    game.finished = false;
+    startTimer();
     renderQuestion();
     showView("question");
+}
+
+// ---------- Timer (whole quiz) ----------
+
+function startTimer() {
+    stopTimer();
+    game.startedAt = Date.now();
+    game.timedOut = false;
+
+    const limit = game.quiz.time_limit_seconds;
+    if (!limit) {
+        game.deadline = null;
+        els.timer.classList.add("hidden");
+        return;
+    }
+
+    // Track a deadline (not a countdown of ticks) so the timer stays accurate
+    // even if the browser throttles intervals in a background tab.
+    game.deadline = game.startedAt + limit * 1000;
+    els.timer.classList.remove("hidden");
+    tickTimer();
+    game.timerId = setInterval(tickTimer, TIMER_TICK_MS);
+}
+
+function stopTimer() {
+    clearInterval(game.timerId);
+    game.timerId = null;
+}
+
+function tickTimer() {
+    const remaining = (game.deadline - Date.now()) / 1000;
+    const limit = game.quiz.time_limit_seconds;
+    // Warn for the last 25% of the time, capped at 30 seconds.
+    const isLow = remaining <= Math.min(30, limit * 0.25);
+
+    els.timerText.textContent = formatClock(remaining);
+    els.timer.className = `${TIMER_BASE_CLASSES} ${TIMER_STATE_CLASSES[isLow ? "low" : "normal"]}`;
+
+    if (remaining <= 0) {
+        game.timedOut = true;
+        finishQuiz();
+    }
 }
 
 function renderQuestion() {
@@ -224,12 +294,15 @@ async function submitAnswer(event) {
     if (!answer || !els.nextBtn.classList.contains("hidden")) return;
 
     const question = game.questions[game.index];
+    const attempt = game.attempt;
     els.submitBtn.disabled = true;
     els.submitBtn.textContent = "Checking...";
     els.options.querySelectorAll("input").forEach((input) => (input.disabled = true));
 
     try {
         const result = await api.checkAnswer(question.id, answer);
+        // Time ran out (or the player restarted) while this answer was being checked.
+        if (game.finished || attempt !== game.attempt) return;
         if (result.correct) {
             game.score += result.points_awarded;
             game.correctCount += 1;
@@ -248,6 +321,7 @@ async function submitAnswer(event) {
         els.nextBtn.focus();
     } catch (error) {
         console.error(error);
+        if (game.finished || attempt !== game.attempt) return;
         els.options.querySelectorAll("input").forEach((input) => (input.disabled = false));
         els.submitBtn.disabled = false;
         els.submitBtn.textContent = "Submit Answer";
@@ -261,8 +335,29 @@ function nextQuestion() {
     if (game.index < game.questions.length) {
         renderQuestion();
     } else {
-        renderResults();
+        finishQuiz();
     }
+}
+
+// Ends the quiz (last question done, or time ran out) and shows the results.
+function finishQuiz() {
+    if (game.finished) return;
+    game.finished = true;
+    stopTimer();
+
+    // Anything not answered before time ran out counts as wrong.
+    game.questions.slice(game.history.length).forEach((question) => {
+        game.history.push({
+            question,
+            yourAnswer: null,
+            correctAnswer: null,
+            correct: false,
+            pointsAwarded: 0,
+            unanswered: true,
+        });
+    });
+
+    renderResults();
 }
 
 // ---------- Results ----------
@@ -274,9 +369,12 @@ function renderResults() {
 
     els.resultsScore.textContent = `${game.score} / ${possible}`;
     els.resultsSummary.textContent = `You answered ${game.correctCount} of ${total} correctly (${percent}%).`;
+    renderResultsTime();
     renderReview();
 
-    if (percent === 100) {
+    if (game.timedOut) {
+        els.resultsMessage.textContent = "Time's up! ⏰";
+    } else if (percent === 100) {
         els.resultsMessage.textContent = "Perfect score! 🏆";
     } else if (percent >= 70) {
         els.resultsMessage.textContent = "Great job! 🎉";
@@ -289,32 +387,61 @@ function renderResults() {
     showView("results");
 }
 
+function renderResultsTime() {
+    const limit = game.quiz.time_limit_seconds;
+    if (!limit) {
+        els.resultsTime.classList.add("hidden");
+        return;
+    }
+
+    const used = Math.min(limit, (Date.now() - game.startedAt) / 1000);
+    const unanswered = game.history.filter((entry) => entry.unanswered).length;
+    els.resultsTime.textContent = game.timedOut
+        ? `You ran out of time with ${pluralize(unanswered, "question")} left.`
+        : `Finished in ${formatClock(used)} of ${formatClock(limit)}.`;
+    els.resultsTime.classList.remove("hidden");
+}
+
 function renderReview() {
-    const wrongCount = game.history.length - game.correctCount;
-    els.reviewTally.textContent = `${game.correctCount} right · ${wrongCount} wrong`;
+    const unansweredCount = game.history.filter((entry) => entry.unanswered).length;
+    const wrongCount = game.history.length - game.correctCount - unansweredCount;
+    els.reviewTally.textContent = [
+        `${game.correctCount} right`,
+        `${wrongCount} wrong`,
+        unansweredCount && `${unansweredCount} unanswered`,
+    ].filter(Boolean).join(" · ");
 
     els.resultsReview.innerHTML = game.history
         .map((entry, index) => {
             const { question, correct } = entry;
-            const color = correct ? "var(--color-success)" : "var(--color-error)";
+            const color = correct
+                ? "var(--color-success)"
+                : entry.unanswered
+                  ? "var(--color-text-muted)"
+                  : "var(--color-error)";
+            const background = correct
+                ? "var(--color-success-soft)"
+                : entry.unanswered
+                  ? "transparent"
+                  : "var(--color-error-soft)";
             // Fill in the blank: show the sentence with the blank drawn as a line.
             const questionHtml = isFillInTheBlank(question)
                 ? escapeHtml(question.text).replace(BLANK_PATTERN, '<span class="inline-block w-16 border-b-2 border-[var(--color-text-muted)] mx-1"></span>')
                 : escapeHtml(question.text);
 
             return `
-                <li class="p-4 md:p-5 rounded-xl border border-[${color}] bg-[var(${correct ? "--color-success-soft" : "--color-error-soft"})]">
+                <li class="p-4 md:p-5 rounded-xl border border-[${color}] ${entry.unanswered ? "border-dashed" : ""} bg-[${background}]">
                     <div class="flex justify-between items-start gap-4 mb-3">
                         <p class="font-semibold">
                             <span class="text-[var(--color-text-muted)] mr-1">${index + 1}.</span>${questionHtml}
                         </p>
                         <span class="shrink-0 text-sm font-bold text-[${color}]">
-                            ${correct ? `✓ +${entry.pointsAwarded}` : "✕ 0"} pts
+                            ${correct ? `✓ +${entry.pointsAwarded}` : entry.unanswered ? "– 0" : "✕ 0"} pts
                         </span>
                     </div>
                     <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
                         <dt class="text-[var(--color-text-muted)]">Your answer</dt>
-                        <dd class="font-medium text-[${color}]">${escapeHtml(entry.yourAnswer)}</dd>
+                        <dd class="font-medium text-[${color}]">${entry.unanswered ? "Not answered (time ran out)" : escapeHtml(entry.yourAnswer)}</dd>
                         ${
                             correct || !entry.correctAnswer
                                 ? ""

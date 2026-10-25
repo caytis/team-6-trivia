@@ -31,6 +31,10 @@ const els = {
     newCategoryFields: document.getElementById("new-category-fields"),
     newCategoryName: document.getElementById("new-category-name"),
     newCategoryDescription: document.getElementById("new-category-description"),
+    timerEnabled: document.getElementById("timer-enabled"),
+    timerFields: document.getElementById("timer-fields"),
+    timerMinutes: document.getElementById("timer-minutes"),
+    timerSeconds: document.getElementById("timer-seconds"),
     questions: document.getElementById("questions"),
     questionSummary: document.getElementById("question-summary"),
     errors: document.getElementById("form-errors"),
@@ -355,6 +359,31 @@ function handleCategoryChange() {
 // ---------- Validation + submit ----------
 
 // Mirrors the checks in QuizBuilderSerializer so most mistakes are caught before the request.
+// Matches Quiz.MIN_TIME_LIMIT_SECONDS / MAX_TIME_LIMIT_SECONDS on the backend.
+const MIN_TIME_LIMIT_SECONDS = 10;
+const MAX_TIME_LIMIT_SECONDS = 3 * 60 * 60;
+
+// Total seconds from the minutes/seconds inputs, or null when the timer is off.
+function timeLimitSeconds() {
+    if (!els.timerEnabled.checked) return null;
+    const minutes = Number(els.timerMinutes.value) || 0;
+    const seconds = Number(els.timerSeconds.value) || 0;
+    return Math.round(minutes * 60 + seconds);
+}
+
+function handleTimerToggle() {
+    els.timerFields.classList.toggle("hidden", !els.timerEnabled.checked);
+    if (els.timerEnabled.checked) els.timerMinutes.focus();
+}
+
+function handleTimerPreset(event) {
+    const button = event.target.closest("[data-timer-preset]");
+    if (!button) return;
+    const total = Number(button.dataset.timerPreset);
+    els.timerMinutes.value = Math.floor(total / 60);
+    els.timerSeconds.value = total % 60;
+}
+
 function validate() {
     const errors = [];
 
@@ -362,6 +391,10 @@ function validate() {
     if (!els.category.value) errors.push("Choose a category.");
     if (els.category.value === NEW_CATEGORY && !els.newCategoryName.value.trim()) {
         errors.push("Enter a name for the new category.");
+    }
+    const limit = timeLimitSeconds();
+    if (limit !== null && (limit < MIN_TIME_LIMIT_SECONDS || limit > MAX_TIME_LIMIT_SECONDS)) {
+        errors.push(`The time limit must be between ${MIN_TIME_LIMIT_SECONDS} seconds and ${MAX_TIME_LIMIT_SECONDS / 3600} hours.`);
     }
     if (questions.length === 0) errors.push("Add at least one question.");
 
@@ -397,6 +430,7 @@ function buildPayload() {
     const payload = {
         title: els.title.value.trim(),
         description: els.description.value.trim(),
+        time_limit_seconds: timeLimitSeconds(),
         questions: questions.map((question) => {
             const data = {
                 text: question.text.trim(),
@@ -503,6 +537,8 @@ els.form.addEventListener("input", handleFieldChange);
 els.form.addEventListener("change", handleFieldChange);
 els.form.addEventListener("submit", handleSubmit);
 els.category.addEventListener("change", handleCategoryChange);
+els.timerEnabled.addEventListener("change", handleTimerToggle);
+els.timerFields.addEventListener("click", handleTimerPreset);
 
 questions.push(newQuestion("MULTIPLE_CHOICE"));
 render();

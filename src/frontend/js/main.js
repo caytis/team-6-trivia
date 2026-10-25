@@ -13,6 +13,22 @@ function pluralize(count, word) {
     return `${count} ${word}${count === 1 ? "" : "s"}`;
 }
 
+// 90 -> "1:30", 3725 -> "1:02:05"
+function formatClock(totalSeconds) {
+    const seconds = Math.max(0, Math.ceil(totalSeconds));
+    const h = Math.floor(seconds / 3600);
+    const m = Math.floor((seconds % 3600) / 60);
+    const s = String(seconds % 60).padStart(2, "0");
+    return h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`;
+}
+
+// 90 -> "1 min 30 sec", 300 -> "5 min"
+function formatTimeLimit(totalSeconds) {
+    const m = Math.floor(totalSeconds / 60);
+    const s = totalSeconds % 60;
+    return [m && `${m} min`, s && `${s} sec`].filter(Boolean).join(" ");
+}
+
 // Card linking to a quiz's own page (quiz.html?id=...).
 function renderQuizCard(quiz) {
     const description = quiz.description || "No description yet.";
@@ -26,7 +42,9 @@ function renderQuizCard(quiz) {
             <h3 class="text-xl font-bold mb-2">${escapeHtml(quiz.title)}</h3>
             <p class="text-[var(--color-text-muted)] mb-6 flex-1">${escapeHtml(description)}</p>
             <div class="flex justify-between items-center text-sm">
-                <span class="text-[var(--color-text-muted)]">${pluralize(quiz.question_count, "question")}</span>
+                <span class="text-[var(--color-text-muted)]">
+                    ${pluralize(quiz.question_count, "question")}${quiz.time_limit_seconds ? ` · ⏱ ${formatTimeLimit(quiz.time_limit_seconds)}` : ""}
+                </span>
                 <span class="font-semibold text-[var(--color-accent)] group-hover:translate-x-1 transition">Play →</span>
             </div>
         </a>

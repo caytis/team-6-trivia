@@ -67,7 +67,14 @@
         <section id="question-view" class="hidden bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl p-6 md:p-8">
             <div class="flex justify-between items-center mb-3">
                 <span id="progress-label" class="text-sm font-medium"></span>
-                <span id="progress-percent" class="text-sm font-medium text-[var(--color-accent)]"></span>
+                <div class="flex items-center gap-3">
+                    <!-- Whole-quiz countdown; hidden for untimed quizzes -->
+                    <span id="timer" class="hidden" role="timer" aria-live="off" aria-label="Time remaining">
+                        <span aria-hidden="true">⏱</span>
+                        <span id="timer-text"></span>
+                    </span>
+                    <span id="progress-percent" class="text-sm font-medium text-[var(--color-accent)]"></span>
+                </div>
             </div>
 
             <div class="w-full h-2 bg-[var(--color-progress-track)] rounded-full overflow-hidden mb-8">
@@ -102,7 +109,9 @@
             <p id="results-message" class="text-2xl md:text-3xl font-bold mb-6"></p>
             <p class="text-sm text-[var(--color-text-muted)] mb-1">Your score</p>
             <p id="results-score" class="text-5xl font-bold text-[var(--color-accent)] mb-4"></p>
-            <p id="results-summary" class="text-[var(--color-text-muted)] mb-8"></p>
+            <p id="results-summary" class="text-[var(--color-text-muted)] mb-2"></p>
+            <p id="results-time" class="hidden text-sm text-[var(--color-text-muted)]"></p>
+            <div class="mb-8"></div>
 
             <div class="flex flex-col sm:flex-row gap-3">
                 <button id="play-again-btn" type="button"

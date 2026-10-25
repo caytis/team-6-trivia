@@ -93,8 +93,13 @@ class Quiz(models.Model):
     )
     title = models.CharField(max_length=255)
     description = models.TextField(blank=True)
+    # Time allowed for the whole quiz; null means untimed.
+    time_limit_seconds = models.PositiveIntegerField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    MIN_TIME_LIMIT_SECONDS = 10
+    MAX_TIME_LIMIT_SECONDS = 3 * 60 * 60
 
     def get_questions(self):
         return self.questions.all()

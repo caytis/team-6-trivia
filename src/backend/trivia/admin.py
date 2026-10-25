@@ -43,7 +43,7 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Quiz)
 class QuizAdmin(admin.ModelAdmin):
-    list_display = ("title", "category", "created_at")
+    list_display = ("title", "category", "time_limit_seconds", "created_at")
     list_filter = ("category",)
     inlines = [QuestionInline]
 
