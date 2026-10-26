@@ -1,0 +1,23 @@
+Sprint 2 equivalence-partition test execution
+Date: 2026-10-25 (local review date)
+Command: python src/backend/manage.py test trivia.test_equivalence_partitions --verbosity=2
+Environment: Python 3.13.1 host runtime; Django and Django REST Framework not installed
+Dependency installation attempt: pip install Django>=5.2,<5.3 djangorestframework
+Dependency installation outcome: failed; package index hostname could not be resolved (temporary failure in name resolution).
+
+Traceback (most recent call last):
+  File "/mnt/data/team-6-work/team-6-trivia-main/src/backend/manage.py", line 11, in main
+    from django.core.management import execute_from_command_line
+ModuleNotFoundError: No module named 'django'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/mnt/data/team-6-work/team-6-trivia-main/src/backend/manage.py", line 22, in <module>
+    main()
+    ~~~~^^
+  File "/mnt/data/team-6-work/team-6-trivia-main/src/backend/manage.py", line 13, in main
+    raise ImportError(
+    ...<3 lines>...
+    ) from exc
+ImportError: Couldn't import Django. Are you sure it's installed and available on your PYTHONPATH environment variable? Did you forget to activate a virtual environment?

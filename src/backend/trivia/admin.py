@@ -16,6 +16,9 @@ from .models import (
     Quiz,
     TrueFalseQuestion,
     User,
+    QuizAttempt,
+    QuizResponse,
+    UserAnswer,
 )
 
 
@@ -52,12 +55,12 @@ class QuizAdmin(admin.ModelAdmin):
 class QuestionAdmin(admin.ModelAdmin):
     list_display = ("text", "quiz", "question_type", "difficulty", "points")
     list_filter = ("quiz", "question_type", "difficulty")
+    inlines = [ChoiceInline]
 
 
 @admin.register(MultipleChoiceQuestion)
 class MultipleChoiceQuestionAdmin(admin.ModelAdmin):
     list_display = ("text", "quiz", "correct_option")
-    inlines = [ChoiceInline]
 
 
 @admin.register(TrueFalseQuestion)
@@ -113,3 +116,26 @@ class GameResultAdmin(admin.ModelAdmin):
 class UserAdmin(admin.ModelAdmin):
     list_display = ("username", "email", "is_active", "created_at")
     list_filter = ("is_active",)
+
+
+@admin.register(QuizAttempt)
+class QuizAttemptAdmin(admin.ModelAdmin):
+    list_display = ("player_name", "quiz", "score", "current_position", "started_at", "completed_at")
+    list_filter = ("quiz", "completed_at")
+    search_fields = ("player_name", "quiz__title")
+    exclude = ("owner_token",)
+    readonly_fields = ("started_at", "completed_at", "question_order", "current_position", "question_started_at", "question_deadline", "attempt_deadline")
+
+
+@admin.register(QuizResponse)
+class QuizResponseAdmin(admin.ModelAdmin):
+    list_display = ("attempt", "question", "status", "is_correct", "points_awarded", "answered_at")
+    list_filter = ("status", "is_correct", "question__question_type")
+    search_fields = ("attempt__player_name", "question__text", "answer_text")
+    readonly_fields = ("answered_at",)
+
+
+@admin.register(UserAnswer)
+class UserAnswerAdmin(admin.ModelAdmin):
+    list_display = ("game_session", "question", "selected_choice", "answered_at")
+    list_filter = ("answered_at",)

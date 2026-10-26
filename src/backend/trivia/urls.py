@@ -16,6 +16,8 @@ from .views import (
     LeaderboardViewSet,
     LeaderboardEntryViewSet,
     GameResultViewSet,
+    QuizAttemptViewSet,
+    QuizResponseViewSet,
 )
 
 router = DefaultRouter()
@@ -34,6 +36,8 @@ router.register("answers", AnswerViewSet)
 router.register("leaderboards", LeaderboardViewSet)
 router.register("leaderboard-entries", LeaderboardEntryViewSet)
 router.register("game-results", GameResultViewSet)
+router.register("quiz-attempts", QuizAttemptViewSet)
+router.register("quiz-responses", QuizResponseViewSet)
 
 urlpatterns = [
     path("", include(router.urls)),

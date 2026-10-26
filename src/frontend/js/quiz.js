@@ -47,6 +47,7 @@ const game = {
     history: [],
     // Bumped on every (re)start so answer checks from an earlier attempt are ignored.
     attempt: 0,
+    attemptId: null,
     finished: false,
     // Timer (only for quizzes with time_limit_seconds)
     startedAt: 0,
@@ -128,16 +129,31 @@ function renderIntro() {
 
 // ---------- Questions ----------
 
-function startQuiz() {
+async function startQuiz() {
     game.index = 0;
     game.score = 0;
     game.correctCount = 0;
     game.history = [];
     game.attempt += 1;
+    const localAttempt = game.attempt;
+    game.attemptId = null;
     game.finished = false;
-    startTimer();
-    renderQuestion();
-    showView("question");
+    els.startBtn.disabled = true;
+    try {
+        const savedAttempt = await api.createAttempt(game.quiz.id, "Guest");
+        if (localAttempt !== game.attempt) return;
+        game.attemptId = savedAttempt.id;
+        startTimer();
+        renderQuestion();
+        showView("question");
+    } catch (error) {
+        console.error(error);
+        if (localAttempt === game.attempt) {
+            showError("Couldn't start this quiz attempt. Please go back and try again.");
+        }
+    } finally {
+        els.startBtn.disabled = false;
+    }
 }
 
 // ---------- Timer (whole quiz) ----------
@@ -300,7 +316,7 @@ async function submitAnswer(event) {
     els.options.querySelectorAll("input").forEach((input) => (input.disabled = true));
 
     try {
-        const result = await api.checkAnswer(question.id, answer);
+        const result = await api.submitAnswer(game.attemptId, question.id, answer);
         // Time ran out (or the player restarted) while this answer was being checked.
         if (game.finished || attempt !== game.attempt) return;
         if (result.correct) {
@@ -358,6 +374,9 @@ function finishQuiz() {
     });
 
     renderResults();
+    if (game.attemptId) {
+        api.completeAttempt(game.attemptId).catch((error) => console.error("Couldn't complete saved quiz attempt", error));
+    }
 }
 
 // ---------- Results ----------

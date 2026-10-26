@@ -2,6 +2,7 @@ import re
 
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
+from django.utils import timezone
 from django.contrib.auth.hashers import make_password, check_password
 
 
@@ -88,7 +89,9 @@ class Quiz(models.Model):
     id = models.AutoField(primary_key=True)
     category = models.ForeignKey(
         Category,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="quizzes"
     )
     title = models.CharField(max_length=255)
@@ -118,14 +121,21 @@ class Question(models.Model):
     text = models.TextField()
     question_type = models.CharField(
         max_length=20,
-        choices=QuestionType.choices
+        choices=QuestionType.choices,
+        default=QuestionType.MULTIPLE_CHOICE,
     )
     difficulty = models.CharField(
         max_length=10,
-        choices=Difficulty.choices
+        choices=Difficulty.choices,
+        default=Difficulty.EASY,
     )
     points = models.IntegerField(default=1)
     media_url = models.URLField(blank=True, null=True)
+
+    @property
+    def choices(self):
+        """Legacy alias retained while callers migrate to the options relation."""
+        return self.options
 
     def get_formatted_text(self):
         return self.text
@@ -139,7 +149,10 @@ class Question(models.Model):
         return self
 
     def is_correct(self, answer):
-        return False
+        try:
+            return self.options.filter(pk=int(answer), is_correct=True).exists()
+        except (TypeError, ValueError):
+            return self.options.filter(text__iexact=str(answer).strip(), is_correct=True).exists()
 
     def __str__(self):
         return self.text
@@ -158,9 +171,9 @@ class MultipleChoiceQuestion(Question):
         return self.options.all()
 
     def is_correct(self, answer):
-        if self.correct_option_id is None:
-            return False
-        return str(answer) == str(self.correct_option_id)
+        if self.correct_option_id is not None and str(answer) == str(self.correct_option_id):
+            return True
+        return self.options.filter(pk=answer, is_correct=True).exists() if str(answer).isdigit() else self.options.filter(text__iexact=str(answer).strip(), is_correct=True).exists()
 
 
 class TrueFalseQuestion(Question):
@@ -197,11 +210,12 @@ class FillInTheBlankQuestion(Question):
 class Choice(models.Model):
     id = models.AutoField(primary_key=True)
     question = models.ForeignKey(
-        MultipleChoiceQuestion,
+        Question,
         on_delete=models.CASCADE,
         related_name="options"
     )
     text = models.CharField(max_length=255)
+    is_correct = models.BooleanField(default=False)
 
     def __str__(self):
         return self.text
@@ -211,10 +225,15 @@ class GameSession(models.Model):
     id = models.AutoField(primary_key=True)
     host = models.ForeignKey(
         User,
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="hosted_sessions"
     )
-    game_mode = models.CharField(max_length=100)
+    quiz = models.ForeignKey(Quiz, on_delete=models.SET_NULL, null=True, blank=True, related_name="game_sessions")
+    player_name = models.CharField(max_length=150, default="Guest")
+    score = models.IntegerField(default=0)
+    game_mode = models.CharField(max_length=100, default="CLASSIC")
     status = models.CharField(
         max_length=20,
         choices=GameStatus.choices,
@@ -228,13 +247,13 @@ class GameSession(models.Model):
 
     def start(self):
         self.status = GameStatus.IN_PROGRESS
-        self.started_at = models.DateTimeField
-        self.save()
+        self.started_at = timezone.now()
+        self.save(update_fields=["status", "started_at"])
 
     def end(self):
         self.status = GameStatus.FINISHED
-        self.ended_at = models.DateTimeField
-        self.save()
+        self.ended_at = timezone.now()
+        self.save(update_fields=["status", "ended_at"])
 
     def add_player(self, user_id):
         user = User.objects.get(id=user_id)
@@ -257,11 +276,9 @@ class GameSession(models.Model):
         ).delete()
 
     def get_current_question(self):
-        questions = list(
-            Question.objects.filter(
-                category__game_sessions=self
-            )
-        )
+        if self.quiz_id is None:
+            return None
+        questions = list(self.quiz.questions.order_by("id"))
 
         if not questions:
             return None
@@ -278,7 +295,8 @@ class GameSession(models.Model):
         ).first()
 
     def __str__(self):
-        return f"Game Session {self.id}"
+        quiz_title = self.quiz.title if self.quiz_id else "Unassigned quiz"
+        return f"{self.player_name} — {quiz_title}"
 
 
 class Player(models.Model):
@@ -431,3 +449,79 @@ class GameResult(models.Model):
 
     def __str__(self):
         return f"{self.user.username} - {self.score}"
+
+class UserAnswer(models.Model):
+    """Compatibility record for the original session-based gameplay schema."""
+
+    game_session = models.ForeignKey(GameSession, on_delete=models.CASCADE, related_name="user_answers")
+    question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="user_answers")
+    selected_choice = models.ForeignKey(Choice, on_delete=models.SET_NULL, null=True, blank=True, related_name="user_answers")
+    answered_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        choice_text = self.selected_choice.text if self.selected_choice_id else "No choice"
+        return f"{self.game_session.player_name} — {self.question.text} — {choice_text}"
+
+
+class QuizAttempt(models.Model):
+    """A single anonymous or named guest's attempt at a quiz."""
+
+    quiz = models.ForeignKey(Quiz, on_delete=models.PROTECT, related_name="attempts")
+    player_name = models.CharField(max_length=150, default="Guest")
+    score = models.IntegerField(default=0)
+    started_at = models.DateTimeField(auto_now_add=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    # A session-scoped capability binds this attempt to its anonymous browser.
+    owner_token = models.CharField(max_length=64, db_index=True, blank=True, default="")
+    # Snapshot the ordered question IDs so refreshes/retries cannot change order.
+    question_order = models.JSONField(default=list, blank=True)
+    current_position = models.PositiveIntegerField(default=0)
+    question_started_at = models.DateTimeField(null=True, blank=True)
+    question_deadline = models.DateTimeField(null=True, blank=True)
+    attempt_deadline = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ("-started_at", "-pk")
+
+    @property
+    def is_complete(self):
+        return self.completed_at is not None
+
+    def complete(self, score=None):
+        if score is not None:
+            self.score = score
+        self.completed_at = timezone.now()
+        self.save(update_fields=["score", "completed_at"])
+
+    def __str__(self):
+        return f"{self.player_name} — {self.quiz.title}"
+
+
+class QuizResponse(models.Model):
+    """Persist one submitted answer and its grading result for an attempt."""
+
+    class Status(models.TextChoices):
+        SUBMITTED = "SUBMITTED", "Submitted"
+        TIMED_OUT = "TIMED_OUT", "Timed out"
+        UNANSWERED = "UNANSWERED", "Unanswered"
+
+    attempt = models.ForeignKey(QuizAttempt, on_delete=models.CASCADE, related_name="responses")
+    question = models.ForeignKey(Question, on_delete=models.PROTECT, related_name="quiz_responses")
+    answer_text = models.TextField()
+    selected_choice = models.ForeignKey(
+        Choice, on_delete=models.SET_NULL, null=True, blank=True, related_name="quiz_responses"
+    )
+    is_correct = models.BooleanField(default=False)
+    points_awarded = models.IntegerField(default=0)
+    timed_out = models.BooleanField(default=False)
+    status = models.CharField(max_length=12, choices=Status.choices, default=Status.SUBMITTED)
+    answered_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ("answered_at", "pk")
+        constraints = [
+            models.UniqueConstraint(fields=("attempt", "question"), name="unique_response_per_attempt_question")
+        ]
+
+    def __str__(self):
+        return f"Attempt {self.attempt_id} — Question {self.question_id}"
