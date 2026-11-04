@@ -1,6 +1,7 @@
 
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
+from . import auth_views
 from .views import (
     UserViewSet,
     CategoryViewSet,
@@ -40,5 +41,10 @@ router.register("quiz-attempts", QuizAttemptViewSet)
 router.register("quiz-responses", QuizResponseViewSet)
 
 urlpatterns = [
+    path("auth/csrf/", auth_views.csrf, name="auth-csrf"),
+    path("auth/me/", auth_views.me, name="auth-me"),
+    path("auth/register/", auth_views.register, name="auth-register"),
+    path("auth/login/", auth_views.login_view, name="auth-login"),
+    path("auth/logout/", auth_views.logout_view, name="auth-logout"),
     path("", include(router.urls)),
 ]

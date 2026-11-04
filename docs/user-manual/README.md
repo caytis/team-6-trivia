@@ -141,3 +141,8 @@ npx playwright test --config tools/manual/playwright.config.js
 ```
 
 Agent verification of screenshots/links is separate from the required teammate walkthrough. See [validation checklist](teammate-walkthrough.md) for the pending independent check.
+
+
+## Accounts (new)
+
+Select **Create account** in the top bar, enter a username, email, and a password twice, and you are signed in. Your name appears in the top bar and stays after a refresh; **Log out** ends the session. Guests can still browse and play without an account. See `docs/accounts.md` for rules and limits. (Screenshots of the two new pages are still to be added.)
