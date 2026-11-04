@@ -19,6 +19,8 @@ from .models import (
     Leaderboard,
     LeaderboardEntry,
     GameResult,
+    QuizAttempt,
+    QuizResponse,
 )
 
 
@@ -81,25 +83,25 @@ class QuestionSerializer(serializers.ModelSerializer):
 class MultipleChoiceQuestionSerializer(serializers.ModelSerializer):
     class Meta:
         model = MultipleChoiceQuestion
-        fields = "__all__"
+        exclude = ["correct_option"]
 
 
 class TrueFalseQuestionSerializer(serializers.ModelSerializer):
     class Meta:
         model = TrueFalseQuestion
-        fields = "__all__"
+        exclude = ["correct_answer"]
 
 
 class FillInTheBlankQuestionSerializer(serializers.ModelSerializer):
     class Meta:
         model = FillInTheBlankQuestion
-        fields = "__all__"
+        exclude = ["accepted_answers"]
 
 
 class ChoiceSerializer(serializers.ModelSerializer):
     class Meta:
         model = Choice
-        fields = "__all__"
+        fields = ["id", "question", "text"]
 
 
 class GameSessionSerializer(serializers.ModelSerializer):
@@ -235,3 +237,17 @@ class QuizBuilderSerializer(serializers.Serializer):
             QuestionFactory.create(quiz, question_data)
 
         return quiz
+
+
+class QuizAttemptSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = QuizAttempt
+        fields = ["id", "quiz", "player_name", "score", "started_at", "completed_at", "is_complete"]
+        read_only_fields = ["id", "score", "started_at", "completed_at", "is_complete"]
+
+
+class QuizResponseSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = QuizResponse
+        fields = ["id", "attempt", "question", "answer_text", "selected_choice", "is_correct", "points_awarded", "timed_out", "status", "answered_at"]
+        read_only_fields = ["id", "is_correct", "points_awarded", "timed_out", "status", "answered_at"]

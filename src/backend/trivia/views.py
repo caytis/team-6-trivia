@@ -2,6 +2,11 @@
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
+from rest_framework.exceptions import ValidationError
+from django.utils import timezone
+from secrets import token_urlsafe
+from datetime import timedelta
+from .attempt_service import complete_attempt, public_correct_answer, submit_response
 from .models import (
     User,
     Category,
@@ -17,6 +22,8 @@ from .models import (
     Leaderboard,
     LeaderboardEntry,
     GameResult,
+    QuizAttempt,
+    QuizResponse,
 )
 from .serializers import (
     UserSerializer,
@@ -35,6 +42,8 @@ from .serializers import (
     LeaderboardSerializer,
     LeaderboardEntrySerializer,
     GameResultSerializer,
+    QuizAttemptSerializer,
+    QuizResponseSerializer,
 )
 
 
@@ -78,89 +87,194 @@ class QuizViewSet(viewsets.ModelViewSet):
         return Response(QuizSerializer(quiz).data, status=status.HTTP_201_CREATED)
 
 
-class QuestionViewSet(viewsets.ModelViewSet):
+class QuestionViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Question.objects.all()
     serializer_class = QuestionSerializer
 
-    # No authentication so anonymous players can POST without a CSRF token.
+    # The legacy check endpoint disclosed the answer key without an attempt.
+    # Gameplay must submit through the session-bound, persistent response service.
     @action(detail=True, methods=["post"], authentication_classes=[])
     def check(self, request, pk=None):
-        """POST /api/questions/<id>/check/ with {"answer": ...} - grade one answer."""
-        answer = request.data.get("answer")
-        if answer is None or answer == "":
-            return Response(
-                {"detail": "An answer is required."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-
-        question = self.get_object().as_subclass()
-        correct = question.is_correct(answer)
-
-        if isinstance(question, MultipleChoiceQuestion):
-            option = question.correct_option
-            correct_answer = {"id": option.id, "text": option.text} if option else None
-        elif isinstance(question, TrueFalseQuestion):
-            value = question.correct_answer
-            correct_answer = {"id": str(value).lower(), "text": str(value)}
-        elif isinstance(question, FillInTheBlankQuestion):
-            accepted = question.get_accepted_answers()
-            correct_answer = {"id": None, "text": " / ".join(accepted)} if accepted else None
-        else:
-            correct_answer = None
-
-        return Response({
-            "question": question.id,
-            "correct": correct,
-            "points_awarded": question.points if correct else 0,
-            "correct_answer": correct_answer,
-        })
+        return Response(
+            {"detail": "Start a quiz attempt and submit the answer through /api/quiz-responses/."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
 
 
-class MultipleChoiceQuestionViewSet(viewsets.ModelViewSet):
+class MultipleChoiceQuestionViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = MultipleChoiceQuestion.objects.all()
     serializer_class = MultipleChoiceQuestionSerializer
 
 
-class TrueFalseQuestionViewSet(viewsets.ModelViewSet):
+class TrueFalseQuestionViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = TrueFalseQuestion.objects.all()
     serializer_class = TrueFalseQuestionSerializer
 
 
-class FillInTheBlankQuestionViewSet(viewsets.ModelViewSet):
+class FillInTheBlankQuestionViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = FillInTheBlankQuestion.objects.all()
     serializer_class = FillInTheBlankQuestionSerializer
 
 
-class ChoiceViewSet(viewsets.ModelViewSet):
+class ChoiceViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Choice.objects.all()
     serializer_class = ChoiceSerializer
 
 
-class GameSessionViewSet(viewsets.ModelViewSet):
+class GameSessionViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = GameSession.objects.all()
     serializer_class = GameSessionSerializer
 
 
-class PlayerViewSet(viewsets.ModelViewSet):
+class PlayerViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Player.objects.all()
     serializer_class = PlayerSerializer
 
 
-class AnswerViewSet(viewsets.ModelViewSet):
+class AnswerViewSet(viewsets.GenericViewSet):
+    # Legacy session answers include correctness flags. Keep this endpoint disabled
+    # publicly; guest results are exposed through the session-bound attempt service.
     queryset = Answer.objects.all()
     serializer_class = AnswerSerializer
 
 
-class LeaderboardViewSet(viewsets.ModelViewSet):
+class LeaderboardViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Leaderboard.objects.all()
     serializer_class = LeaderboardSerializer
 
 
-class LeaderboardEntryViewSet(viewsets.ModelViewSet):
+class LeaderboardEntryViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = LeaderboardEntry.objects.all()
     serializer_class = LeaderboardEntrySerializer
 
 
-class GameResultViewSet(viewsets.ModelViewSet):
+class GameResultViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = GameResult.objects.all()
     serializer_class = GameResultSerializer
+
+
+def session_owner_token(request):
+    """Stable, unguessable owner capability scoped to the Django browser session."""
+    token = request.session.get("trivia_attempt_owner_token")
+    if not token:
+        token = token_urlsafe(32)
+        request.session["trivia_attempt_owner_token"] = token
+        request.session.modified = True
+    return token
+
+
+class QuizAttemptViewSet(viewsets.GenericViewSet):
+    queryset = QuizAttempt.objects.select_related("quiz").all()
+    serializer_class = QuizAttemptSerializer
+    authentication_classes = []
+    http_method_names = ["get", "post", "options"]
+
+    def get_queryset(self):
+        return super().get_queryset().filter(owner_token=session_owner_token(self.request))
+
+    def retrieve(self, request, *args, **kwargs):
+        attempt = self.get_object()
+        data = QuizAttemptSerializer(attempt).data
+        data["question_order"] = attempt.question_order
+        data["current_position"] = attempt.current_position
+        data["attempt_deadline"] = attempt.attempt_deadline
+        return Response(data)
+
+    def create(self, request, *args, **kwargs):
+        serializer = self.get_serializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        quiz = serializer.validated_data["quiz"]
+        question_ids = list(quiz.questions.order_by("id").values_list("id", flat=True))
+        if not question_ids:
+            raise ValidationError({"quiz": "This quiz has no questions to play."})
+        now = timezone.now()
+        limit = quiz.time_limit_seconds
+        attempt = QuizAttempt.objects.create(
+            quiz=quiz,
+            player_name=serializer.validated_data.get("player_name", "Guest"),
+            owner_token=session_owner_token(request),
+            question_order=question_ids,
+            current_position=0,
+            question_started_at=now,
+            attempt_deadline=(now + timedelta(seconds=limit)) if limit else None,
+        )
+        data = QuizAttemptSerializer(attempt).data
+        data["question_order"] = question_ids
+        data["current_position"] = 0
+        data["attempt_deadline"] = attempt.attempt_deadline
+        return Response(data, status=status.HTTP_201_CREATED)
+
+    @action(detail=True, methods=["get"], url_path="result")
+    def result(self, request, pk=None):
+        attempt = self.get_object()
+        responses = attempt.responses.select_related("question", "selected_choice").order_by("question_id")
+        rows = []
+        for response in responses:
+            question = response.question.as_subclass()
+            rows.append({
+                "question_id": question.pk,
+                "question": question.text,
+                "question_position": attempt.question_order.index(question.pk) + 1 if question.pk in attempt.question_order else None,
+                "answer_text": response.answer_text,
+                "selected_choice_id": response.selected_choice_id,
+                "is_correct": response.is_correct,
+                "points_awarded": response.points_awarded,
+                "status": response.status,
+                "correct_answer": public_correct_answer(question) if attempt.is_complete or response.status == QuizResponse.Status.SUBMITTED else None,
+                "answered_at": response.answered_at,
+            })
+        return Response({
+            "attempt": attempt.pk,
+            "quiz": attempt.quiz_id,
+            "score": attempt.score,
+            "is_complete": attempt.is_complete,
+            "completed_at": attempt.completed_at,
+            "responses": rows,
+        })
+
+    @action(detail=True, methods=["post"], url_path="complete")
+    def complete(self, request, pk=None):
+        attempt = self.get_object()
+        attempt = complete_attempt(attempt_id=attempt.pk, owner_token=session_owner_token(request))
+        data = QuizAttemptSerializer(attempt).data
+        data["question_order"] = attempt.question_order
+        data["current_position"] = attempt.current_position
+        return Response(data)
+
+
+class QuizResponseViewSet(viewsets.GenericViewSet):
+    """Accept a response exactly once for the owning anonymous browser session."""
+    queryset = QuizResponse.objects.select_related("attempt", "question", "selected_choice").all()
+    serializer_class = QuizResponseSerializer
+    authentication_classes = []
+    http_method_names = ["post", "options"]
+
+    def create(self, request, *args, **kwargs):
+        if not isinstance(request.data, dict):
+            raise ValidationError({"detail": "A JSON object is required."})
+        attempt_id = request.data.get("attempt")
+        question_id = request.data.get("question")
+        answer = request.data.get("answer_text", request.data.get("answer"))
+        try:
+            attempt_id = int(attempt_id)
+            question_id = int(question_id)
+        except (TypeError, ValueError):
+            raise ValidationError({"detail": "attempt and question must be positive integer IDs."})
+        if attempt_id < 1 or question_id < 1:
+            raise ValidationError({"detail": "attempt and question must be positive integer IDs."})
+        if answer is None or isinstance(answer, (dict, list)) or str(answer).strip() == "":
+            raise ValidationError({"detail": "A scalar answer_text is required."})
+        if len(str(answer)) > 2000:
+            raise ValidationError({"answer_text": "Answer is too long."})
+        response, question, timed_out, duplicate = submit_response(
+            attempt_id=attempt_id,
+            owner_token=session_owner_token(request),
+            question_id=question_id,
+            submitted=answer,
+        )
+        data = QuizResponseSerializer(response).data
+        data["correct"] = response.is_correct
+        data["timed_out"] = timed_out
+        data["status"] = response.status
+        data["correct_answer"] = public_correct_answer(question) if not timed_out else None
+        return Response(data, status=status.HTTP_200_OK if duplicate else status.HTTP_201_CREATED)

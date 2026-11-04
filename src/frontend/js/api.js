@@ -24,7 +24,20 @@ const api = {
     getCategories: () => apiRequest("/categories/"),
     // Quiz details + its questions/options (answers are not included).
     getQuizForPlay: (quizId) => apiRequest(`/quizzes/${quizId}/play/`),
-    // Returns { correct, points_awarded, correct_answer: { id, text } }.
+    // Anonymous attempts and submitted answers are persisted by the backend.
+    createAttempt: (quizId, playerName = "Guest") =>
+        apiRequest("/quiz-attempts/", {
+            method: "POST",
+            body: JSON.stringify({ quiz: quizId, player_name: playerName }),
+        }),
+    submitAnswer: (attemptId, questionId, answer) =>
+        apiRequest("/quiz-responses/", {
+            method: "POST",
+            body: JSON.stringify({ attempt: attemptId, question: questionId, answer_text: String(answer) }),
+        }),
+    completeAttempt: (attemptId) =>
+        apiRequest(`/quiz-attempts/${attemptId}/complete/`, { method: "POST", body: JSON.stringify({}) }),
+    // Kept for callers that only need a non-persistent answer check.
     checkAnswer: (questionId, answer) =>
         apiRequest(`/questions/${questionId}/check/`, {
             method: "POST",
