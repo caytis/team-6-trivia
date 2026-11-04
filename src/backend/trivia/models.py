@@ -1,5 +1,6 @@
 import re
 
+from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
 from django.utils import timezone
@@ -32,19 +33,37 @@ class LeaderboardType(models.TextChoices):
 
 
 class User(models.Model):
+    """Trivia profile. Credentials live on the linked Django auth user.
+
+    ``auth_user`` is the identity Django authenticates (password hash, sessions,
+    is_active). Every game record keeps pointing at this model so existing
+    history is not orphaned. ``password_hash`` is a legacy column that is blank
+    for every row after migration 0006.
+    """
+
     id = models.AutoField(primary_key=True)
     username = models.CharField(max_length=150, unique=True)
     email = models.EmailField(unique=True)
-    password_hash = models.CharField(max_length=255)
+    password_hash = models.CharField(max_length=255, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     is_active = models.BooleanField(default=True)
+    auth_user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="trivia_profile",
+    )
 
     def register(self):
+        """Hash ``password_hash`` (given as plaintext) and save. Prefer accounts.register_user."""
         self.password_hash = make_password(self.password_hash)
         self.save()
 
     def login(self, password):
-        return check_password(password, self.password_hash)
+        if self.auth_user_id:
+            return self.is_active and self.auth_user.is_active and self.auth_user.check_password(password)
+        return bool(self.password_hash) and check_password(password, self.password_hash)
 
     def update_profile(self, username=None, email=None):
         if username is not None:
@@ -64,8 +83,12 @@ class User(models.Model):
         }
 
     def change_password(self, new_password):
-        self.password_hash = make_password(new_password)
-        self.save()
+        if self.auth_user_id:
+            self.auth_user.set_password(new_password)
+            self.auth_user.save(update_fields=["password"])
+        else:
+            self.password_hash = make_password(new_password)
+            self.save()
 
     def __str__(self):
         return self.username

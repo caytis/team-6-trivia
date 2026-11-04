@@ -1,4 +1,4 @@
-from django.contrib.auth.hashers import make_password
+from trivia.accounts import register_user
 from django.db import transaction
 
 from trivia.models import (
@@ -25,21 +25,11 @@ from trivia.models import (
 def seed_sample_data():
     print("Adding Team 6 Trivia sample data...")
 
-    host, _ = User.objects.get_or_create(
-        username="sample_host",
-        defaults={
-            "email": "sample_host@example.com",
-            "password_hash": make_password("Trivia123!"),
-            "is_active": True,
-        },
+    host = User.objects.filter(username="sample_host").first() or register_user(
+        "sample_host", "sample_host@example.com", "Trivia123!"
     )
-    player_user, _ = User.objects.get_or_create(
-        username="sample_player",
-        defaults={
-            "email": "sample_player@example.com",
-            "password_hash": make_password("Trivia123!"),
-            "is_active": True,
-        },
+    player_user = User.objects.filter(username="sample_player").first() or register_user(
+        "sample_player", "sample_player@example.com", "Trivia123!"
     )
 
     science, _ = Category.objects.get_or_create(

@@ -2,10 +2,31 @@
 // The pages are served by Django, so the API lives on the same origin.
 const API_BASE = "/api";
 
+function readCookie(name) {
+    const match = document.cookie.split("; ").find((row) => row.startsWith(`${name}=`));
+    return match ? decodeURIComponent(match.slice(name.length + 1)) : "";
+}
+
+// Django requires its CSRF token on state-changing requests from a signed-in browser.
+async function csrfToken() {
+    let token = readCookie("csrftoken");
+    if (!token) {
+        const response = await fetch(`${API_BASE}/auth/csrf/`, { credentials: "same-origin" });
+        token = (await response.json()).csrfToken;
+    }
+    return token;
+}
+
 async function apiRequest(path, options = {}) {
+    const method = (options.method || "GET").toUpperCase();
+    const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
+    if (!["GET", "HEAD", "OPTIONS"].includes(method)) {
+        headers["X-CSRFToken"] = await csrfToken();
+    }
     const response = await fetch(`${API_BASE}${path}`, {
-        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
         ...options,
+        headers,
     });
 
     if (!response.ok) {
