@@ -24,6 +24,11 @@ variable "location" {
   type    = string
   default = "westus2"
 }
+variable "resource_group_location" {
+  type        = string
+  default     = null
+  description = "Optional existing resource-group metadata region; storage still uses location. Avoid replacing an existing group after a regional-policy denial."
+}
 variable "storage_name" {
   type        = string
   description = "Globally unique name for state storage, separate from app backups."
@@ -43,13 +48,13 @@ variable "operator_object_id" {
 
 resource "azurerm_resource_group" "state" {
   name     = "${var.storage_name}-rg"
-  location = var.location
+  location = coalesce(var.resource_group_location, var.location)
   lifecycle { prevent_destroy = true }
 }
 resource "azurerm_storage_account" "state" {
   name                            = var.storage_name
   resource_group_name             = azurerm_resource_group.state.name
-  location                        = azurerm_resource_group.state.location
+  location                        = var.location
   account_tier                    = "Standard"
   account_replication_type        = "LRS"
   min_tls_version                 = "TLS1_2"

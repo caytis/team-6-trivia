@@ -51,6 +51,20 @@ az account show --query '{name:name,id:id,state:state}'
 az ad signed-in-user show --query id --output tsv
 ```
 
+Check deployment policy separately from VM SKU/quota. A listed location or
+available SKU does not mean the subscription's policy permits resource creation:
+
+```powershell
+$triviaSubscription = az account show --query id --output tsv
+az policy assignment list --scope "/subscriptions/$triviaSubscription" --disable-scope-strict-match --query "[?name=='sys.regionrestriction'].parameters.listOfAllowedLocations.value" --output json
+```
+
+When that assignment returns an allowlist, choose a `location` on it for both
+roots, then check SKU/quota and prices in that region. An empty result does not
+prove unrestricted deployment; inspect inherited/custom policies if Azure denies
+a resource. The defaults and examples are starting values, not a claim that a
+particular student subscription permits them.
+
 Use that **user object ID** for `operator_object_id` in the state root. The
 bootstrap assumes an interactive user, not a service principal. Provider auto-
 registration is disabled; register these explicitly if the subscription has not
@@ -68,7 +82,7 @@ az provider register --namespace Microsoft.Storage --wait
 Copy-Item infra/terraform/state/terraform.tfvars.example infra/terraform/state/terraform.tfvars
 # Edit the copy: subscription ID, region, unique storage name, operator object ID.
 terraform -chdir=infra/terraform/state init -input=false -lockfile=readonly
-terraform -chdir=infra/terraform/state plan -out=state.tfplan
+terraform -chdir=infra/terraform/state plan '-out=state.tfplan'
 # Review resources, region and costs; this next command creates billed resources.
 terraform -chdir=infra/terraform/state apply state.tfplan
 terraform -chdir=infra/terraform/state output application_backend
@@ -92,8 +106,8 @@ Copy-Item infra/terraform/backend.hcl.example infra/terraform/backend.hcl
 # Fill backend.hcl from application_backend output (nonsecret names/IDs).
 Copy-Item infra/terraform/terraform.tfvars.example infra/terraform/terraform.tfvars
 # Fill real subscription, names, keys and SSH CIDRs. Examples are placeholders.
-terraform -chdir=infra/terraform init -reconfigure -backend-config=backend.hcl -input=false -lockfile=readonly
-terraform -chdir=infra/terraform plan -out=hosting.tfplan
+terraform -chdir=infra/terraform init -reconfigure '-backend-config=backend.hcl' -input=false -lockfile=readonly
+terraform -chdir=infra/terraform plan '-out=hosting.tfplan'
 ```
 
 Review that the plan targets the intended student subscription, creates only the
@@ -109,6 +123,24 @@ Saved plans and state are sensitive and ignored by Git. Do not upload them as
 Actions artifacts. Delete obsolete local plans after applying; re-plan when
 inputs or code change. Backend authentication uses Azure CLI/Entra, not a storage
 account key. The configuration targets public Azure.
+
+### Recovering a policy-denied partial bootstrap
+
+If Azure creates the state resource group but rejects the storage account with
+`RequestDisallowedByAzure`, preserve `state/terraform.tfstate`. Do not delete the
+group or remove Terraform's lifecycle guards to retry. Choose an allowed storage
+region and set the optional `resource_group_location` to the existing group's
+metadata location in `state/terraform.tfvars`, for example:
+
+```hcl
+location                = "westus3" # Actual storage region, policy-approved.
+resource_group_location = "westus2" # Existing group metadata; leave unchanged.
+```
+
+Azure permits a resource group's metadata location to differ from its resources.
+Re-plan to replace the **saved plan file**, not the resource group. Expect the
+existing group unchanged and only the remaining resources to be added. Check
+the plan before applying; never reuse the stale plan from the failed attempt.
 
 ### SSH connectivity is an explicit choice
 

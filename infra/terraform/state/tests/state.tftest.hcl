@@ -19,3 +19,15 @@ run "private_recoverable_state" {
     error_message = "Only the selected operator should receive state data access."
   }
 }
+
+run "retain_group_metadata_in_different_storage_region" {
+  command = plan
+  variables {
+    location                = "westus3"
+    resource_group_location = "westus2"
+  }
+  assert {
+    condition     = azurerm_resource_group.state.location == "westus2" && azurerm_storage_account.state.location == "westus3"
+    error_message = "Keep existing group metadata unchanged while placing storage in the approved deployment region."
+  }
+}
