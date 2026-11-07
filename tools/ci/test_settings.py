@@ -25,7 +25,7 @@ class DatabaseSettingsTests(unittest.TestCase):
 
 
 class ProductionSettingsTests(unittest.TestCase):
-    def run_settings(self, remove=None):
+    def run_settings(self, remove=None, updates=None):
         env = {**os.environ, 'DJANGO_SECRET_KEY': 'test-only-' * 8,
                'DJANGO_ALLOWED_HOSTS': 'trivia.example.com',
                'DJANGO_CSRF_TRUSTED_ORIGINS': 'https://trivia.example.com',
@@ -33,6 +33,7 @@ class ProductionSettingsTests(unittest.TestCase):
                'DB_PASSWORD': 'not-a-production-secret', 'DB_HOST': 'db'}
         if remove:
             env.pop(remove, None)
+        env.update(updates or {})
         return subprocess.run(
             [sys.executable, '-c',
              "import json; from backend import production_settings as s; "
@@ -51,6 +52,20 @@ class ProductionSettingsTests(unittest.TestCase):
         result = self.run_settings()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout), [False, True, True, 'django.db.backends.mysql'])
+
+    def test_rejects_wildcard_malformed_hosts_and_non_origin_urls(self):
+        for name, value in [
+            ('DJANGO_ALLOWED_HOSTS', '.example.com'),
+            ('DJANGO_ALLOWED_HOSTS', 'bad host.example.com'),
+            ('DJANGO_ALLOWED_HOSTS', 'example.com:443'),
+            ('DJANGO_CSRF_TRUSTED_ORIGINS', 'https://user@example.com'),
+            ('DJANGO_CSRF_TRUSTED_ORIGINS', 'https://example.com/path'),
+            ('DJANGO_CSRF_TRUSTED_ORIGINS', 'https://example.com?query=value'),
+        ]:
+            with self.subTest(value=value):
+                result = self.run_settings(updates={name: value})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(name, result.stderr)
 
 
 if __name__ == '__main__':

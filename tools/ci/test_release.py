@@ -40,17 +40,20 @@ class ReleaseTests(unittest.TestCase):
         self.env = {**os.environ, 'TRIVIA_ENV_FILE': shell_path(config),
                     'TRIVIA_STATE_DIR': shell_path(self.state),
                     'COMMAND_LOG': shell_path(self.log), 'HEALTH_COMMIT': COMMIT,
+                    'IMAGE_COMMIT': COMMIT,
                     'PYTHON': str(Path(os.sys.executable)).replace('\\', '/'),
                     'FAIL_STAGE': '', 'TEST_BIN': shell_path(self.bin)}
         self.make_command('docker', '''#!/usr/bin/env bash
 echo "$*" >> "$COMMAND_LOG"
 case "$*" in
+  "image inspect "*) echo "$IMAGE_COMMIT";;
   *mysqldump*) [[ "$FAIL_STAGE" != backup ]] || exit 9; echo '-- backup';;
   *"manage.py migrate"*) [[ "$FAIL_STAGE" != migration ]] || exit 10;;
 esac
 ''')
         self.make_command('curl', '''#!/usr/bin/env bash
 [[ "$FAIL_STAGE" != health ]] || exit 22
+if [[ "$FAIL_STAGE" == assets && "$*" == *static/admin/css/base.css* ]]; then exit 22; fi
 if [[ "$*" == *healthz* ]]; then
   printf '{"status":"ok","commit":"%s"}' "$HEALTH_COMMIT"
 else
@@ -129,11 +132,47 @@ echo "$*" >> "$COMMAND_LOG"
         self.assertNotEqual(result.returncode, 0)
         self.assertTrue((self.state / 'current').read_text().startswith(OLD))
 
+    def test_wrong_baked_commit_is_rejected_before_database_mutation(self):
+        self.env['IMAGE_COMMIT'] = 'e' * 40
+        result = self.run_script()
+        self.assertNotEqual(result.returncode, 0)
+        log = self.log.read_text()
+        self.assertNotIn('up -d --wait --wait-timeout 180 db', log)
+        self.assertNotIn('mysqldump', log)
+        self.assertNotIn('manage.py migrate', log)
+        self.assertTrue((self.state / 'current').read_text().startswith(OLD))
+
     def test_rollback_does_not_run_migrations(self):
         (self.state / 'previous').write_text(IMAGE + ' ' + COMMIT + '\n', newline='\n')
         result = self.run_script(script='rollback.sh', image='previous')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertNotIn('manage.py migrate', self.log.read_text())
+
+    def test_repeated_release_preserves_previous_distinct_target(self):
+        first = self.run_script()
+        self.assertEqual(first.returncode, 0, first.stderr)
+        second = self.run_script()
+        self.assertEqual(second.returncode, 0, second.stderr)
+        self.assertTrue((self.state / 'previous').read_text().startswith(OLD))
+
+    def test_missing_public_static_asset_fails_release(self):
+        result = self.run_script(fail='assets')
+        self.assertNotEqual(result.returncode, 0)
+        self.assertTrue((self.state / 'current').read_text().startswith(OLD))
+
+    def test_restore_cleans_schema_without_local_release_metadata(self):
+        import gzip
+        backup = self.path / 'backup.sql.gz'
+        with gzip.open(backup, 'wt') as output:
+            output.write('-- test backup\n')
+        (self.state / 'current').unlink()
+        self.env['APP_IMAGE'] = IMAGE
+        result = self.run_script(script='restore.sh', image=shell_path(backup),
+                                 commit='--confirm-data-replacement')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        log = self.log.read_text()
+        self.assertIn('DROP DATABASE', log)
+        self.assertLess(log.index('DROP DATABASE'), log.rindex('exec mysql -uroot'))
 
     @unittest.skipIf(os.name == 'nt', 'flock is a Linux host requirement')
     def test_busy_host_lock_rejects_release_before_docker(self):

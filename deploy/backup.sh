@@ -16,7 +16,7 @@ mv -- "$output.part" "$output"
 : "${BACKUP_STORAGE_ACCOUNT:?Configure private off-VM backup storage}"
 : "${BACKUP_CONTAINER:?Configure private backup container}"
 # VM managed identity must have container-scoped Blob Data Contributor access.
-az login --identity --output none
+az login --identity --allow-no-subscriptions --output none
 az storage blob upload --auth-mode login --account-name "$BACKUP_STORAGE_ACCOUNT" \
   --container-name "$BACKUP_CONTAINER" --name "$(basename -- "$output")" \
   --file "$output" --overwrite false --only-show-errors --output none

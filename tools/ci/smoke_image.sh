@@ -4,6 +4,8 @@ set -euo pipefail
 image="${1:?Pass the built application image}"
 project="trivia-smoke-$(date +%s)-$$"
 root="$(cd -- "$(dirname -- "$0")/../.." && pwd)"
+# shellcheck source=deploy/lib.sh
+source "$root/deploy/lib.sh"
 scratch="$(mktemp -d)"
 export APP_IMAGE="$image" SITE_HOST='http://localhost:8080'
 export DJANGO_ALLOWED_HOSTS=localhost DJANGO_CSRF_TRUSTED_ORIGINS=https://localhost
@@ -45,9 +47,14 @@ dc exec -T app python manage.py shell -c "from trivia.models import Category; as
 # shellcheck disable=SC2016
 dc exec -T db sh -c 'export MYSQL_PWD="$MYSQL_ROOT_PASSWORD"; mysqldump -uroot --single-transaction --no-tablespaces "$MYSQL_DATABASE"' > "$scratch/test-backup.sql"
 dc exec -T app python manage.py shell -c "from trivia.models import Category; Category.objects.filter(name='container-persistence-check').delete()"
+# A table created after the backup must not survive the recovery rehearsal.
+# shellcheck disable=SC2016
+dc exec -T db sh -c 'export MYSQL_PWD="$MYSQL_ROOT_PASSWORD"; mysql -uroot "$MYSQL_DATABASE" -e "CREATE TABLE added_after_backup (id INT)"'
+reset_database
 # shellcheck disable=SC2016
 dc exec -T db sh -c 'export MYSQL_PWD="$MYSQL_ROOT_PASSWORD"; mysql -uroot "$MYSQL_DATABASE"' < "$scratch/test-backup.sql"
 dc exec -T app python manage.py shell -c "from trivia.models import Category; assert Category.objects.filter(name='container-persistence-check').exists()"
+dc exec -T app python manage.py shell -c "from django.db import connection; assert 'added_after_backup' not in connection.introspection.table_names()"
 dc stop db
 status="$(curl --silent --show-error --max-time 10 -o "$scratch/outage.json" -w '%{http_code}' -H 'Host: localhost' "$base/healthz/")"
 [[ "$status" == 503 ]]

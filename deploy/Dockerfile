@@ -1,4 +1,7 @@
 FROM caddy:2.10.2-alpine AS caddy
+# Caddy listens on unprivileged internal ports; inherited file capabilities
+# would prevent execution with Compose's cap_drop: ALL.
+RUN setcap -r /usr/bin/caddy
 FROM python:3.12-slim-bookworm AS build
 RUN apt-get update && apt-get install -y --no-install-recommends default-libmysqlclient-dev gcc pkg-config \
     && rm -rf /var/lib/apt/lists/*
@@ -23,8 +26,10 @@ RUN python manage.py collectstatic --noinput --settings=backend.build_settings \
     && mkdir -p /data/caddy /config/caddy \
     && chown -R trivia:trivia /data /config
 ARG APP_COMMIT=unknown
+LABEL org.opencontainers.image.revision=${APP_COMMIT} \
+    org.opencontainers.image.source=https://github.com/caytis/team-6-trivia
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 DJANGO_SETTINGS_MODULE=backend.production_settings \
     FRONTEND_DIR=/frontend APP_COMMIT=${APP_COMMIT} XDG_DATA_HOME=/data XDG_CONFIG_HOME=/config
 USER 10001:10001
 EXPOSE 8000
-CMD ["gunicorn", "backend.wsgi:application", "--bind=0.0.0.0:8000", "--workers=2", "--timeout=30", "--error-logfile=-"]
+CMD ["gunicorn", "backend.wsgi:application", "--bind=0.0.0.0:8000", "--workers=2", "--timeout=30", "--error-logfile=-", "--no-control-socket"]

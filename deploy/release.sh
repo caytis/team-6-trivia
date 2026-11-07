@@ -12,12 +12,13 @@ printf '%s %s\n' "$image" "$commit" > "$STATE_DIR/attempted"
 trap 'echo "Release failed. Inspect attempted/current state and database compatibility before rollback." >&2' ERR
 dc config --quiet
 dc pull app caddy
+verify_image "$image" "$commit"
 dc up -d --wait --wait-timeout 180 db
 bash "$DEPLOY_DIR/backup.sh" "$STATE_DIR/backups/$(date -u +%Y%m%dT%H%M%S)-$commit.sql.gz"
 dc run --rm --no-deps app python manage.py migrate --noinput
 dc up -d --wait --wait-timeout 120 app caddy
 check_release "$commit"
-if [[ -f "$STATE_DIR/current" ]]; then
+if [[ -f "$STATE_DIR/current" ]] && [[ "$(cat -- "$STATE_DIR/current")" != "$image $commit" ]]; then
   cp -- "$STATE_DIR/current" "$STATE_DIR/previous"
 fi
 printf '%s %s\n' "$image" "$commit" > "$STATE_DIR/current.tmp"

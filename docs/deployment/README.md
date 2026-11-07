@@ -178,10 +178,14 @@ and main. It downloads release metadata from that exact run, validates the
 repository/digest/commit and re-checks main immediately before SSH. A newer
 push supersedes queued old runs; a running release is allowed to finish.
 GitHub serializes releases, and the host lock rejects competing operator runs.
+Only eligible runs enter the deployment queue, which uses GitHub's `queue: max`
+so late/failed older CI completions cannot evict a queued current release.
+The main-head check is repeated after queuing and immediately before SSH.
 
 ## 5. Release and recovery
 
-Release pulls the published digest, starts/waits for MySQL, creates a consistent
+Release pulls the published digest and checks its baked OCI commit revision
+before starting MySQL or running any image code. It then creates a consistent
 logical backup locally, uploads it privately off-VM using managed identity,
 runs migrations, replaces app/Caddy, and checks HTTPS home/API/readiness and
 the deployed commit. Any failed step fails the workflow. No credentials are
@@ -192,7 +196,8 @@ separate operator account and `docker compose ... run --rm app python manage.py
 createsuperuser`. Runtime settings reject missing production secrets/hosts.
 
 State lives in `/var/lib/trivia`: `current` is the last healthy image/commit,
-`previous` the prior healthy release, and `attempted` the most recent attempt.
+`previous` the prior distinct healthy release, and `attempted` the most recent attempt.
+Retrying the same image/commit preserves the prior distinct rollback target.
 Inspect these files before recovery. If an attempted replacement failed after
 migration, the actual container may differ from `current`; its label/health
 response identifies what is running. On first-deployment failure there may be
@@ -220,6 +225,12 @@ Restore stops the app/Caddy and leaves them stopped for compatibility review;
 use the appropriate rollback target or repaired release afterward. Do not
 delete the database/certificate volumes to fix a bad app deployment. Keep
 backup/restore rehearsal on a separate disposable stack with test data.
+The restore command drops/recreates only the configured application database
+before import so tables created after the backup do not survive recovery. On
+a replacement VM without `/var/lib/trivia/current`, provide the known recovery
+digest explicitly as `APP_IMAGE` (using `sudo -u trivia-deploy env APP_IMAGE=... bash ...`).
+First restore the reviewed host files, protected environment, persistent MySQL
+service and GHCR access; restore does not provision an empty VM automatically.
 
 For logs, use `docker compose ... logs --tail 100 app caddy` with the protected
 environment/Compose path. App/Caddy stdout logs rotate at 10 MB, three files;
@@ -243,3 +254,8 @@ References: [GitHub environments](https://docs.github.com/en/actions/how-tos/dep
 [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/),
 [Azure CLI installation](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux),
 [Azure Blob upload](https://learn.microsoft.com/en-us/cli/azure/storage/blob#az-storage-blob-upload).
+
+Local workflow lint uses actionlint 1.7.12 plus ShellCheck 0.11.0. A file-scoped
+exception in `.github/actionlint.yaml` handles only its unrecognized `queue`
+key: [GitHub officially supports `queue: max`](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
+This exception does not change any CI result, branch gate or deployment condition.

@@ -1,5 +1,7 @@
 """Production-only policy; development settings remain unchanged."""
 import os
+import ipaddress
+import re
 from urllib.parse import urlsplit
 
 from django.core.exceptions import ImproperlyConfigured
@@ -14,16 +16,47 @@ def required(name):
     return value
 
 
+def explicit_host(host):
+    if not host or host.startswith('.') or any(character.isspace() for character in host):
+        return False
+    # Bracketed IPv6 is Django's explicit host form; a port is never a host.
+    if host.startswith('[') and host.endswith(']'):
+        try:
+            return ipaddress.ip_address(host[1:-1]).version == 6
+        except ValueError:
+            return False
+    if re.fullmatch(r'[0-9.]+', host):
+        try:
+            return ipaddress.ip_address(host).version == 4
+        except ValueError:
+            return False
+    label = r'[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?'
+    return len(host) <= 253 and re.fullmatch(label + r'(?:\.' + label + r')*', host) is not None
+
+
+def explicit_origin(origin):
+    try:
+        url = urlsplit(origin)
+        hostname = url.hostname or ''
+        host = '[' + hostname + ']' if ':' in hostname else hostname
+        return (url.scheme == 'https' and explicit_host(host)
+                and not url.username and not url.password
+                and not url.path and not url.query and not url.fragment
+                and (url.port is None or 1 <= url.port <= 65535)
+                and not any(character.isspace() for character in origin))
+    except ValueError:
+        return False
+
+
 SECRET_KEY = required('DJANGO_SECRET_KEY')
 if len(SECRET_KEY) < 50 or SECRET_KEY.startswith('django-insecure-'):
     raise ImproperlyConfigured('DJANGO_SECRET_KEY must be a strong production key')
 DEBUG = False
 ALLOWED_HOSTS = [host.strip() for host in required('DJANGO_ALLOWED_HOSTS').split(',')]
-if any(not host or '*' in host or '/' in host for host in ALLOWED_HOSTS):
+if not all(explicit_host(host) for host in ALLOWED_HOSTS):
     raise ImproperlyConfigured('DJANGO_ALLOWED_HOSTS must list explicit hostnames')
 CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in required('DJANGO_CSRF_TRUSTED_ORIGINS').split(',')]
-if any(urlsplit(origin).scheme != 'https' or not urlsplit(origin).netloc or '*' in origin
-       for origin in CSRF_TRUSTED_ORIGINS):
+if not all(explicit_origin(origin) for origin in CSRF_TRUSTED_ORIGINS):
     raise ImproperlyConfigured('DJANGO_CSRF_TRUSTED_ORIGINS must list explicit HTTPS origins')
 DATABASES = {
     'default': {

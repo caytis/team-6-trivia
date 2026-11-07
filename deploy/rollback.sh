@@ -12,6 +12,7 @@ read -r image commit < "$STATE_DIR/$target"
 validate_release "$image" "$commit"
 export APP_IMAGE="$image"
 dc pull app caddy
+verify_image "$image" "$commit"
 dc up -d --wait --wait-timeout 120 app caddy
 check_release "$commit"
 if [[ "$target" == previous ]]; then

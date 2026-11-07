@@ -27,6 +27,19 @@ dc() {
   docker compose --project-name trivia-production --env-file "$ENV_FILE" --file "$DEPLOY_DIR/compose.yml" "$@"
 }
 
+verify_image() {
+  local actual
+  actual="$(docker image inspect "$1" --format '{{ index .Config.Labels "org.opencontainers.image.revision" }}')"
+  [[ "$actual" == "$2" ]] || { echo 'Image revision does not match release commit; no database mutation permitted' >&2; return 2; }
+}
+
+reset_database() {
+  # Only used after the operator's explicit restore confirmation, or in a
+  # disposable smoke project. Validate the identifier before interpolating SQL.
+  # shellcheck disable=SC2016
+  dc exec -T db sh -c 'case "$MYSQL_DATABASE" in ""|*[!a-zA-Z0-9_]*) exit 2;; esac; export MYSQL_PWD="$MYSQL_ROOT_PASSWORD"; exec mysql -uroot -e "DROP DATABASE IF EXISTS \`$MYSQL_DATABASE\`; CREATE DATABASE \`$MYSQL_DATABASE\` CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;"'
+}
+
 check_release() {
   local commit="$1" response
   response="$(curl --fail --silent --show-error --connect-timeout 5 --max-time 10 \
@@ -34,4 +47,6 @@ check_release() {
   "$PYTHON" -c 'import json,sys; data=json.load(sys.stdin); assert data == {"status":"ok","commit":sys.argv[1]}, "Unexpected deployed commit"' "$commit" <<< "$response"
   curl --fail --silent --show-error --connect-timeout 5 --max-time 15 "https://$SITE_HOST/" >/dev/null
   curl --fail --silent --show-error --connect-timeout 5 --max-time 15 "https://$SITE_HOST/api/categories/" >/dev/null
+  curl --fail --silent --show-error --connect-timeout 5 --max-time 15 "https://$SITE_HOST/js/api.js" >/dev/null
+  curl --fail --silent --show-error --connect-timeout 5 --max-time 15 "https://$SITE_HOST/static/admin/css/base.css" >/dev/null
 }

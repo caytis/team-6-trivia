@@ -9,6 +9,11 @@ on:
 permissions:
   contents: read
 
+# Explicit bash enables -e -o pipefail; tee must never hide a failing suite.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   backend:
     name: Django / ${{ matrix.database }}
