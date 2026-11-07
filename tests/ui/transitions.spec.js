@@ -32,7 +32,7 @@ test('TC-S2-ST-001 answers are locked while checking and a second submit sends n
   // A forced click on the disabled button must not send a second request.
   await checking.click({ force: true });
   held.release();
-  await expect(page.getByRole('status')).toHaveText('Correct! +10 points');
+  await expect(page.getByRole('status')).toHaveText('Correct! +1 point');
   expect(checkRequests).toBe(1);
   await expect(submitButton(page)).toBeHidden();
   await expect(nextButton(page)).toBeVisible();
@@ -42,7 +42,7 @@ test('TC-S2-ST-002 the next question starts with nothing selected and Submit dis
   await startMixed(page, catalog);
   await page.getByRole('radio', { name: 'Paris', exact: true }).check();
   await submitButton(page).click();
-  await expect(page.getByRole('status')).toHaveText('Correct! +10 points');
+  await expect(page.getByRole('status')).toHaveText('Correct! +1 point');
   await nextButton(page).click();
   await expect(page.locator('#progress-label')).toHaveText('Question 2 of 3');
   await expect(page.getByRole('radio', { name: 'True', exact: true })).not.toBeChecked();
@@ -56,7 +56,7 @@ test('TC-S2-ST-003 reloading during play discards progress and returns to the in
   await startMixed(page, catalog);
   await page.getByRole('radio', { name: 'Paris', exact: true }).check();
   await submitButton(page).click();
-  await expect(page.getByRole('status')).toHaveText('Correct! +10 points');
+  await expect(page.getByRole('status')).toHaveText('Correct! +1 point');
   await nextButton(page).click();
   await expect(page.locator('#progress-label')).toHaveText('Question 2 of 3');
   await page.reload();

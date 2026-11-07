@@ -78,7 +78,7 @@ The builder starts with one Multiple Choice question. Buttons below the question
 2. Enter `0` as an accepted answer (highlight 2). Choose **+ Add another accepted answer** and enter `zero`. **Expected:** either answer can be graded correct; capitalization and extra spaces are ignored. At least one nonblank answer is required; the UI supports up to five answer rows.
 3. Set **Points** to `30` (highlight 3). **Expected:** the three-question example totals **60 points**.
 
-Use **Move up**, **Move down** and **Remove** in a question's header to organize the list. Review the correct answer and question order before saving. Choose **Publish Quiz** below the list. **Expected:** the saved quiz introduction opens with 3 questions and 60 points possible for this example. If the save fails, read the error, correct the form or restore the server connection, and retry.
+Use **Move up**, **Move down** and **Remove** in a question's header to organize the list. Review the correct answer and question order before saving. Choose **Publish Quiz** below the list. **Expected:** the saved quiz introduction opens with 3 questions and 3 points possible for this example. The builder's configured point values are question attributes; saved attempts score +1 for a correct answer and -1 for a wrong answer. If the save fails, read the error, correct the form or restore the server connection, and retry.
 
 The current **Publish Quiz** button creates a playable quiz in the local application. It does not offer separate private/public visibility settings. A local `localhost` link works on that computer; sending it to a friend does not make the app publicly hosted.
 
@@ -87,19 +87,19 @@ The current **Publish Quiz** button creates a playable quiz in the local applica
 ![Quiz introduction with title, possible points and Start Quiz highlighted](images/07-quiz-intro.png)
 
 1. Check the title/category (highlight 1) to confirm the selected quiz. **Expected:** the saved details match your choice.
-2. Review the question count and possible points (highlight 2). **Expected:** the sample quiz shows **3 questions · 60 points possible**.
+2. Review the question count and possible points (highlight 2). **Expected:** the sample quiz shows **3 questions · 3 points possible**. The screenshots retain earlier point displays; use the scoring values described here.
 3. Choose **Start Quiz** (highlight 3). **Expected:** the first question and its answer controls appear. A quiz with no questions cannot be started.
 
 ![A quiz question with progress, choices and Submit Answer highlighted](images/08-answer-question.png)
 
 1. Read the question number and progress indicator (highlight 1). **Expected:** progress advances as you move through questions. This indicator is not a countdown timer.
 2. Choose an option (highlight 2), or type an answer for a fill-in-the-blank question. **Expected:** **Submit Answer** becomes enabled after a nonblank answer is supplied.
-3. Choose **Submit Answer** (highlight 3). **Expected:** the server checks the answer, the controls lock after success, and feedback appears. For the sample's first question, select `Paris` to earn 10 points.
+3. Choose **Submit Answer** (highlight 3). **Expected:** the server checks the answer, the controls lock after success, and feedback appears. For the sample's first question, select `Paris` to earn 1 point.
 
 ![Incorrect-answer feedback with correct answer and Next Question highlighted](images/09-feedback.png)
 
-1. Read the feedback (highlight 1). **Expected:** correct answers show awarded points; incorrect answers show the correct answer. The screenshot deliberately selects `True` for the false statement, so it earns zero points.
-2. Choose **Next Question** (highlight 2), or **See Results** after the final answer. **Expected:** the next question or the results page appears. Enter `zero` on the final sample question to earn 30 points.
+1. Read the feedback (highlight 1). **Expected:** correct answers show awarded points; incorrect answers show the correct answer. Selecting `True` for the false statement deducts 1 point.
+2. Choose **Next Question** (highlight 2), or **See Results** after the final answer. **Expected:** the next question or the results page appears. Enter `zero` on the final sample question to earn 1 point.
 
 If checking an answer fails, the page asks you to try again and re-enables the controls. Restore the backend connection before retrying. The current browser run is not a saved game-history feature; refreshing or leaving gameplay can lose the run.
 
@@ -107,7 +107,7 @@ If checking an answer fails, the page asks you to try again and re-enables the c
 
 ![Results with final score, Play Again and answer review highlighted](images/11-results.png)
 
-1. Read the score and summary (highlight 1). **Expected:** the sample choices above produce **40 / 60**, with **2 of 3** answers correct. The score uses configured question points; it is not the legacy CLI's correct-minus-wrong formula.
+1. Read the score and summary (highlight 1). **Expected:** the sample choices above produce **1 / 3**, with **2 of 3** answers correct. The score follows the saved server result: correct answers add 1, wrong answers subtract 1, and unanswered/timed-out questions receive 0. Negative totals are possible. The maximum is 1 point per question, regardless of configured question point attributes. The review shows each answer's signed award.
 2. Choose **Play Again** (highlight 2) to restart, or **Browse More Quizzes** to return to discovery. **Expected:** replay starts at question 1 with a fresh score/review; browsing opens the quiz list.
 3. Review each recorded answer (highlight 3). **Expected:** you see your answer and the correct answer for missed questions. This is a summary of the current browser run, not a saved account history or comparison against average scores.
 
