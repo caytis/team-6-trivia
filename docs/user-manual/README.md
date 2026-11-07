@@ -145,3 +145,7 @@ Agent verification of screenshots/links is separate from the required teammate w
 ## Hosting setup status (2026-11-07)
 
 The [Azure/CI/CD runbook](../deployment/README.md) describes proposed public hosting and team release operations. No verified public URL is available yet; use this manual's local instructions until public verification is recorded. The development admin credentials shown above are not production credentials and must not be used on a hosted site.
+
+## Accounts (new)
+
+Select **Create account** in the top bar, enter a username, email, and a password twice, and you are signed in. Your name appears in the top bar and stays after a refresh; **Log out** ends the session. Guests can still browse and play without an account. See `docs/accounts.md` for rules and limits. (Screenshots of the two new pages are still to be added.)

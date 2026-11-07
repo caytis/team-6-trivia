@@ -3,6 +3,7 @@ from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.exceptions import ValidationError
+from rest_framework.permissions import BasePermission
 from django.utils import timezone
 from secrets import token_urlsafe
 from datetime import timedelta
@@ -47,9 +48,35 @@ from .serializers import (
 )
 
 
-class UserViewSet(viewsets.ReadOnlyModelViewSet):
+class IsSignedInWithProfile(BasePermission):
+    """Server-side gate: a signed-in, active user who has an active trivia profile."""
+
+    def has_permission(self, request, view):
+        from .auth_views import current_profile
+
+        return current_profile(request._request) is not None
+
+
+class OwnRecordsMixin:
+    """Signed-in users see only their own rows; everyone else gets 401/403."""
+
+    permission_classes = [IsSignedInWithProfile]
+    owner_field = "user"
+
+    def get_queryset(self):
+        from .auth_views import current_profile
+
+        profile = current_profile(self.request._request)
+        value = profile.pk if self.owner_field == "id" else profile
+        return super().get_queryset().filter(**{self.owner_field: value})
+
+
+class UserViewSet(OwnRecordsMixin, viewsets.ReadOnlyModelViewSet):
+    """Only the signed-in user's own account (no directory of other users)."""
+
     queryset = User.objects.all()
     serializer_class = UserSerializer
+    owner_field = "id"
 
 
 class CategoryViewSet(viewsets.ModelViewSet):
@@ -126,7 +153,7 @@ class GameSessionViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = GameSessionSerializer
 
 
-class PlayerViewSet(viewsets.ReadOnlyModelViewSet):
+class PlayerViewSet(OwnRecordsMixin, viewsets.ReadOnlyModelViewSet):
     queryset = Player.objects.all()
     serializer_class = PlayerSerializer
 
@@ -148,7 +175,7 @@ class LeaderboardEntryViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = LeaderboardEntrySerializer
 
 
-class GameResultViewSet(viewsets.ReadOnlyModelViewSet):
+class GameResultViewSet(OwnRecordsMixin, viewsets.ReadOnlyModelViewSet):
     queryset = GameResult.objects.all()
     serializer_class = GameResultSerializer
 

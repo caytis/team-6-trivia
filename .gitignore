@@ -167,3 +167,4 @@ test-results/
 .superpowers/
 .tools/
 .venv-ci/
+.DS_Store
