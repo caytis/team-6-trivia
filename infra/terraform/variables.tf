@@ -1,0 +1,73 @@
+variable "subscription_id" {
+  type        = string
+  description = "Exact Azure subscription carrying the approved student credit."
+  validation {
+    condition     = can(regex("^[0-9a-fA-F-]{36}$", var.subscription_id))
+    error_message = "Supply an Azure subscription UUID."
+  }
+}
+variable "name" {
+  type        = string
+  description = "Resource name prefix."
+  default     = "team6-trivia"
+  validation {
+    condition     = can(regex("^[a-z][a-z0-9-]{2,24}$", var.name))
+    error_message = "Use 3-25 lowercase letters, numbers or hyphens, starting with a letter."
+  }
+}
+variable "location" {
+  type        = string
+  description = "Azure region with approved student quota and VM availability."
+  default     = "westus2"
+  validation {
+    condition     = can(regex("^[a-z0-9]+$", var.location))
+    error_message = "Use an Azure region code such as westus2."
+  }
+}
+variable "vm_size" {
+  type        = string
+  description = "Price and check x64 SKU availability before apply; initial school-sized VM."
+  default     = "Standard_B1ms"
+}
+variable "dns_label" {
+  type        = string
+  description = "Unique public IP DNS label within the chosen region."
+  validation {
+    condition     = can(regex("^[a-z][a-z0-9-]{1,61}[a-z0-9]$", var.dns_label))
+    error_message = "Use a valid lowercase DNS label, 3-63 characters."
+  }
+}
+variable "backup_storage_name" {
+  type        = string
+  description = "Globally unique private backup storage account name."
+  validation {
+    condition     = can(regex("^[a-z0-9]{3,24}$", var.backup_storage_name))
+    error_message = "Use 3-24 lowercase letters/numbers, globally unique."
+  }
+}
+variable "operator_ssh_public_key" {
+  type        = string
+  description = "Operator public key only. The private key stays on your computer."
+  validation {
+    condition     = can(regex("^ssh-ed25519 [A-Za-z0-9+/=]+( [^\r\n]+)?$", trimspace(var.operator_ssh_public_key)))
+    error_message = "Supply a single-line OpenSSH ed25519 PUBLIC key."
+  }
+}
+variable "deploy_ssh_public_key" {
+  type        = string
+  description = "Separate GitHub deployment public key; bootstrap installs forced-command restrictions."
+  validation {
+    condition     = can(regex("^ssh-ed25519 [A-Za-z0-9+/=]+( [^\r\n]+)?$", trimspace(var.deploy_ssh_public_key)))
+    error_message = "Supply a single-line OpenSSH ed25519 PUBLIC key."
+  }
+}
+variable "ssh_source_cidrs" {
+  type        = list(string)
+  description = "Explicit public IPv4 CIDRs for operator and chosen GitHub-runner connectivity. Update before deploying; no fixed GitHub IP is assumed."
+  validation {
+    condition = length(var.ssh_source_cidrs) > 0 && alltrue([
+      for cidr in var.ssh_source_cidrs : can(cidrnetmask(cidr)) && try(tonumber(split("/", cidr)[1]) >= 8, false)
+    ])
+    error_message = "Supply at least one explicit IPv4 CIDR with prefix /8 or narrower; Internet-wide SSH is refused."
+  }
+}

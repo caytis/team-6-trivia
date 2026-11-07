@@ -95,6 +95,10 @@ and do not upload production databases, secrets or application logs as artifacts
 
 ## 3. Prepare Azure (before enabling deployment)
 
+The optional [Terraform setup](../../infra/terraform/README.md) creates these
+resources and bootstraps the host. It uses locally reviewed plans, separate
+state storage and credential-free CI validation; it does not activate deployment.
+
 1. In Education and Subscriptions, identify the exact subscription carrying the
    $100 student credit. A displayed credit on Education does not mean every
    subscription is covered. Record the subscription, owner, region and expiry.

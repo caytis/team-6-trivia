@@ -15,6 +15,34 @@ defaults:
     shell: bash
 
 jobs:
+  terraform:
+    name: Terraform / ${{ matrix.root }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        root: [infra/terraform, infra/terraform/state]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: '1.17.1'
+          terraform_wrapper: false
+      - run: terraform fmt -check -recursive
+        working-directory: infra/terraform
+      - run: terraform init -backend=false -input=false -lockfile=readonly
+        working-directory: ${{ matrix.root }}
+      - run: terraform validate -no-color
+        working-directory: ${{ matrix.root }}
+      - run: terraform test -no-color
+        working-directory: ${{ matrix.root }}
+      - run: bash -n bootstrap.sh.tftpl
+        if: matrix.root == 'infra/terraform'
+        working-directory: infra/terraform
+
   backend:
     name: Django / ${{ matrix.database }}
     runs-on: ubuntu-24.04
@@ -128,7 +156,7 @@ jobs:
   required:
     name: CI / required
     if: always()
-    needs: [backend, browser, container]
+    needs: [backend, browser, container, terraform]
     runs-on: ubuntu-24.04
     timeout-minutes: 2
     steps:

@@ -1,0 +1,10 @@
+subscription_id = "REPLACE_WITH_STUDENT_SUBSCRIPTION_UUID"
+name            = "team6-trivia"
+location        = "westus2"
+vm_size         = "Standard_B1ms" # Verify current price, x64 support and student quota.
+dns_label       = "REPLACE-WITH-UNIQUE-LOWERCASE-LABEL"
+backup_storage_name = "replacewithuniquename"
+operator_ssh_public_key = "ssh-ed25519 REPLACE_WITH_OPERATOR_PUBLIC_KEY"
+deploy_ssh_public_key   = "ssh-ed25519 REPLACE_WITH_SEPARATE_DEPLOY_PUBLIC_KEY"
+# Operator public IP /32. Add chosen runner CIDRs before activating CD.
+ssh_source_cidrs = ["203.0.113.10/32"]

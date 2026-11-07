@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+# Public provisioning data only. Never embed credentials in cloud-init/state.
+install -d -m 0755 /etc/apt/keyrings
+curl --fail --silent --show-error https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+chmod 0644 /etc/apt/keyrings/docker.asc
+printf '%s\n' 'deb [arch=amd64 signed-by=/etc/apt/keyrings/docker.asc] https://download.docker.com/linux/ubuntu noble stable' > /etc/apt/sources.list.d/docker.list
+curl --fail --silent --show-error https://packages.microsoft.com/keys/microsoft.asc | gpg --dearmor --yes -o /etc/apt/keyrings/microsoft.gpg
+chmod 0644 /etc/apt/keyrings/microsoft.gpg
+printf '%s\n' 'deb [arch=amd64 signed-by=/etc/apt/keyrings/microsoft.gpg] https://packages.microsoft.com/repos/azure-cli/ noble main' > /etc/apt/sources.list.d/azure-cli.list
+apt-get update
+DEBIAN_FRONTEND=noninteractive apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin azure-cli
+systemctl enable --now docker
+install -d -o trivia-deploy -g trivia-deploy -m 0700 /var/lib/trivia
+install -d -o root -g trivia-deploy -m 0750 /etc/trivia
+chown -R root:root /opt/trivia/deploy
+chmod 0755 /opt/trivia /opt/trivia/deploy
+# Generate secrets on the host; an administrator can rotate them independently.
+if [[ ! -f /etc/trivia/production.env ]]; then
+  config_temp="$(mktemp /etc/trivia/production.env.XXXXXX)"
+  trap 'rm -f -- "$config_temp"' EXIT
+  {
+    printf '%s\n' 'SITE_HOST=${site_host}' 'DJANGO_ALLOWED_HOSTS=${site_host}' 'DJANGO_CSRF_TRUSTED_ORIGINS=https://${site_host}'
+    printf 'DJANGO_SECRET_KEY=%s\n' "$(openssl rand -hex 32)"
+    printf 'MYSQL_ROOT_PASSWORD=%s\n' "$(openssl rand -hex 32)"
+    printf '%s\n' 'DB_NAME=trivia' 'DB_USER=trivia'
+    printf 'DB_PASSWORD=%s\n' "$(openssl rand -hex 32)"
+    printf '%s\n' 'BACKUP_STORAGE_ACCOUNT=${storage_account}' 'BACKUP_CONTAINER=trivia-backups'
+  } > "$config_temp"
+  chown root:trivia-deploy "$config_temp"
+  chmod 0640 "$config_temp"
+  mv -- "$config_temp" /etc/trivia/production.env
+  trap - EXIT
+fi
+chown root:trivia-deploy /etc/trivia/production.env
+chmod 0640 /etc/trivia/production.env
+# Operator must still configure private GHCR access and verify SSH host keys.
+touch /var/lib/trivia/bootstrap-complete
+chown trivia-deploy:trivia-deploy /var/lib/trivia/bootstrap-complete
