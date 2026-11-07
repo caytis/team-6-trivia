@@ -48,7 +48,7 @@ from django.core.exceptions import ValidationError
 from django.core.management import call_command # type: ignore
 from django.test import TestCase # type: ignore
 
-from trivia.models import Choice, GameSession, Question, Quiz, UserAnswer
+from trivia.models import Choice, GameSession, MultipleChoiceQuestion, Question, Quiz, QuizResponse, UserAnswer
 from trivia.scoreCalc import calculate_score
 
 
@@ -66,10 +66,18 @@ def make_question(quiz, text="What is H2O?"):
     return Question.objects.create(quiz=quiz, text=text)
 
 
+def make_playable_question(quiz, text="What is H2O?"):
+    """Gameplay uses a concrete subtype, as the builder and seed data do."""
+    return MultipleChoiceQuestion.objects.create(quiz=quiz, text=text)
+
+
 def make_choices(question, correct_text="Water", wrong_text="Fire"):
     """Create one correct and one wrong Choice for *question*. Returns (correct, wrong)."""
     correct = Choice.objects.create(question=question, text=correct_text, is_correct=True)
     wrong   = Choice.objects.create(question=question, text=wrong_text,   is_correct=False)
+    if isinstance(question, MultipleChoiceQuestion):
+        question.correct_option = correct
+        question.save(update_fields=['correct_option'])
     return correct, wrong
 
 
@@ -397,7 +405,7 @@ class LeaderboardIntegrationTests(TestCase):
 
 
 class CascadeDeleteIntegrationTests(TestCase):
-    """TC-S1-016: Deleting a Quiz cascades to Questions, Choices, and GameSessions."""
+    """TC-S1-016: Questions/choices cascade; session history survives quiz deletion."""
 
     def test_delete_quiz_removes_questions(self):
         """TC-S1-016: Deleting a Quiz removes all its Questions."""
@@ -419,14 +427,18 @@ class CascadeDeleteIntegrationTests(TestCase):
         quiz.delete()
         self.assertEqual(Choice.objects.count(), 0)
 
-    def test_delete_quiz_removes_game_sessions(self):
-        """Deleting a Quiz removes all associated GameSessions."""
+    def test_delete_quiz_preserves_game_sessions_without_quiz(self):
+        """Deleting a Quiz retains session history through the nullable quiz FK."""
         quiz = make_quiz()
-        GameSession.objects.create(quiz=quiz, player_name="Jordan")
+        session = GameSession.objects.create(quiz=quiz, player_name="Jordan", score=3)
         self.assertEqual(GameSession.objects.count(), 1)
 
         quiz.delete()
-        self.assertEqual(GameSession.objects.count(), 0)
+        self.assertEqual(GameSession.objects.count(), 1)
+        session.refresh_from_db()
+        self.assertIsNone(session.quiz_id)
+        self.assertEqual(session.player_name, 'Jordan')
+        self.assertEqual(session.score, 3)
 
     def test_delete_question_removes_choices(self):
         """Deleting a Question removes its Choices but NOT the Quiz."""
@@ -494,9 +506,8 @@ class PlayQuizCommandTests(TestCase):
     def _make_full_quiz(self, title="Test Quiz"):
         """Create a Quiz with one question and two choices (A=correct, B=wrong)."""
         quiz     = Quiz.objects.create(title=title, description="A test quiz")
-        question = Question.objects.create(quiz=quiz, text="What is 2 + 2?")
-        correct  = Choice.objects.create(question=question, text="4", is_correct=True)
-        wrong    = Choice.objects.create(question=question, text="5", is_correct=False)
+        question = make_playable_question(quiz, text="What is 2 + 2?")
+        correct, wrong = make_choices(question, correct_text='4', wrong_text='5')
         return quiz, question, correct, wrong
 
     # ------------------------------------------------------------------
@@ -600,19 +611,16 @@ class PlayQuizCommandTests(TestCase):
         quiz = Quiz.objects.create(title="Multi Quiz", description="Three questions")
 
         # Q1 — player answers correctly (A)
-        q1 = Question.objects.create(quiz=quiz, text="Q1")
-        Choice.objects.create(question=q1, text="Right", is_correct=True)
-        Choice.objects.create(question=q1, text="Wrong", is_correct=False)
+        q1 = make_playable_question(quiz, text="Q1")
+        make_choices(q1, correct_text='Right', wrong_text='Wrong')
 
         # Q2 — player answers correctly (A)
-        q2 = Question.objects.create(quiz=quiz, text="Q2")
-        Choice.objects.create(question=q2, text="Right", is_correct=True)
-        Choice.objects.create(question=q2, text="Wrong", is_correct=False)
+        q2 = make_playable_question(quiz, text="Q2")
+        make_choices(q2, correct_text='Right', wrong_text='Wrong')
 
         # Q3 — player answers wrong (B)
-        q3 = Question.objects.create(quiz=quiz, text="Q3")
-        Choice.objects.create(question=q3, text="Right", is_correct=True)
-        Choice.objects.create(question=q3, text="Wrong", is_correct=False)
+        q3 = make_playable_question(quiz, text="Q3")
+        make_choices(q3, correct_text='Right', wrong_text='Wrong')
 
         # inputs: name, quiz "1", then A, A, B for the three questions
         output = self._run(["Jordan", "1", "A", "A", "B"])
@@ -695,11 +703,11 @@ class SRSRequirementsTests(TestCase):
     def test_srs_quiz_publishing_appears_in_playable_quizzes_list(self):
         """SRS (2) [essential]: Published quizzes appear in the list of playable quizzes."""
         q1 = make_quiz(title="Math Trivia")
-        q1_q = make_question(q1, text="2 * 3 = ?")
+        q1_q = make_playable_question(q1, text="2 * 3 = ?")
         make_choices(q1_q, correct_text="6", wrong_text="5")
 
         q2 = make_quiz(title="History Trivia")
-        q2_q = make_question(q2, text="Year of Moon Landing?")
+        q2_q = make_playable_question(q2, text="Year of Moon Landing?")
         make_choices(q2_q, correct_text="1969", wrong_text="1975")
 
         out = StringIO()
@@ -718,7 +726,7 @@ class SRSRequirementsTests(TestCase):
     def test_srs_gameplay_guest_can_play_without_account(self):
         """SRS (3) [essential]: A guest shall be able to play a quiz without creating an account."""
         quiz = make_quiz(title="Guest Quiz")
-        q = make_question(quiz, text="Is water liquid at room temp?")
+        q = make_playable_question(quiz, text="Is water liquid at room temp?")
         make_choices(q, correct_text="Yes", wrong_text="No")
 
         out = StringIO()
@@ -736,7 +744,7 @@ class SRSRequirementsTests(TestCase):
     def test_srs_gameplay_accept_player_submitted_answer(self):
         """SRS (3) [essential]: The system shall accept the player's submitted answer for the current question."""
         quiz = make_quiz(title="Accept Answer Quiz")
-        q = make_question(quiz, text="What is 10 / 2?")
+        q = make_playable_question(quiz, text="What is 10 / 2?")
         correct, wrong = make_choices(q, correct_text="5", wrong_text="4")
 
         out = StringIO()
@@ -751,7 +759,7 @@ class SRSRequirementsTests(TestCase):
     def test_srs_gameplay_reveal_correct_answer_immediately_after_submit(self):
         """SRS (3) [essential]: Reveal the correct answer immediately after player submits an answer."""
         quiz = make_quiz(title="Immediate Reveal Quiz")
-        q = make_question(quiz, text="Capital of Italy?")
+        q = make_playable_question(quiz, text="Capital of Italy?")
         make_choices(q, correct_text="Rome", wrong_text="Milan")
 
         # Wrong answer should immediately reveal correct answer text
@@ -769,9 +777,9 @@ class SRSRequirementsTests(TestCase):
     def test_srs_gameplay_calculate_and_display_final_score(self):
         """SRS (3) [essential]: Calculate and display player's final score at the end of the quiz."""
         quiz = make_quiz(title="Score Display Quiz")
-        q1 = make_question(quiz, text="Q1")
+        q1 = make_playable_question(quiz, text="Q1")
         make_choices(q1, correct_text="Correct1", wrong_text="Wrong1")
-        q2 = make_question(quiz, text="Q2")
+        q2 = make_playable_question(quiz, text="Q2")
         make_choices(q2, correct_text="Correct2", wrong_text="Wrong2")
 
         out = StringIO()
@@ -792,7 +800,7 @@ class SRSRequirementsTests(TestCase):
         """SRS (4) [essential]: The system shall load the next question within 1 second of previous answer submission."""
         quiz = make_quiz(title="Rapid Transition Quiz")
         for i in range(5):
-            q = make_question(quiz, text=f"Question {i+1}")
+            q = make_playable_question(quiz, text=f"Question {i+1}")
             make_choices(q, correct_text=f"A{i+1}", wrong_text=f"B{i+1}")
 
         inputs = ["FastPlayer", "1"] + ["A"] * 5
@@ -804,6 +812,7 @@ class SRSRequirementsTests(TestCase):
 
         # All 5 question transitions combined must execute in under 1 second
         self.assertLess(duration, 1.0, f"Playthrough took {duration:.2f}s, expected < 1.0s")
+        self.assertEqual(QuizResponse.objects.filter(attempt__quiz=quiz).count(), 5)
 
     def test_srs_system_qualities_handle_50_concurrent_players(self):
         """SRS (4) [essential]: The system shall be able to handle 50 users playing at a time without lag."""

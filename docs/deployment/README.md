@@ -55,15 +55,14 @@ so deploying automatically does not bypass team review. Fork/PR jobs receive no
 deployment secrets and cannot publish images. The aggregate check fails closed
 if a required job fails, is cancelled, or is skipped.
 
-Known baseline: 106 Django tests ran with 12 failures before pipeline code;
-health and main's account tests now bring this to 135 tests with the same 12
-failures. Explicit ID declarations reconcile the three metadata discrepancies
-with migration `0004`; migration consistency now reports no changes without
-requiring a new migration.
-Do not skip these failures to obtain a green deployment. Triage against Jira
-and repair them through separately reviewed product work. CI is expected to
-remain red until these are resolved. Failed workflows are valid failure-gate
-evidence, not completed CI acceptance evidence.
+The initial backend baseline had 12 failures. The user-approved follow-up
+modernizes gameplay fixtures/API expectations, tests session retention, fixes
+CLI fallback grading, and blocks generic admin question creation. All 143
+Django tests now pass locally on SQLite. Explicit ID declarations also reconcile
+the metadata with migration `0004`; migration consistency reports no changes
+without requiring a new migration. Dated evidence distinguishes these current
+results from historical failures. Browser regressions still block deployment;
+do not skip them to obtain a green release.
 
 Local Linux reproduction (repository root unless noted):
 

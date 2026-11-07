@@ -1,6 +1,8 @@
 """Play a quiz in the terminal and persist the guest attempt and answers."""
 
-from django.core.management.base import BaseCommand
+from django.core.management.base import BaseCommand, CommandError
+
+from trivia.attempt_service import grade
 
 from trivia.models import (
     FillInTheBlankQuestion,
@@ -48,6 +50,11 @@ class Command(BaseCommand):
             self.stdout.write(f"\n'{quiz.title}' doesn't have any questions yet.")
             return
 
+        questions = [question.as_subclass() for question in questions]
+        if any(not isinstance(question, (MultipleChoiceQuestion, TrueFalseQuestion, FillInTheBlankQuestion))
+               for question in questions):
+            raise CommandError('Quiz contains unsupported question types; recreate those questions using the quiz builder or a typed question admin.')
+
         attempt = QuizAttempt.objects.create(quiz=quiz, player_name=player_name)
         legacy_session = GameSession.objects.create(quiz=quiz, player_name=player_name)
         self.stdout.write(f"\nStarting quiz: {quiz.title}\n")
@@ -57,7 +64,7 @@ class Command(BaseCommand):
             self.stdout.write(f"Question {i}: {question.text}")
             selected_choice = None
             if isinstance(question, MultipleChoiceQuestion):
-                choices = list(question.options.all())
+                choices = list(question.options.order_by('id'))
                 if not choices:
                     self.stdout.write("This question has no answer choices, skipping.\n")
                     continue
@@ -74,9 +81,9 @@ class Command(BaseCommand):
                     selected_choice = choices[0]
                     is_correct = False
                 if answer in letters:
-                    is_correct = selected_choice.pk == question.correct_option_id
+                    _, _, is_correct = grade(question, str(selected_choice.pk))
                 if not is_correct:
-                    correct_choice = question.correct_option
+                    correct_choice = question.correct_option or question.options.filter(is_correct=True).order_by('id').first()
                     correct_text = correct_choice.text if correct_choice else "unknown"
                     self.stdout.write(f"Incorrect. The correct answer was {correct_text}.\n")
             elif isinstance(question, TrueFalseQuestion):

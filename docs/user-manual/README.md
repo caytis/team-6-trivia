@@ -146,6 +146,18 @@ Agent verification of screenshots/links is separate from the required teammate w
 
 The [Azure/CI/CD runbook](../deployment/README.md) describes proposed public hosting and team release operations. No verified public URL is available yet; use this manual's local instructions until public verification is recorded. The development admin credentials shown above are not production credentials and must not be used on a hosted site.
 
+### Admin question creation
+
+Use the quiz builder for complete question creation. In Django admin, create
+questions through the Multiple choice, True/false or Fill-in-the-blank sections;
+each form assigns its matching question type. The generic Questions list and
+quiz question inline support inspection, not creation or editing of parent-only
+questions. Existing deletion permissions still apply. For multiple-choice
+questions, add options through Choices and select the correct option on the
+question; legacy correct-choice flags are also supported by gameplay grading.
+The terminal game rejects unsupported parent-only question rows before recording
+an attempt; recreate those questions through the builder or concrete subtype admin.
+
 ## Accounts (new)
 
 Select **Create account** in the top bar, enter a username, email, and a password twice, and you are signed in. Your name appears in the top bar and stays after a refresh; **Log out** ends the session. Guests can still browse and play without an account. See `docs/accounts.md` for rules and limits. (Screenshots of the two new pages are still to be added.)

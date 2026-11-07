@@ -4,7 +4,7 @@ from unittest.mock import patch
 from django.test import TestCase
 from rest_framework.test import APIClient
 
-from .models import Category, Choice, Question, Quiz
+from .models import Category, Choice, Question, Quiz, QuizAttempt, QuizResponse
 from .serializers import QuizBuilderSerializer
 
 
@@ -64,7 +64,25 @@ class QuizBuilderRegressionTests(TestCase):
         for question in play.data["questions"]:
             self.assertFalse({"correct_option", "correct_answer", "accepted_answers"} & question.keys())
         mc = Question.objects.get(pk=play.data["questions"][0]["id"]).as_subclass()
-        check = client.post(f"/api/questions/{mc.id}/check/", {"answer": mc.correct_option_id}, format="json")
-        self.assertEqual(check.status_code, 200)
+        start = client.post('/api/quiz-attempts/', {'quiz': quiz_id}, format='json')
+        self.assertEqual(start.status_code, 201, start.data)
+        check = client.post('/api/quiz-responses/', {
+            'attempt': start.data['id'], 'question': mc.id, 'answer_text': str(mc.correct_option_id),
+        }, format='json')
+        self.assertEqual(check.status_code, 201, check.data)
         self.assertTrue(check.data["correct"])
         self.assertEqual(check.data["points_awarded"], 1)
+        saved = QuizResponse.objects.get(attempt_id=start.data['id'], question=mc)
+        self.assertTrue(saved.is_correct)
+        self.assertEqual(saved.selected_choice_id, mc.correct_option_id)
+        self.assertEqual(saved.points_awarded, 1)
+        self.assertEqual(QuizAttempt.objects.get(pk=start.data['id']).score, 1)
+
+    def test_retired_check_endpoint_rejects_grading_without_an_attempt(self):
+        quiz = self.build()
+        question = quiz.questions.first().as_subclass()
+        response = APIClient().post(f'/api/questions/{question.pk}/check/',
+                                    {'answer': question.correct_option_id}, format='json')
+        self.assertEqual(response.status_code, 400)
+        self.assertFalse({'correct', 'correct_answer', 'points_awarded'} & response.data.keys())
+        self.assertFalse(QuizResponse.objects.exists())
