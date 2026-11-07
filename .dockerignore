@@ -1,0 +1,16 @@
+.git
+.github
+.superpowers
+.tools
+.venv*
+**/__pycache__
+**/*.pyc
+**/*.sqlite3
+**/.env*
+node_modules
+playwright-report
+test-results
+docs
+tests
+tools
+**/*.log

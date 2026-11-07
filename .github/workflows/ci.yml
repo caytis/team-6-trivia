@@ -1,0 +1,179 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    name: Django / ${{ matrix.database }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [sqlite, mysql]
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ci-disposable-only
+          MYSQL_DATABASE: trivia_ci
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -pci-disposable-only"
+          --health-interval=5s --health-timeout=5s --health-retries=30
+    env:
+      DB_NAME: trivia_ci
+      DB_USER: root
+      DB_PASSWORD: ci-disposable-only
+      DB_HOST: 127.0.0.1
+      DJANGO_SETTINGS_MODULE: ${{ matrix.database == 'mysql' && 'backend.ci_mysql_settings' || 'backend.settings' }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y default-libmysqlclient-dev build-essential pkg-config
+      - run: python -m pip install -r src/backend/requirements.txt
+      - name: Configuration regression checks
+        run: python -m unittest tools.ci.test_settings tools.ci.test_release_metadata -v
+      - name: Migration consistency
+        working-directory: src/backend
+        run: python manage.py makemigrations --check --dry-run
+      - name: Django suite (explicit discovery)
+        working-directory: src/backend
+        run: python manage.py test trivia --verbosity 2 2>&1 | tee "$RUNNER_TEMP/backend-tests.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: failure()
+        with:
+          name: backend-${{ matrix.database }}
+          path: ${{ runner.temp }}/backend-tests.log
+          retention-days: 7
+          if-no-files-found: ignore
+
+  browser:
+    name: Playwright / ${{ matrix.browser }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: python -m pip install -r tools/ui_tests/requirements.txt
+      - run: npm ci
+      - run: npx playwright install --with-deps "$BROWSER"
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - run: npm run test:ui -- --project="$BROWSER"
+        env:
+          BROWSER: ${{ matrix.browser }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: playwright-${{ matrix.browser }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  container:
+    name: Production image
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Build once
+        run: docker build -f deploy/Dockerfile --build-arg APP_COMMIT="$GITHUB_SHA" -t trivia-ci:tested .
+      - name: Smoke-test the built image
+        run: bash tools/ci/smoke_image.sh trivia-ci:tested
+      - name: Release script regression tests
+        run: python -m unittest tools.ci.test_release -v
+      - name: Save tested image
+        if: github.event_name == 'push'
+        run: docker save trivia-ci:tested -o "$RUNNER_TEMP/tested-image.tar"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: github.event_name == 'push'
+        with:
+          name: tested-image
+          path: ${{ runner.temp }}/tested-image.tar
+          retention-days: 2
+
+  required:
+    name: CI / required
+    if: always()
+    needs: [backend, browser, container]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Fail closed unless every required job succeeded
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python - <<'PY'
+          import json, os
+          results = json.loads(os.environ['RESULTS'])
+          assert results and all(job['result'] == 'success' for job in results.values()), results
+          PY
+
+  publish:
+    name: Publish tested main image
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: required
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: tested-image
+          path: ${{ runner.temp }}/image
+      - name: Publish the exact tested image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          trap 'docker logout ghcr.io >/dev/null 2>&1' EXIT
+          docker load -i "$RUNNER_TEMP/image/tested-image.tar"
+          docker tag trivia-ci:tested "$image:$GITHUB_SHA"
+          docker push "$image:$GITHUB_SHA"
+          docker image inspect "$image:$GITHUB_SHA" --format '{{json .RepoDigests}}' > "$RUNNER_TEMP/digests.json"
+          python - <<'PY'
+          import json, os, pathlib, re
+          root = pathlib.Path(os.environ['RUNNER_TEMP'])
+          image = 'ghcr.io/' + os.environ['GITHUB_REPOSITORY'].lower()
+          digests = json.loads((root / 'digests.json').read_text())
+          digest = next(d for d in digests if d.startswith(image + '@sha256:'))
+          assert re.fullmatch(re.escape(image) + r'@sha256:[0-9a-f]{64}', digest)
+          (root / 'release.json').write_text(json.dumps({'image': digest, 'commit': os.environ['GITHUB_SHA']}))
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: release
+          path: ${{ runner.temp }}/release.json
+          retention-days: 7

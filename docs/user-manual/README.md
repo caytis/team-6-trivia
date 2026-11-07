@@ -141,3 +141,7 @@ npx playwright test --config tools/manual/playwright.config.js
 ```
 
 Agent verification of screenshots/links is separate from the required teammate walkthrough. See [validation checklist](teammate-walkthrough.md) for the pending independent check.
+
+## Hosting setup status (2026-11-07)
+
+The [Azure/CI/CD runbook](../deployment/README.md) describes proposed public hosting and team release operations. No verified public URL is available yet; use this manual's local instructions until public verification is recorded. The development admin credentials shown above are not production credentials and must not be used on a hosted site.

@@ -1,0 +1,57 @@
+"""Behavior checks for environment-specific configuration (no MySQL required)."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+import json
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class DatabaseSettingsTests(unittest.TestCase):
+    def test_ci_mysql_does_not_fall_back_to_sqlite_for_test_command(self):
+        result = subprocess.run(
+            [sys.executable, '-c',
+             "import sys; sys.argv=['manage.py','test']; "
+             "from backend.ci_mysql_settings import DATABASES; "
+             "print(DATABASES['default']['ENGINE'])"],
+            cwd=ROOT / 'src/backend', capture_output=True, text=True,
+            env={**os.environ, 'DB_NAME': 'ci', 'DB_USER': 'ci',
+                 'DB_PASSWORD': 'ci-only', 'DB_HOST': '127.0.0.1'},
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout.strip(), 'django.db.backends.mysql')
+
+
+class ProductionSettingsTests(unittest.TestCase):
+    def run_settings(self, remove=None):
+        env = {**os.environ, 'DJANGO_SECRET_KEY': 'test-only-' * 8,
+               'DJANGO_ALLOWED_HOSTS': 'trivia.example.com',
+               'DJANGO_CSRF_TRUSTED_ORIGINS': 'https://trivia.example.com',
+               'DB_NAME': 'trivia', 'DB_USER': 'trivia',
+               'DB_PASSWORD': 'not-a-production-secret', 'DB_HOST': 'db'}
+        if remove:
+            env.pop(remove, None)
+        return subprocess.run(
+            [sys.executable, '-c',
+             "import json; from backend import production_settings as s; "
+             "print(json.dumps([s.DEBUG,s.SESSION_COOKIE_SECURE,s.CSRF_COOKIE_SECURE,s.DATABASES['default']['ENGINE']]))"],
+            cwd=ROOT / 'src/backend', env=env, capture_output=True, text=True)
+
+    def test_production_rejects_missing_configuration(self):
+        for variable in ['DJANGO_SECRET_KEY', 'DJANGO_ALLOWED_HOSTS',
+                         'DJANGO_CSRF_TRUSTED_ORIGINS', 'DB_PASSWORD', 'DB_HOST']:
+            with self.subTest(variable=variable):
+                result = self.run_settings(remove=variable)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(variable, result.stderr)
+
+    def test_production_enforces_security_and_mysql(self):
+        result = self.run_settings()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), [False, True, True, 'django.db.backends.mysql'])
+
+
+if __name__ == '__main__':
+    unittest.main()

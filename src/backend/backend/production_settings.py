@@ -1,0 +1,57 @@
+"""Production-only policy; development settings remain unchanged."""
+import os
+from urllib.parse import urlsplit
+
+from django.core.exceptions import ImproperlyConfigured
+
+from .settings import *  # noqa: F403
+
+
+def required(name):
+    value = os.environ.get(name, '').strip()
+    if not value:
+        raise ImproperlyConfigured(f'{name} is required')
+    return value
+
+
+SECRET_KEY = required('DJANGO_SECRET_KEY')
+if len(SECRET_KEY) < 50 or SECRET_KEY.startswith('django-insecure-'):
+    raise ImproperlyConfigured('DJANGO_SECRET_KEY must be a strong production key')
+DEBUG = False
+ALLOWED_HOSTS = [host.strip() for host in required('DJANGO_ALLOWED_HOSTS').split(',')]
+if any(not host or '*' in host or '/' in host for host in ALLOWED_HOSTS):
+    raise ImproperlyConfigured('DJANGO_ALLOWED_HOSTS must list explicit hostnames')
+CSRF_TRUSTED_ORIGINS = [origin.strip() for origin in required('DJANGO_CSRF_TRUSTED_ORIGINS').split(',')]
+if any(urlsplit(origin).scheme != 'https' or not urlsplit(origin).netloc or '*' in origin
+       for origin in CSRF_TRUSTED_ORIGINS):
+    raise ImproperlyConfigured('DJANGO_CSRF_TRUSTED_ORIGINS must list explicit HTTPS origins')
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': required('DB_NAME'),
+        'USER': required('DB_USER'),
+        'PASSWORD': required('DB_PASSWORD'),
+        'HOST': required('DB_HOST'),
+        'PORT': os.environ.get('DB_PORT', '3306'),
+        'CONN_MAX_AGE': 60,
+        'OPTIONS': {'connect_timeout': 5},
+    }
+}
+ROOT_URLCONF = 'backend.production_urls'
+STATIC_ROOT = os.environ.get('STATIC_ROOT', '/static')
+APP_COMMIT = os.environ.get('APP_COMMIT', 'unknown')
+SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = True
+SECURE_CONTENT_TYPE_NOSNIFF = True
+SECURE_HSTS_SECONDS = 3600
+SECURE_HSTS_INCLUDE_SUBDOMAINS = False
+SECURE_HSTS_PRELOAD = False
+# Only Caddy is exposed publicly. It overwrites forwarded headers.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+# HTTPS redirect is enforced by Caddy, allowing private readiness probes over HTTP.
+SECURE_SSL_REDIRECT = False
+LOGGING = {
+    'version': 1, 'disable_existing_loggers': False,
+    'handlers': {'console': {'class': 'logging.StreamHandler'}},
+    'root': {'handlers': ['console'], 'level': 'WARNING'},
+}

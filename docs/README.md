@@ -6,6 +6,10 @@ The project currently runs locally; there is no active hosted deployment. The fr
 
 See the [illustrated user manual](user-manual/README.md) for numbered startup, browsing, quiz-building, gameplay and results instructions with screenshots. The [teammate walkthrough record](user-manual/teammate-walkthrough.md) is pending independent validation for TRIVIA-13.
 
+## CI/CD and hosting setup
+
+See the [CI/CD and Azure runbook](deployment/README.md) for automatic main deployment design, GitHub owner setup, production Docker configuration, backups and rollback. Deployment remains disabled until the existing test failures and hosting/account prerequisites are resolved. [Dated verification](deployment/evidence/2026-11-07.md) distinguishes local checks from pending GitHub/Azure evidence. The local-development credentials below must never be used on the public host.
+
 ## Sprint 2 updates
 
 - Question creation now delegates to `QuestionFactory`, preserving serializer validation and the existing transaction boundary. Three focused regression tests passed before and after extraction.

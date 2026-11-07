@@ -162,3 +162,8 @@ node_modules/
 .venv-ui/
 playwright-report/
 test-results/
+
+# Local implementation notes and tooling
+.superpowers/
+.tools/
+.venv-ci/

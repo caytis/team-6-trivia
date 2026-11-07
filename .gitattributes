@@ -6,3 +6,8 @@
 
 # PDFs contain byte offsets and must not undergo line-ending conversion.
 *.pdf binary
+
+# Linux deployment and workflow files
+Dockerfile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
