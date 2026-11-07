@@ -9,3 +9,4 @@ DATABASES = {
     }
 }
 FRONTEND_DIR = BASE_DIR.parent / 'frontend'  # noqa: F405
+ROOT_URLCONF = 'tools.ui_tests.urls'

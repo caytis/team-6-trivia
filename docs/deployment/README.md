@@ -61,8 +61,9 @@ CLI fallback grading, and blocks generic admin question creation. All 143
 Django tests now pass locally on SQLite. Explicit ID declarations also reconcile
 the metadata with migration `0004`; migration consistency reports no changes
 without requiring a new migration. Dated evidence distinguishes these current
-results from historical failures. Browser regressions still block deployment;
-do not skip them to obtain a green release.
+results from historical failures. The follow-up harness and mobile-navigation
+fixes pass all 138 browser executions locally (46 per engine); verify GitHub's
+current required check before merging or activating deployment.
 
 Local Linux reproduction (repository root unless noted):
 

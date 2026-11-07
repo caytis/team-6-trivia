@@ -9,8 +9,15 @@ const mixedQuestions = () => [
 ];
 
 const test = base.extend({
+  cleanDatabase: [async ({ request }, use) => {
+    // Only the disposable launcher exposes this route. One worker per server
+    // keeps reset from racing another test; attempts have protected quiz FKs.
+    const response = await request.post('/__test__/reset/');
+    expect(response.status(), await response.text()).toBe(204);
+    await use();
+  }, { auto: true }],
   catalog: async ({ request }, use) => {
-    // Each test owns its data; cleanup includes categories created through the UI.
+    // The automatic fixture resets all records before this catalog is created.
     const create = async (path, data) => {
       const response = await request.post(`/api/${path}/`, { data });
       expect(response.ok(), await response.text()).toBeTruthy();
@@ -23,12 +30,6 @@ const test = base.extend({
     const other = await create('quizzes/build', { title: 'UI World Capitals',
       description: 'Travel knowledge', category: geography.id, questions: [mixedQuestions()[0]] });
     await use({ science, geography, mixed, other });
-    // This API context is hard-coded by the config to the disposable server.
-    const response = await request.get('/api/categories/');
-    expect(response.ok()).toBeTruthy();
-    for (const category of await response.json()) {
-      expect((await request.delete(`/api/categories/${category.id}/`)).ok()).toBeTruthy();
-    }
   },
 });
 

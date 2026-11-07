@@ -47,7 +47,7 @@ test('TC-S2-UI-015 guest plays mixed quiz with feedback, review, scoring and rep
 
 test('TC-S2-UI-016 answer request failure unlocks selection and can retry once', async ({ page, catalog }) => {
   await startMixed(page, catalog);
-  await page.route('**/api/questions/*/check/', route => route.fulfill({ status: 503, json: {} }), { times: 1 });
+  await page.route('**/api/quiz-responses/', route => route.fulfill({ status: 503, json: {} }), { times: 1 });
   await page.getByRole('radio', { name: 'Paris', exact: true }).check();
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText("Couldn't check your answer. Please try again.");

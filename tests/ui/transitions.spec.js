@@ -1,6 +1,6 @@
 const { test, expect, startMixed, openBuilder } = require('./fixtures');
 
-const CHECK_URL = '**/api/questions/*/check/';
+const CHECK_URL = '**/api/quiz-responses/';
 const BUILD_URL = '**/api/quizzes/build/';
 
 // Holds a request until release() is called, so the page stays in Checking or Publishing.
