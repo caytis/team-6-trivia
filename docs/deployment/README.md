@@ -56,7 +56,10 @@ deployment secrets and cannot publish images. The aggregate check fails closed
 if a required job fails, is cancelled, or is skipped.
 
 Known baseline: 106 Django tests ran with 12 failures before pipeline code;
-the new health tests increase this to 108 tests with the same 12 failures.
+health and main's account tests now bring this to 135 tests with the same 12
+failures. Explicit ID declarations reconcile the three metadata discrepancies
+with migration `0004`; migration consistency now reports no changes without
+requiring a new migration.
 Do not skip these failures to obtain a green deployment. Triage against Jira
 and repair them through separately reviewed product work. CI is expected to
 remain red until these are resolved. Failed workflows are valid failure-gate
