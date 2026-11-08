@@ -28,7 +28,7 @@ locals {
         permissions = "0700"
         encoding    = "b64"
         content = base64encode(replace(templatefile("${path.module}/bootstrap.sh.tftpl", {
-          site_host       = azurerm_public_ip.app.fqdn
+          site_host       = var.bootstrap_site_host != null ? var.bootstrap_site_host : azurerm_public_ip.app.fqdn
           storage_account = var.backup_storage_name
         }), "\r\n", "\n"))
     }], local.expiry_files)

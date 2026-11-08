@@ -37,6 +37,15 @@ variable "dns_label" {
     error_message = "Use a valid lowercase DNS label, 3-63 characters."
   }
 }
+variable "bootstrap_site_host" {
+  type        = string
+  default     = null
+  description = "Optional original provisioning hostname. Pin this before renaming a live DNS label so its immutable cloud-init payload stays unchanged; update the live app environment separately."
+  validation {
+    condition     = var.bootstrap_site_host == null ? true : can(regex("^[a-zA-Z0-9][a-zA-Z0-9.-]+$", var.bootstrap_site_host))
+    error_message = "Use the original plain hostname, without scheme, port or whitespace."
+  }
+}
 variable "backup_storage_name" {
   type        = string
   description = "Globally unique private backup storage account name."
