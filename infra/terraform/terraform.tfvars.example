@@ -11,6 +11,8 @@ ssh_source_cidrs = ["203.0.113.10/32"]
 
 # Optional owner-independent GitHub OIDC / Azure VM-agent deployment.
 # github_deployment_repository = "caytis/team-6-trivia"
+# For GitHub's immutable OIDC subject format, also supply IDs from `gh api repos/OWNER/REPO`:
+# github_deployment_repository_ids = { owner = "123228862", repository = "1357633260" }
 
 # Optional: explicit school-project deadline and a quarterly alert budget.
 # Check the dates, currency, current spending and regional pricing before use.

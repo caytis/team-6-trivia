@@ -12,7 +12,7 @@ resource "azurerm_federated_identity_credential" "github_main" {
   parent_id = azurerm_user_assigned_identity.github_deployment[0].id
   audience  = ["api://AzureADTokenExchange"]
   issuer    = "https://token.actions.githubusercontent.com"
-  subject   = "repo:${var.github_deployment_repository}:ref:refs/heads/main"
+  subject   = var.github_deployment_repository_ids == null ? "repo:${var.github_deployment_repository}:ref:refs/heads/main" : "repo:${split("/", var.github_deployment_repository)[0]}@${var.github_deployment_repository_ids.owner}/${split("/", var.github_deployment_repository)[1]}@${var.github_deployment_repository_ids.repository}:ref:refs/heads/main"
 }
 
 resource "azurerm_role_definition" "github_run_command" {

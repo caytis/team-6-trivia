@@ -117,3 +117,19 @@ variable "github_deployment_repository" {
     error_message = "Use an exact GitHub owner/repository without a URL or wildcard."
   }
 }
+
+variable "github_deployment_repository_ids" {
+  type = object({
+    owner      = string
+    repository = string
+  })
+  default     = null
+  description = "Numeric GitHub owner/repository IDs for immutable OIDC subjects. Null retains the legacy format for repositories that still use it."
+  validation {
+    condition = var.github_deployment_repository_ids == null ? true : alltrue([
+      can(regex("^[1-9][0-9]*$", var.github_deployment_repository_ids.owner)),
+      can(regex("^[1-9][0-9]*$", var.github_deployment_repository_ids.repository)),
+    ])
+    error_message = "Supply both numeric GitHub owner and repository IDs as positive integer strings."
+  }
+}

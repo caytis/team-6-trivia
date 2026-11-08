@@ -159,7 +159,14 @@ uses its own scoped `GITHUB_TOKEN` for publication; do not reuse the VM token.
 ## 4. Collaborator configures GitHub and Azure OIDC
 
 Set `github_deployment_repository = "caytis/team-6-trivia"` in the ignored
-Terraform inputs. Review a fresh plan: enabling this on the existing VM should
+Terraform inputs. For GitHub's immutable subject format, also set
+`github_deployment_repository_ids = { owner = "123228862", repository = "1357633260" }`.
+Verify these public IDs with `gh api repos/caytis/team-6-trivia`; Azure's subject
+must exactly match the token subject shown in the Azure Login action logs.
+New repositories created after July 15, 2026 use the ID-qualified format by
+default. Older repositories can retain the name-only format by leaving IDs null.
+See [GitHub OIDC subjects](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims).
+Review a fresh plan: enabling this on the existing VM should
 add only four identity/trust/permission resources, with no VM replacement or
 firewall change. Apply the reviewed plan and read `github_deployment_variables`.
 
