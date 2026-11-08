@@ -71,3 +71,30 @@ variable "ssh_source_cidrs" {
     error_message = "Supply at least one explicit IPv4 CIDR with prefix /8 or narrower; Internet-wide SSH is refused."
   }
 }
+
+variable "cost_controls" {
+  description = "Optional subscription alert budget and VM deallocation deadline; neither guarantees a total spending cap."
+  type = object({
+    budget_amount = number
+    alert_email   = string
+    budget_start  = string
+    budget_end    = string
+    shutdown_at   = string
+  })
+  default = null
+  validation {
+    condition = var.cost_controls == null ? true : (
+      var.cost_controls.budget_amount > 0 &&
+      can(regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$", var.cost_controls.alert_email)) &&
+      can(formatdate("YYYY-MM-DD", var.cost_controls.budget_start)) &&
+      can(formatdate("YYYY-MM-DD", var.cost_controls.budget_end)) &&
+      can(formatdate("YYYY-MM-DD", var.cost_controls.shutdown_at)) &&
+      can(regex("T[0-9:]+Z$", var.cost_controls.shutdown_at)) &&
+      can(regex("-01T00:00:00Z$", var.cost_controls.budget_start)) &&
+      can(regex("-01T00:00:00Z$", var.cost_controls.budget_end)) &&
+      try(timecmp(var.cost_controls.budget_start, var.cost_controls.shutdown_at) < 0, false) &&
+      try(timecmp(var.cost_controls.shutdown_at, var.cost_controls.budget_end) < 0, false)
+    )
+    error_message = "Cost controls require a positive budget, valid email, first-of-month UTC budget bounds and a UTC shutdown strictly inside them."
+  }
+}

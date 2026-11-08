@@ -201,6 +201,39 @@ fail safely if backup upload is not authorized; retry after resolving access.
 
 ## Changes and recovery
 
+### Optional school-project cost controls
+
+The `cost_controls` object in the example inputs installs a one-time persistent
+systemd timer. The example cutoff is **December 13, 2026, 00:00 America/Denver**
+(07:00 UTC). At that time the VM's managed identity requests its own Azure
+deallocation using IMDS and the ARM API. Its custom role permits only
+`Microsoft.Compute/virtualMachines/deallocate/action`, assigned only to that VM.
+Requests retry every five minutes while the VM is still running, because an
+accepted asynchronous request may later fail. A boot-time check resumes attempts
+after a reboot; before the deadline that check does nothing.
+No daily shutdown is configured. Set the desired deadline before VM creation:
+later cloud-init edits can propose replacement, blocked by `prevent_destroy`.
+
+This also creates a **subscription-wide quarterly alert budget**. With a $90
+budget, actual-cost notifications are sent at $45, $72 and $90. A quarter spanning
+October through December avoids a December monthly reset and counts existing
+subscription usage too. Budget amounts use the subscription's billing currency.
+The recipient stays in ignored local inputs, not in this repository.
+
+After provisioning and cloud-init completion, verify on the VM:
+
+```bash
+sudo systemctl list-timers --all trivia-expire.timer
+sudo systemctl cat trivia-expire.timer trivia-expire.service
+```
+
+Do not manually start `trivia-expire.service` to test live deallocation. Verify
+the Azure budget in Cost Management > Budgets too.
+Alerts do not stop spending or guarantee a cap. Deallocation ends VM compute
+charges; disks, static IP and storage remain billable. Agree on backup retention
+and cleanup after the course. The timer depends on working VM services, managed
+identity permissions and Azure connectivity; it is not a guaranteed billing cap.
+
 Use the same remote backend and plan before every infrastructure apply. Cloud-
 init is first-boot configuration. Editing its contents or embedded `deploy/`
 files can propose VM replacement, which `prevent_destroy` deliberately blocks.

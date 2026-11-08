@@ -12,6 +12,7 @@ mock_provider "azurerm" {
 }
 
 variables {
+  cost_controls           = null
   subscription_id         = "11111111-1111-1111-1111-111111111111"
   name                    = "trivia-test"
   location                = "westus2"

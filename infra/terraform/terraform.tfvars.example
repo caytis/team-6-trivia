@@ -8,3 +8,13 @@ operator_ssh_public_key = "ssh-ed25519 REPLACE_WITH_OPERATOR_PUBLIC_KEY"
 deploy_ssh_public_key   = "ssh-ed25519 REPLACE_WITH_SEPARATE_DEPLOY_PUBLIC_KEY"
 # Operator public IP /32. Add chosen runner CIDRs before activating CD.
 ssh_source_cidrs = ["203.0.113.10/32"]
+
+# Optional: explicit school-project deadline and a quarterly alert budget.
+# Check the dates, currency, current spending and regional pricing before use.
+# cost_controls = {
+#   budget_amount = 90
+#   alert_email   = "replace@example.com"
+#   budget_start  = "2026-10-01T00:00:00Z"
+#   budget_end    = "2027-01-01T00:00:00Z"
+#   shutdown_at   = "2026-12-13T07:00:00Z" # Dec 13, 00:00 America/Denver
+# }

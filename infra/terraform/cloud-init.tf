@@ -31,7 +31,10 @@ locals {
           site_host       = azurerm_public_ip.app.fqdn
           storage_account = var.backup_storage_name
         }), "\r\n", "\n"))
-    }])
-    runcmd = [["bash", "/usr/local/sbin/trivia-bootstrap"]]
+    }], local.expiry_files)
+    runcmd = concat([["bash", "/usr/local/sbin/trivia-bootstrap"]], local.cost_controls_enabled ? [
+      ["systemctl", "daemon-reload"],
+      ["systemctl", "enable", "--now", "trivia-expire.timer"]
+    ] : [])
   }
 }
