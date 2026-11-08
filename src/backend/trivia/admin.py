@@ -13,6 +13,7 @@ from .models import (
     MultipleChoiceQuestion,
     Player,
     Question,
+    QuestionType,
     Quiz,
     TrueFalseQuestion,
     User,
@@ -29,8 +30,16 @@ class QuizInline(admin.TabularInline):
 
 class QuestionInline(admin.TabularInline):
     model = Question
-    extra = 1
+    extra = 0
+    can_delete = False
+    readonly_fields = ('text', 'question_type', 'difficulty', 'points')
     show_change_link = True
+
+    def has_add_permission(self, request, obj=None):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
 
 
 class ChoiceInline(admin.TabularInline):
@@ -55,21 +64,38 @@ class QuizAdmin(admin.ModelAdmin):
 class QuestionAdmin(admin.ModelAdmin):
     list_display = ("text", "quiz", "question_type", "difficulty", "points")
     list_filter = ("quiz", "question_type", "difficulty")
-    inlines = [ChoiceInline]
+    # Inspect existing parent rows here; create/edit concrete types in their admins.
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+
+class TypedQuestionAdmin(admin.ModelAdmin):
+    # The concrete model determines the discriminator, not a separate dropdown.
+    exclude = ('question_type',)
+
+    def save_model(self, request, obj, form, change):
+        obj.question_type = self.question_type_value
+        super().save_model(request, obj, form, change)
 
 
 @admin.register(MultipleChoiceQuestion)
-class MultipleChoiceQuestionAdmin(admin.ModelAdmin):
+class MultipleChoiceQuestionAdmin(TypedQuestionAdmin):
+    question_type_value = QuestionType.MULTIPLE_CHOICE
     list_display = ("text", "quiz", "correct_option")
 
 
 @admin.register(TrueFalseQuestion)
-class TrueFalseQuestionAdmin(admin.ModelAdmin):
+class TrueFalseQuestionAdmin(TypedQuestionAdmin):
+    question_type_value = QuestionType.TRUE_FALSE
     list_display = ("text", "quiz", "correct_answer")
 
 
 @admin.register(FillInTheBlankQuestion)
-class FillInTheBlankQuestionAdmin(admin.ModelAdmin):
+class FillInTheBlankQuestionAdmin(TypedQuestionAdmin):
+    question_type_value = QuestionType.FILL_IN_THE_BLANK
     list_display = ("text", "quiz", "accepted_answers")
 
 

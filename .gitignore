@@ -162,4 +162,19 @@ node_modules/
 .venv-ui/
 playwright-report/
 test-results/
+
+# Local implementation notes and tooling
+.superpowers/
+.tools/
+.venv-ci/
 .DS_Store
+
+# Terraform credentials, state and saved plans; commit provider lock files.
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+backend.hcl
+crash.log

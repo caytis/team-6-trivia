@@ -2,7 +2,9 @@
 
 ## Scope and architecture
 
-Playwright Test exercises the existing HTML/CSS/JavaScript frontend served by Django. Successful workflows use real REST endpoints and ORM persistence. `tools/ui_tests/server.py` applies existing migrations to a fresh temporary SQLite file and starts Django on `127.0.0.1:8765`. Configuration refuses to reuse an existing server. Tests create their own categories/quizzes and remove them after each case. No test uses the development MySQL database.
+Playwright Test exercises the existing HTML/CSS/JavaScript frontend served by Django. Successful workflows use real REST endpoints and ORM persistence. `tools/ui_tests/server.py` applies existing migrations to a fresh temporary SQLite file and starts Django on `127.0.0.1:8765`. Configuration refuses to reuse an existing server. A shared automatic fixture resets the disposable database before each case, including account tests; catalog-dependent cases then create their own categories/quizzes. This removes retained quizzes, protected attempts, responses and accounts rather than relying on category deletion. No test uses the development MySQL database.
+
+The reset handler is registered only by `tools.ui_tests.urls`, requires POST, and refuses databases outside the launcher's temporary SQLite location. Application and production URL configurations do not expose it. Each server uses one worker so resets cannot race another case; parallel browser jobs use separate servers/databases. Configuration regression tests verify this boundary. Submission fault/transition tests intercept the current `/api/quiz-responses/` endpoint.
 
 This is an initial Sprint 2 automated browser regression suite. It supplements Django unit/integration tests and the TRIVIA-23 concurrency prototype. It does not replace complete Sprint 3 system testing or formal acceptance testing.
 

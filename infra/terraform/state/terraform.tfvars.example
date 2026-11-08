@@ -1,0 +1,6 @@
+subscription_id    = "REPLACE_WITH_STUDENT_SUBSCRIPTION_UUID"
+location           = "westus2"
+storage_name       = "replacewithuniquestatename"
+operator_object_id = "REPLACE_WITH_ENTRA_USER_OBJECT_UUID"
+# Only for retaining an already-created group after a denied regional deployment:
+# resource_group_location = "westus2"

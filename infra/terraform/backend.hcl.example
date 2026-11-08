@@ -1,0 +1,5 @@
+resource_group_name  = "REPLACE-state-rg"
+storage_account_name = "REPLACE"
+container_name       = "tfstate"
+key                  = "trivia-production.tfstate"
+subscription_id      = "REPLACE_WITH_STUDENT_SUBSCRIPTION_UUID"

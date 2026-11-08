@@ -1,0 +1,285 @@
+# CI/CD and Azure deployment
+
+Repository configuration for TRIVIA-58 (hosting), TRIVIA-59 (CI), and TRIVIA-60 (CD).
+The Azure VM is provisioned; application deployment must be verified separately.
+See [dated verification](evidence/2026-11-07.md) for historical checks.
+
+## What runs where
+
+```
+PR to main ──> Django SQLite + MySQL tests, migrations, three Playwright engines,
+               production image smoke and release regression tests
+push to main ──> same checks ──> publish the tested image to private GHCR
+                └─ any failure: no publication or deployment
+successful main CI ──> deployment enabled? ──> latest main commit? ──> Azure VM
+Azure VM: Caddy HTTPS/static files ──> Gunicorn/Django ──> internal MySQL 8.4
+Before migrations: logical backup ──> protected local disk + private Azure Blob
+```
+
+GitHub-hosted runners execute CI; the VM runs the application, not a CI runner.
+The same image contains Caddy, Django, frontend and collected admin static files.
+App and Caddy run as uid 10001 without published application/database ports.
+Production database and certificate volumes persist across application replacement.
+Development `docker-compose.yml` remains for local use; never use its default
+credentials or `runserver` on the public VM.
+
+## 1. Check repository access and billing
+
+The repository is private and the current collaborator has Write access, including
+repository secrets/variables. The approved school setup uses GitHub OIDC and Azure
+VM Run Command, with no GitHub environment requirement. Main is currently
+unprotected; all collaborators who can change its workflows must be trusted.
+Owner-only branch protection and policy/billing changes still require the owner
+if they become necessary. Deployment remains gated by successful main CI and the
+repository activation variable. PR-origin CI cannot trigger a deployment.
+
+Use standard Ubuntu runners. Private Actions minutes and Actions/GHCR storage
+have plan limits; monitor the owner's usage. Image artifacts expire after two
+days, reports after seven. Keep at least the current and previous GHCR images
+for rollback; remove older images only after checking running release metadata.
+Do not assume private container storage is unlimited or free.
+
+## 2. Verify CI on a pull request
+
+Workflows live in `.github/workflows/ci.yml` and `deploy.yml`. Actions are pinned
+to verified upstream commit SHAs. Runtime: Python 3.12, Node 22, MySQL 8.4;
+Python dependencies are pinned in `src/backend/requirements.txt`, production
+Gunicorn in `deploy/requirements.txt`, and npm uses the committed lockfile.
+OS/base-image patches still follow their upstream tags; rebuild and smoke-test
+when updating these. Do not reuse images across changed dependency resolutions.
+
+Open a PR from `codex/ci-cd-pipeline` to main. CI must finish before the owner
+makes `CI / required` a required branch check. Require PR review for main changes
+so deploying automatically does not bypass team review. Fork/PR jobs receive no
+deployment secrets and cannot publish images. The aggregate check fails closed
+if a required job fails, is cancelled, or is skipped.
+
+The initial backend baseline had 12 failures. The user-approved follow-up
+modernizes gameplay fixtures/API expectations, tests session retention, fixes
+CLI fallback grading, and blocks generic admin question creation. All 143
+Django tests now pass locally on SQLite. Explicit ID declarations also reconcile
+the metadata with migration `0004`; migration consistency reports no changes
+without requiring a new migration. Dated evidence distinguishes these current
+results from historical failures. The follow-up harness and mobile-navigation
+fixes pass all 138 browser executions locally (46 per engine); verify GitHub's
+current required check before merging or activating deployment.
+
+Local Linux reproduction (repository root unless noted):
+
+```bash
+python3.12 -m venv .venv-ci
+.venv-ci/bin/pip install -r src/backend/requirements.txt
+.venv-ci/bin/python -m unittest tools.ci.test_settings tools.ci.test_release_metadata tools.ci.test_release -v
+cd src/backend
+../../.venv-ci/bin/python manage.py test trivia --verbosity 2
+../../.venv-ci/bin/python manage.py makemigrations --check --dry-run
+cd ../..
+python3.12 -m venv .venv-ui
+.venv-ui/bin/pip install -r tools/ui_tests/requirements.txt
+npm ci
+npx playwright install --with-deps chromium firefox webkit
+UI_TEST_PYTHON="$PWD/.venv-ui/bin/python" npm run test:ui
+docker build -f deploy/Dockerfile --build-arg APP_COMMIT="$(git rev-parse HEAD)" -t trivia-ci:tested .
+bash tools/ci/smoke_image.sh trivia-ci:tested
+```
+
+On Windows, use the virtual environment's `Scripts/python.exe`; shell scripts
+require Git Bash or Linux. The `flock` regression runs only on Linux. MySQL tests
+require an isolated MySQL 8.4 service and explicit `DB_*` values, then
+`DJANGO_SETTINGS_MODULE=backend.ci_mysql_settings ... manage.py test trivia`.
+Never use a shared development/production database for this command.
+The Playwright harness deliberately uses disposable SQLite; it is separate
+from MySQL test evidence. Reports may contain test inputs; keep data synthetic
+and do not upload production databases, secrets or application logs as artifacts.
+
+## 3. Prepare Azure (before enabling deployment)
+
+The optional [Terraform setup](../../infra/terraform/README.md) creates these
+resources and bootstraps the host. It uses locally reviewed plans, separate
+state storage and credential-free CI validation; it does not activate deployment.
+
+1. In Education and Subscriptions, identify the exact subscription carrying the
+   $100 student credit. A displayed credit on Education does not mean every
+   subscription is covered. Record the subscription, owner, region and expiry.
+2. Price the selected Linux VM (start near 2 GB RAM), OS disk, public IPv4,
+   backup storage, and traffic in Azure's calculator. Confirm available quota
+   and eligible free-service allowances. Configure cost alerts; alerts are not
+   a spending cap. Record the estimate and ownership with the team before
+   creating resources. No Azure resources are created by these workflows.
+3. Provision an Ubuntu LTS VM, persistent disk, stable public IP/DNS hostname
+   (an Azure DNS label is sufficient), and allow HTTP/HTTPS to Caddy. Restrict
+   operator SSH access. GitHub-hosted runners use the Azure VM agent and do not
+   require inbound SSH access.
+4. Install Docker Engine/Compose v2.24.4+ (the smoke override uses `!override`),
+   Python 3, curl, gzip, util-linux (`flock`) and Azure CLI from official sources.
+   Keep the VM patched. Do not install a self-hosted runner on this public VM.
+5. Create private Blob storage in the same region, a private `trivia-backups`
+   container, and enable the VM system-managed identity. Grant only that
+   container's Blob Data Contributor role for backup upload. Role grants need
+   the subscription administrator. Configure a 14-day Blob lifecycle policy
+   and local-backup cleanup only after restore is proven; review class data
+   retention requirements. Storage has a cost, included in the hosting estimate.
+6. Create a dedicated `trivia-deploy` Unix account and `/var/lib/trivia` owned
+   by it, mode 700. Docker access is effectively root-level on the VM: grant
+   it only to the team-approved deployment account. Use a dedicated SSH key,
+   not a teammate's personal key, and never paste private keys into chat.
+
+Install reviewed files from `deploy/` under `/opt/trivia/deploy`, root-owned and
+not writable by the deploy account. These host scripts and Compose files are
+operational configuration: app deployments do not overwrite them from Git.
+Review/install host changes explicitly when these files change. Image-baked
+Caddy configuration and application assets follow the deployed image digest.
+
+Create `/etc/trivia/production.env` using `deploy/.env.example`, root-owned,
+group-readable only by the deployment account (mode 640). Generate independent
+random hex keys/passwords, no development defaults. It is shell-sourced by host
+scripts, so only an administrator may write it; use LF endings and shell-safe
+values. Set the hostname, allowed host, HTTPS trusted origin, database values,
+and private backup account/container. Never add it to Git.
+
+Generate/verify the VM's SSH host-key fingerprint through the Azure/operator
+console. Do not trust an unverified `ssh-keyscan` result. Install the deployment
+public key using the following authorized_keys options, replacing the key:
+
+```
+restrict,command="/bin/bash /opt/trivia/deploy/ssh-command.sh" ssh-ed25519 PUBLIC_KEY
+```
+
+This key accepts only `release IMAGE_DIGEST COMMIT_SHA`; it cannot start an
+interactive shell, tunnel, forward an agent, restore data or run arbitrary SSH
+commands. The app code itself still runs with deploy privileges through Docker,
+so review all changes to main. Keep operator recovery access separate.
+
+For this private repository, log Docker into GHCR on the VM as `trivia-deploy`
+using a read-packages credential with access to this package. Store its Docker
+configuration mode 600; do not put the token in Git, a command argument, logs
+or chat. Confirm package access before enabling releases. GitHub's workflow
+uses its own scoped `GITHUB_TOKEN` for publication; do not reuse the VM token.
+
+## 4. Collaborator configures GitHub and Azure OIDC
+
+Set `github_deployment_repository = "caytis/team-6-trivia"` in the ignored
+Terraform inputs. Review a fresh plan: enabling this on the existing VM should
+add only four identity/trust/permission resources, with no VM replacement or
+firewall change. Apply the reviewed plan and read `github_deployment_variables`.
+
+Add its five public values under **Settings → Secrets and variables → Actions →
+Variables → Repository variables**:
+
+| Variable | Value |
+| --- | --- |
+| `AZURE_CLIENT_ID` | Deployment identity client ID from Terraform |
+| `AZURE_TENANT_ID` | Identity tenant ID from Terraform |
+| `AZURE_SUBSCRIPTION_ID` | Approved student subscription UUID |
+| `AZURE_RESOURCE_GROUP` | `team6-trivia-rg` |
+| `AZURE_VM_NAME` | `team6-trivia-vm` |
+
+These are identifiers, not passwords. The identity trusts OIDC tokens only from
+this repository's `main` ref, with the Azure token-exchange audience. Its custom
+role grants VM read and action Run Command in the dedicated application resource
+group, enabling remote root commands there. The wrapper invokes the reviewed
+release script as `trivia-deploy`, preserves digest/commit validation and checks
+the remote exit code explicitly; Azure-agent success alone is not release success.
+The workflow needs no GitHub environment, SSH runner connectivity, or long-lived
+Azure client secret. Existing repository SSH secrets are unused by this transport
+and can be removed after a successful deployment; operator SSH remains available.
+
+Verify Actions can write packages and that the package allows the repository
+workflow to publish and the VM credential to pull. Owner billing/policy limits
+still apply. Never print the VM's registry credential.
+
+After all required tests are green, the VM configuration has been verified,
+and the team authorizes the public release, add repository **variable**
+`DEPLOY_ENABLED=true`. Leave it unset while setup is incomplete. This variable
+is an activation switch, not a replacement for CI or branch protection.
+
+`workflow_run` deploys only a successful push-origin CI run from this repository
+and main. It downloads release metadata from that exact run, validates the
+repository/digest/commit and re-checks main immediately before Run Command. A newer
+push supersedes queued old runs; a running release is allowed to finish.
+GitHub serializes releases, and the host lock rejects competing operator runs.
+Run Command can take additional time and returns only the last portion of remote
+logs. Missing completion evidence fails the workflow. If the runner times out or
+is interrupted, a remote release may still finish: inspect VM release state before
+retrying. Only one Azure action Run Command can run on a VM at once.
+Only eligible runs enter the deployment queue, which uses GitHub's `queue: max`
+so late/failed older CI completions cannot evict a queued current release.
+The main-head check is repeated after queuing and immediately before Run Command.
+
+## 5. Release and recovery
+
+Release pulls the published digest and checks its baked OCI commit revision
+before starting MySQL or running any image code. It then creates a consistent
+logical backup locally, uploads it privately off-VM using managed identity,
+runs migrations, replaces app/Caddy, and checks HTTPS home/API/readiness and
+the deployed commit. Any failed step fails the workflow. No credentials are
+printed. Root/default admin accounts are never created automatically.
+
+Create a production Django administrator manually only if needed, using the
+separate operator account and `docker compose ... run --rm app python manage.py
+createsuperuser`. Runtime settings reject missing production secrets/hosts.
+
+State lives in `/var/lib/trivia`: `current` is the last healthy image/commit,
+`previous` the prior distinct healthy release, and `attempted` the most recent attempt.
+Retrying the same image/commit preserves the prior distinct rollback target.
+Inspect these files before recovery. If an attempted replacement failed after
+migration, the actual container may differ from `current`; its label/health
+response identifies what is running. On first-deployment failure there may be
+no current/previous state, so repair the failure and retry.
+
+From an operator shell, after reviewing schema compatibility:
+
+```bash
+# Failed deployment after replacement: restore last known healthy app.
+sudo -u trivia-deploy bash /opt/trivia/deploy/rollback.sh current
+# Undo a completed healthy release: deploy the preceding healthy app.
+sudo -u trivia-deploy bash /opt/trivia/deploy/rollback.sh previous
+```
+
+Rollback changes images and frontend assets, never reverses migrations. Use
+backward-compatible migrations. A destructive/incompatible schema change may
+require a data restore and downtime. Restore is an explicit destructive
+operator action, never a workflow step:
+
+```bash
+sudo -u trivia-deploy bash /opt/trivia/deploy/restore.sh /path/to/backup.sql.gz --confirm-data-replacement
+```
+
+Restore stops the app/Caddy and leaves them stopped for compatibility review;
+use the appropriate rollback target or repaired release afterward. Do not
+delete the database/certificate volumes to fix a bad app deployment. Keep
+backup/restore rehearsal on a separate disposable stack with test data.
+The restore command drops/recreates only the configured application database
+before import so tables created after the backup do not survive recovery. On
+a replacement VM without `/var/lib/trivia/current`, provide the known recovery
+digest explicitly as `APP_IMAGE` (using `sudo -u trivia-deploy env APP_IMAGE=... bash ...`).
+First restore the reviewed host files, protected environment, persistent MySQL
+service and GHCR access; restore does not provision an empty VM automatically.
+
+For logs, use `docker compose ... logs --tail 100 app caddy` with the protected
+environment/Compose path. App/Caddy stdout logs rotate at 10 MB, three files;
+no HTTP access log is enabled. Avoid exporting secrets or private user data.
+Never attach `.env`, backup files or Docker credentials to Actions/Jira reports.
+
+## Acceptance evidence still required
+
+- Real passing CI and controlled deliberate-failure run links; remove the deliberate failure.
+- Verified subscription, cost, resource layout, hostname, access and retention ownership.
+- Public HTTPS check from another device: home, quiz build/play/results and assets.
+- Persistent data across restart/redeployment, off-VM backup and test-data restore.
+- Successful automatic main release, rejected failing/stale run, previous-image rollback.
+- Dated results in the team's test register and appropriate SRS/design/manual updates.
+
+The existing requirements and historical tests remain authoritative. This
+pipeline does not certify unfinished login, publication, multiplayer or NFRs.
+
+References: [GitHub environments](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments),
+[GitHub container publishing](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images),
+[Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/),
+[Azure CLI installation](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux),
+[Azure Blob upload](https://learn.microsoft.com/en-us/cli/azure/storage/blob#az-storage-blob-upload).
+
+Local workflow lint uses actionlint 1.7.12 plus ShellCheck 0.11.0. A file-scoped
+exception in `.github/actionlint.yaml` handles only its unrecognized `queue`
+key: [GitHub officially supports `queue: max`](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
+This exception does not change any CI result, branch gate or deployment condition.

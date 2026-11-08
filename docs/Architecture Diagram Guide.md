@@ -133,3 +133,9 @@ See docs/sprint2/ui-testing.md for setup, case mapping, deliberate API fault inj
 ## 9. Maintaining the diagram
 
 Use architecture-whole-system.svg for insertion into the cumulative document and the Mermaid source in section 2 for editable relationships. Keep the PDF, SVG and guide consistent after implementation changes. Update status using source and execution evidence rather than Jira status alone. Figma/draw.io versions should retain the same legend and flows if the team recreates the diagram there.
+
+## 10. Deployment configuration addendum (2026-11-07)
+
+The CI/CD branch adds a proposed single-VM runtime: public HTTPS enters Caddy, which serves baked frontend/collected static assets and proxies API/admin/readiness to Gunicorn/Django. MySQL 8.4 stays internal with a persistent volume; Caddy certificate storage also persists. GitHub-hosted runners run tests/builds separately from the VM. Passing main CI publishes the exact tested image; a protected deployment workflow sends its immutable digest and commit over verified SSH. Backup/upload precedes migration, health checks follow replacement, and rollback does not reverse schema changes.
+
+This is configuration prepared for review, not proof of a deployed service or achieved NFR. The production image and disposable MySQL/Caddy smoke tests now pass locally, including persistence, clean backup/restore and outage handling. Activation remains blocked by existing product tests, owner settings and confirmed Azure resources/cost. The current architecture diagram's deployment status is unchanged until live evidence exists. See [the deployment runbook](deployment/README.md) and [dated verification](deployment/evidence/2026-11-07.md).

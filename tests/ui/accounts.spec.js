@@ -1,5 +1,5 @@
 // Backlog User Story 1: create accounts and sign in securely through the web UI.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./fixtures');
 
 const PASSWORD = 'Sturdy-pass-92';
 let counter = 0;
@@ -148,4 +148,23 @@ test('TC-ACC-UI-010 state-changing auth requests without a CSRF token are reject
     headers: { 'Content-Type': 'application/json' },
   });
   expect(response.status()).toBe(403);
+});
+
+test('TC-ACC-UI-011 signed-in mobile navigation wraps a long username without overflow', async ({ page, catalog }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const name = `mobile${unique()}`.padEnd(30, 'x');
+  await register(page, name);
+  await expect(page.locator('#nav-username')).toHaveText(`Signed in as ${name}`);
+  for (const path of ['/', '/browse.html', `/quiz.html?id=${catalog.mixed.id}`]) {
+    await page.goto(path);
+    await expect(page.locator('#nav-username')).toHaveText(`Signed in as ${name}`);
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+    for (const link of await page.locator('nav a, nav button').all()) {
+      const bounds = await link.boundingBox();
+      expect(bounds.x).toBeGreaterThanOrEqual(0);
+      expect(bounds.x + bounds.width).toBeLessThanOrEqual(390);
+    }
+  }
+  await page.getByRole('button', { name: 'Log out', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Sign in', exact: true })).toBeVisible();
 });

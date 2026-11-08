@@ -94,8 +94,9 @@ function showError(message) {
     showView("error");
 }
 
-function totalPoints() {
-    return game.questions.reduce((sum, question) => sum + question.points, 0);
+function maximumScore() {
+    // Saved attempts award +1 per correct answer, regardless of display points.
+    return game.questions.length;
 }
 
 function formatDifficulty(difficulty) {
@@ -113,7 +114,7 @@ function renderIntro() {
     els.description.textContent = quiz.description || "No description yet.";
     els.stats.textContent = [
         pluralize(questions.length, "question"),
-        `${pluralize(totalPoints(), "point")} possible`,
+        `${pluralize(maximumScore(), "point")} possible`,
         quiz.time_limit_seconds
             ? `⏱ ${formatTimeLimit(quiz.time_limit_seconds)} time limit (the quiz ends when time runs out)`
             : "No time limit",
@@ -319,8 +320,8 @@ async function submitAnswer(event) {
         const result = await api.submitAnswer(game.attemptId, question.id, answer);
         // Time ran out (or the player restarted) while this answer was being checked.
         if (game.finished || attempt !== game.attempt) return;
+        game.score += result.points_awarded;
         if (result.correct) {
-            game.score += result.points_awarded;
             game.correctCount += 1;
         }
         game.history.push({
@@ -382,7 +383,7 @@ function finishQuiz() {
 // ---------- Results ----------
 
 function renderResults() {
-    const possible = totalPoints();
+    const possible = maximumScore();
     const total = game.questions.length;
     const percent = total ? Math.round((game.correctCount / total) * 100) : 0;
 
@@ -455,7 +456,7 @@ function renderReview() {
                             <span class="text-[var(--color-text-muted)] mr-1">${index + 1}.</span>${questionHtml}
                         </p>
                         <span class="shrink-0 text-sm font-bold text-[${color}]">
-                            ${correct ? `✓ +${entry.pointsAwarded}` : entry.unanswered ? "– 0" : "✕ 0"} pts
+                            ${correct ? `✓ +${entry.pointsAwarded}` : entry.unanswered ? "– 0" : `✕ ${entry.pointsAwarded}`} pts
                         </span>
                     </div>
                     <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">

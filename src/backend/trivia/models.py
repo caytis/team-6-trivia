@@ -476,6 +476,7 @@ class GameResult(models.Model):
 class UserAnswer(models.Model):
     """Compatibility record for the original session-based gameplay schema."""
 
+    id = models.AutoField(primary_key=True)
     game_session = models.ForeignKey(GameSession, on_delete=models.CASCADE, related_name="user_answers")
     question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name="user_answers")
     selected_choice = models.ForeignKey(Choice, on_delete=models.SET_NULL, null=True, blank=True, related_name="user_answers")
@@ -489,6 +490,7 @@ class UserAnswer(models.Model):
 class QuizAttempt(models.Model):
     """A single anonymous or named guest's attempt at a quiz."""
 
+    id = models.AutoField(primary_key=True)
     quiz = models.ForeignKey(Quiz, on_delete=models.PROTECT, related_name="attempts")
     player_name = models.CharField(max_length=150, default="Guest")
     score = models.IntegerField(default=0)
@@ -522,6 +524,8 @@ class QuizAttempt(models.Model):
 
 class QuizResponse(models.Model):
     """Persist one submitted answer and its grading result for an attempt."""
+
+    id = models.AutoField(primary_key=True)
 
     class Status(models.TextChoices):
         SUBMITTED = "SUBMITTED", "Submitted"

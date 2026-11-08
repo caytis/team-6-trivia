@@ -1,0 +1,26 @@
+{
+	admin off
+	http_port 8080
+	https_port 8443
+	# Keep certificate acquisition/renewal logs; no HTTP access log containing user data.
+}
+
+{$SITE_HOST} {
+	encode gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy same-origin
+	}
+	@backend path /api /api/* /admin /admin/* /healthz /healthz/*
+	handle @backend {
+		reverse_proxy app:8000
+	}
+	handle_path /static/* {
+		root * /static
+		file_server
+	}
+	handle {
+		root * /frontend
+		file_server
+	}
+}
