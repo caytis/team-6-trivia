@@ -12,6 +12,7 @@ mock_provider "azurerm" {
 }
 
 variables {
+  bootstrap_site_host          = null
   github_deployment_repository = null
   cost_controls                = null
   subscription_id              = "11111111-1111-1111-1111-111111111111"
@@ -64,6 +65,18 @@ run "reject_unrestricted_ssh" {
   command = plan
   variables { ssh_source_cidrs = ["0.0.0.0/0"] }
   expect_failures = [var.ssh_source_cidrs]
+}
+
+run "rename_preserves_original_bootstrap_hostname" {
+  command = plan
+  variables {
+    dns_label           = "t6trivia"
+    bootstrap_site_host = "original.northcentralus.cloudapp.azure.com"
+  }
+  assert {
+    condition     = azurerm_public_ip.app.domain_name_label == "t6trivia" && strcontains(base64decode(one([for f in yamldecode(base64decode(azurerm_linux_virtual_machine.app.custom_data)).write_files : f if f.path == "/usr/local/sbin/trivia-bootstrap"]).content), "SITE_HOST=original.northcentralus.cloudapp.azure.com")
+    error_message = "A live DNS rename must preserve the immutable original bootstrap hostname."
+  }
 }
 
 run "reject_missing_ssh_allowlist" {

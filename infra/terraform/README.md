@@ -199,6 +199,14 @@ fail safely if backup upload is not authorized; retry after resolving access.
 
 ## Changes and recovery
 
+For a live DNS-label rename, first set `bootstrap_site_host` to the original
+provisioning hostname, then change `dns_label`. This preserves the existing VM's
+immutable cloud-init bytes. Review the plan: only the public IP DNS label should
+change, with no VM replacement. Separately update `SITE_HOST`,
+`DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS` in the protected live
+environment, then recreate app/Caddy with the current image. Check HTTPS at the
+new hostname. Preserve passwords, database volumes and the pinned bootstrap host.
+
 ### Optional school-project cost controls
 
 The `cost_controls` object in the example inputs installs a one-time persistent
