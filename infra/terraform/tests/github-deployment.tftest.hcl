@@ -6,15 +6,16 @@ mock_provider "azurerm" {
   }
 }
 variables {
-  subscription_id              = "11111111-1111-1111-1111-111111111111"
-  name                         = "trivia-test"
-  dns_label                    = "team6-trivia-test"
-  backup_storage_name          = "team6triviatestbackups"
-  operator_ssh_public_key      = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICp3jRdmdvFhGD6MXBSvv5JIS2aYmSIKLOP1tSB0oSbp test-only"
-  deploy_ssh_public_key        = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEcQjkqUT55m43CqsSbhjIhtF2S8jS5S0YFmAkmJIzee deploy-test-only"
-  ssh_source_cidrs             = ["203.0.113.10/32"]
-  cost_controls                = null
-  github_deployment_repository = null
+  github_deployment_repository_ids = null
+  subscription_id                  = "11111111-1111-1111-1111-111111111111"
+  name                             = "trivia-test"
+  dns_label                        = "team6-trivia-test"
+  backup_storage_name              = "team6triviatestbackups"
+  operator_ssh_public_key          = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICp3jRdmdvFhGD6MXBSvv5JIS2aYmSIKLOP1tSB0oSbp test-only"
+  deploy_ssh_public_key            = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEcQjkqUT55m43CqsSbhjIhtF2S8jS5S0YFmAkmJIzee deploy-test-only"
+  ssh_source_cidrs                 = ["203.0.113.10/32"]
+  cost_controls                    = null
+  github_deployment_repository     = null
 }
 
 run "disabled_by_default" {
@@ -42,4 +43,30 @@ run "reject_wildcard_repository" {
   command = plan
   variables { github_deployment_repository = "caytis/*" }
   expect_failures = [var.github_deployment_repository]
+}
+
+run "immutable_subject_matches_actual_github_token" {
+  command = plan
+  variables {
+    github_deployment_repository = "caytis/team-6-trivia"
+    github_deployment_repository_ids = {
+      owner      = "123228862"
+      repository = "1357633260"
+    }
+  }
+  assert {
+    condition     = azurerm_federated_identity_credential.github_main[0].subject == "repo:caytis@123228862/team-6-trivia@1357633260:ref:refs/heads/main"
+    error_message = "Azure must trust the exact ID-qualified main-branch subject GitHub issues."
+  }
+}
+
+run "reject_non_numeric_identity_ids" {
+  command = plan
+  variables {
+    github_deployment_repository_ids = {
+      owner      = "*"
+      repository = "1357633260"
+    }
+  }
+  expect_failures = [var.github_deployment_repository_ids]
 }
