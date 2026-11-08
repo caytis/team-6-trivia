@@ -1,4 +1,4 @@
-"""Validate the trusted CI run's artifact before crossing the SSH boundary."""
+"""Validate the trusted CI run's artifact before requesting a remote release."""
 import json
 import os
 from pathlib import Path

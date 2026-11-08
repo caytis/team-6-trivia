@@ -1,8 +1,8 @@
 # CI/CD and Azure deployment
 
 Repository configuration for TRIVIA-58 (hosting), TRIVIA-59 (CI), and TRIVIA-60 (CD).
-The files are implementation work, not evidence of a live deployment. No public URL
-has been configured. See [dated verification](evidence/2026-11-07.md).
+The Azure VM is provisioned; application deployment must be verified separately.
+See [dated verification](evidence/2026-11-07.md) for historical checks.
 
 ## What runs where
 
@@ -25,14 +25,13 @@ credentials or `runserver` on the public VM.
 
 ## 1. Check repository access and billing
 
-The repository was PRIVATE and the current collaborator had WRITE access on
-2026-11-07. A repository owner/admin must perform environment, secrets, Actions
-and branch protection setup. GitHub environment features for private repositories
-depend on the owner's plan. Required reviewers are intentionally not used: the
-chosen policy is automatic deployment after CI. If the `production` environment
-cannot be protected on the current plan, leave deployment disabled and resolve
-the plan/access limitation with the owner; do not silently publish the repository
-or move credentials to an unprotected workflow.
+The repository is private and the current collaborator has Write access, including
+repository secrets/variables. The approved school setup uses GitHub OIDC and Azure
+VM Run Command, with no GitHub environment requirement. Main is currently
+unprotected; all collaborators who can change its workflows must be trusted.
+Owner-only branch protection and policy/billing changes still require the owner
+if they become necessary. Deployment remains gated by successful main CI and the
+repository activation variable. PR-origin CI cannot trigger a deployment.
 
 Use standard Ubuntu runners. Private Actions minutes and Actions/GHCR storage
 have plan limits; monitor the owner's usage. Image artifacts expire after two
@@ -109,8 +108,8 @@ state storage and credential-free CI validation; it does not activate deployment
    creating resources. No Azure resources are created by these workflows.
 3. Provision an Ubuntu LTS VM, persistent disk, stable public IP/DNS hostname
    (an Azure DNS label is sufficient), and allow HTTP/HTTPS to Caddy. Restrict
-   operator SSH access; decide how GitHub-hosted runners reach the SSH endpoint
-   before enabling deployment. Do not assume their outbound IP is fixed.
+   operator SSH access. GitHub-hosted runners use the Azure VM agent and do not
+   require inbound SSH access.
 4. Install Docker Engine/Compose v2.24.4+ (the smoke override uses `!override`),
    Python 3, curl, gzip, util-linux (`flock`) and Azure CLI from official sources.
    Keep the VM patched. Do not install a self-hosted runner on this public VM.
@@ -157,23 +156,37 @@ configuration mode 600; do not put the token in Git, a command argument, logs
 or chat. Confirm package access before enabling releases. GitHub's workflow
 uses its own scoped `GITHUB_TOKEN` for publication; do not reuse the VM token.
 
-## 4. Owner configures GitHub
+## 4. Collaborator configures GitHub and Azure OIDC
 
-Create the `production` environment, restrict deployment branches to `main`,
-and leave required reviewers off for the approved automatic policy. Add these
-**environment secrets**:
+Set `github_deployment_repository = "caytis/team-6-trivia"` in the ignored
+Terraform inputs. Review a fresh plan: enabling this on the existing VM should
+add only four identity/trust/permission resources, with no VM replacement or
+firewall change. Apply the reviewed plan and read `github_deployment_variables`.
 
-| Name | Value |
+Add its five public values under **Settings → Secrets and variables → Actions →
+Variables → Repository variables**:
+
+| Variable | Value |
 | --- | --- |
-| `AZURE_VM_HOST` | Verified stable VM hostname (without scheme/port) |
-| `AZURE_VM_USER` | `trivia-deploy` |
-| `AZURE_SSH_PRIVATE_KEY` | Dedicated forced-command deployment private key |
-| `AZURE_SSH_KNOWN_HOSTS` | Independently verified OpenSSH known_hosts line for that hostname |
+| `AZURE_CLIENT_ID` | Deployment identity client ID from Terraform |
+| `AZURE_TENANT_ID` | Identity tenant ID from Terraform |
+| `AZURE_SUBSCRIPTION_ID` | Approved student subscription UUID |
+| `AZURE_RESOURCE_GROUP` | `team6-trivia-rg` |
+| `AZURE_VM_NAME` | `team6-trivia-vm` |
 
-Verify Actions can write packages in the repository settings and that the GHCR
-package allows the repository workflow to publish. Owner billing limits and
-private environment availability must be resolved first. Do not configure a
-manual approval gate unless the team changes the release policy.
+These are identifiers, not passwords. The identity trusts OIDC tokens only from
+this repository's `main` ref, with the Azure token-exchange audience. Its custom
+role grants VM read and action Run Command in the dedicated application resource
+group, enabling remote root commands there. The wrapper invokes the reviewed
+release script as `trivia-deploy`, preserves digest/commit validation and checks
+the remote exit code explicitly; Azure-agent success alone is not release success.
+The workflow needs no GitHub environment, SSH runner connectivity, or long-lived
+Azure client secret. Existing repository SSH secrets are unused by this transport
+and can be removed after a successful deployment; operator SSH remains available.
+
+Verify Actions can write packages and that the package allows the repository
+workflow to publish and the VM credential to pull. Owner billing/policy limits
+still apply. Never print the VM's registry credential.
 
 After all required tests are green, the VM configuration has been verified,
 and the team authorizes the public release, add repository **variable**
@@ -182,12 +195,16 @@ is an activation switch, not a replacement for CI or branch protection.
 
 `workflow_run` deploys only a successful push-origin CI run from this repository
 and main. It downloads release metadata from that exact run, validates the
-repository/digest/commit and re-checks main immediately before SSH. A newer
+repository/digest/commit and re-checks main immediately before Run Command. A newer
 push supersedes queued old runs; a running release is allowed to finish.
 GitHub serializes releases, and the host lock rejects competing operator runs.
+Run Command can take additional time and returns only the last portion of remote
+logs. Missing completion evidence fails the workflow. If the runner times out or
+is interrupted, a remote release may still finish: inspect VM release state before
+retrying. Only one Azure action Run Command can run on a VM at once.
 Only eligible runs enter the deployment queue, which uses GitHub's `queue: max`
 so late/failed older CI completions cannot evict a queued current release.
-The main-head check is repeated after queuing and immediately before SSH.
+The main-head check is repeated after queuing and immediately before Run Command.
 
 ## 5. Release and recovery
 

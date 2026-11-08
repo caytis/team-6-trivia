@@ -144,18 +144,18 @@ the plan before applying; never reuse the stale plan from the failed attempt.
 
 ### SSH connectivity is an explicit choice
 
-`ssh_source_cidrs` must include your current **public IPv4 /32** and the approved
-deployment runner egress CIDRs. Documentation addresses such as `203.0.113.10/32`
+`ssh_source_cidrs` must include your current **public IPv4 /32** for operator
+access. Documentation addresses such as `203.0.113.10/32`
 will not permit your real connection. The configuration refuses empty allowlists
 and prefixes broader than /8; use the narrowest practical ranges.
 
-The existing workflow uses ordinary GitHub-hosted runners, whose egress IP is
-not fixed. Your /32 alone permits operator setup but **will not make GitHub CD
-work**. Before enabling CD, decide and test runner connectivity: for example,
-an appropriately priced static-egress runner arrangement (with a reviewed workflow
-runner change), or reviewed/maintained GitHub Actions ranges within Azure NSG
-limits. Terraform does not open SSH to everyone or add a public self-hosted
-runner. Network access must be ready before the first automatic release.
+The workflow uses GitHub OIDC and Azure VM Run Command, so deployment runners do
+not need inbound SSH access. Set `github_deployment_repository` to your exact
+owner/repository to create the optional identity, main-only federated trust and
+VM-read/Run-Command role in the dedicated app resource group. This enables root
+command execution on VMs in that group; the wrapper runs releases as trivia-deploy.
+No firewall change, paid static-egress runner, or client secret is needed. Use the
+`github_deployment_variables` output for public GitHub repository variables.
 
 ## 3. Check cloud-init and complete the deployment handoff
 
@@ -184,14 +184,12 @@ command; it cannot be used for an interactive operator shell. Separately:
 1. Configure private GHCR pull credentials as `trivia-deploy`, keeping the Docker
    credential file mode 600. Use the deployment runbook's least-privilege package
    access instructions. Terraform does not distribute registry credentials.
-2. Verify the VM SSH host key via Azure/operator console, then configure GitHub's
-   `production` environment: `AZURE_VM_HOST` (output `vm_host`),
-   `AZURE_VM_USER=trivia-deploy`, the deployment private key, and verified
-   `AZURE_SSH_KNOWN_HOSTS`. Retain separate operator recovery access.
+2. Configure the five OIDC repository variables from `github_deployment_variables`
+   following the deployment runbook. Retain separate operator recovery SSH access.
 3. Confirm hostname/HTTPS, backup identity permissions and private backup upload;
    perform the first release and a controlled restore check following
    [the deployment runbook](../../docs/deployment/README.md).
-4. Keep `DEPLOY_ENABLED` unset until environment protection, runner connectivity,
+4. Keep `DEPLOY_ENABLED` unset until OIDC permissions, VM-agent connectivity,
    current green main CI and release authorization are ready. Enabling the flag
    does not itself rerun a previous workflow; a subsequent eligible successful
    main push triggers the deployment workflow.

@@ -8,14 +8,15 @@ mock_provider "azurerm" {
   }
 }
 variables {
-  cost_controls           = null
-  subscription_id         = "11111111-1111-1111-1111-111111111111"
-  name                    = "trivia-test"
-  dns_label               = "team6-trivia-test"
-  backup_storage_name     = "team6triviatestbackups"
-  operator_ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICp3jRdmdvFhGD6MXBSvv5JIS2aYmSIKLOP1tSB0oSbp test-only"
-  deploy_ssh_public_key   = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEcQjkqUT55m43CqsSbhjIhtF2S8jS5S0YFmAkmJIzee deploy-test-only"
-  ssh_source_cidrs        = ["203.0.113.10/32"]
+  github_deployment_repository = null
+  cost_controls                = null
+  subscription_id              = "11111111-1111-1111-1111-111111111111"
+  name                         = "trivia-test"
+  dns_label                    = "team6-trivia-test"
+  backup_storage_name          = "team6triviatestbackups"
+  operator_ssh_public_key      = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICp3jRdmdvFhGD6MXBSvv5JIS2aYmSIKLOP1tSB0oSbp test-only"
+  deploy_ssh_public_key        = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEcQjkqUT55m43CqsSbhjIhtF2S8jS5S0YFmAkmJIzee deploy-test-only"
+  ssh_source_cidrs             = ["203.0.113.10/32"]
 }
 run "deadline_installs_persistent_timer" {
   command = plan

@@ -9,6 +9,9 @@ deploy_ssh_public_key   = "ssh-ed25519 REPLACE_WITH_SEPARATE_DEPLOY_PUBLIC_KEY"
 # Operator public IP /32. Add chosen runner CIDRs before activating CD.
 ssh_source_cidrs = ["203.0.113.10/32"]
 
+# Optional owner-independent GitHub OIDC / Azure VM-agent deployment.
+# github_deployment_repository = "caytis/team-6-trivia"
+
 # Optional: explicit school-project deadline and a quarterly alert budget.
 # Check the dates, currency, current spending and regional pricing before use.
 # cost_controls = {

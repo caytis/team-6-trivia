@@ -98,3 +98,13 @@ variable "cost_controls" {
     error_message = "Cost controls require a positive budget, valid email, first-of-month UTC budget bounds and a UTC shutdown strictly inside them."
   }
 }
+
+variable "github_deployment_repository" {
+  type        = string
+  default     = null
+  description = "Optional exact owner/repo allowed to deploy from main using Azure OIDC and VM Run Command."
+  validation {
+    condition     = var.github_deployment_repository == null ? true : can(regex("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", var.github_deployment_repository))
+    error_message = "Use an exact GitHub owner/repository without a URL or wildcard."
+  }
+}
