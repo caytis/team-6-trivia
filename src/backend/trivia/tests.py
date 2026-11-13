@@ -28,16 +28,19 @@ TC-S1-024  [play_quiz] Invalid quiz selection — loops until valid choice enter
 TC-S1-025  [play_quiz] Empty name input — defaults player name to "Guest"
 TC-S1-026  [play_quiz] Multi-question quiz — all UserAnswers saved, final score correct
 TC-S1-027  [play_quiz] GameSession score persisted in DB after play
-TC-S1-028  [SRS-1] Quiz Creation: Title is mandatory and validated
-TC-S1-029  [SRS-1] Quiz Creation: Title max length enforced
-TC-S1-030  [SRS-1] Quiz Creation: Multiple choice questions with >= 2 options & 1 correct
-TC-S1-031  [SRS-2] Quiz Publishing: Appears in list of playable quizzes
-TC-S1-032  [SRS-3] Gameplay: Guest can play without an account
-TC-S1-033  [SRS-3] Gameplay: System accepts player's submitted answer
-TC-S1-034  [SRS-3] Gameplay: Reveal correct answer immediately after submit
-TC-S1-035  [SRS-3] Gameplay: Calculate and display player's final score at end of quiz
-TC-S1-036  [SRS-4] System Qualities: Question transition loads in under 1 second
-TC-S1-037  [SRS-4] System Qualities: Handles 50 concurrent game sessions without lag
+TC-S1-028  [SRS-C-001, SRS-C-008] Quiz Creation: Title is mandatory and validated
+TC-S1-029  [SRS-C-008, SRS-C-011] Quiz Creation: Title max length enforced
+TC-S1-030  [SRS-C-003, SRS-C-004] Quiz Creation: Multiple choice questions with >= 2 options & 1 correct
+TC-S1-031  [SRS-P-005] Quiz Publishing: Appears in list of playable quizzes
+TC-S1-032  [SRS-G-001] Gameplay: Guest can play without an account
+TC-S1-033  [SRS-G-006] Gameplay: System accepts player's submitted answer
+TC-S1-034  [SRS-G-007] Gameplay: Reveal correct answer immediately after submit
+TC-S1-035  [SRS-G-009, SRS-G-010] Gameplay: Calculate and display player's final score at end of quiz
+TC-S1-036  [SRS-Q-001] System Qualities: Question transition loads in under 1 second
+TC-S1-037  [SRS-Q-005, SRS-Q-008] System Qualities: Handles 50 concurrent game sessions without lag
+
+TC-S1-028 to TC-S1-037 originally cited the Sprint 1 section labels SRS-1 to SRS-4, which are
+retired (SRS-1 -> SRS-C, SRS-2 -> SRS-P, SRS-3 -> SRS-G, SRS-4 -> SRS-Q). See docs/sprint3/srs-id-audit.md.
 """
 
 import time
@@ -561,7 +564,7 @@ class PlayQuizCommandTests(TestCase):
         self.assertIn("Incorrect.", output)
         # The correct answer text "4" should appear in the feedback
         self.assertIn("4", output)
-        self.assertIn("Final score: -1", output)
+        self.assertIn("Final score: 0", output)
 
     # ------------------------------------------------------------------
     # TC-S1-023: Invalid answer letter
@@ -573,7 +576,7 @@ class PlayQuizCommandTests(TestCase):
         # inputs: name, quiz selection, answer "Z" (not a valid choice)
         output = self._run(["Jordan", "1", "Z"])
         self.assertIn("Didn't recognize that choice", output)
-        self.assertIn("Final score: -1", output)
+        self.assertIn("Final score: 0", output)
         # A UserAnswer should still be saved (defaulting to choices[0])
         self.assertEqual(UserAnswer.objects.count(), 1)
 
@@ -626,9 +629,9 @@ class PlayQuizCommandTests(TestCase):
         output = self._run(["Jordan", "1", "A", "A", "B"])
 
         self.assertEqual(UserAnswer.objects.count(), 3)
-        # 2 correct, 1 wrong → score = correct - wrong = 2 - 1 = 1
+        # 2 correct, 1 wrong → one point per correct answer, 0 for wrong = 2 (Sprint 3 rule; was 2 - 1 = 1)
         self.assertIn("Correct answers: 2 / 3", output)
-        self.assertIn("Final score: 1", output)
+        self.assertIn("Final score: 2", output)
 
     # ------------------------------------------------------------------
     # TC-S1-027: GameSession score persisted in DB after play
@@ -790,7 +793,7 @@ class SRSRequirementsTests(TestCase):
         output = out.getvalue()
         self.assertIn("Quiz complete!", output)
         self.assertIn("Correct answers: 1 / 2", output)
-        self.assertIn("Final score: 0", output)
+        self.assertIn("Final score: 1", output)  # 1 correct, wrong scores 0 (Sprint 3 rule; was 1 - 1 = 0)
 
     # -----------------------------------------------------------------------
     # SRS Section (4): System Qualities

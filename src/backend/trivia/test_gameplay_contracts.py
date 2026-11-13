@@ -42,7 +42,7 @@ class TerminalGradingContractTests(TestCase):
         output = self.play('B')
         self.assertIn('Incorrect. The correct answer was Right.', output)
         self.assertFalse(QuizResponse.objects.get().is_correct)
-        self.assertEqual(QuizAttempt.objects.get().score, -1)
+        self.assertEqual(QuizAttempt.objects.get().score, 0)
 
     def test_explicit_correct_option_takes_precedence_over_legacy_flag(self):
         question, flagged, actual = self.make_question()

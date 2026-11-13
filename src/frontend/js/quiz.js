@@ -34,6 +34,9 @@ const els = {
     timer: document.getElementById("timer"),
     timerText: document.getElementById("timer-text"),
     resultsTime: document.getElementById("results-time"),
+    resultsAverage: document.getElementById("results-average"),
+    resultsAverageLine: document.getElementById("results-average-line"),
+    resultsAverageCompare: document.getElementById("results-average-compare"),
 };
 
 const game = {
@@ -141,7 +144,7 @@ async function startQuiz() {
     game.finished = false;
     els.startBtn.disabled = true;
     try {
-        const savedAttempt = await api.createAttempt(game.quiz.id, "Guest");
+        const savedAttempt = await api.createAttempt(game.quiz.id, "Guest", game.quiz.share_token || game.shareToken);
         if (localAttempt !== game.attempt) return;
         game.attemptId = savedAttempt.id;
         startTimer();
@@ -375,9 +378,48 @@ function finishQuiz() {
     });
 
     renderResults();
+    renderAverage(null);
     if (game.attemptId) {
-        api.completeAttempt(game.attemptId).catch((error) => console.error("Couldn't complete saved quiz attempt", error));
+        const attempt = game.attempt;
+        api.completeAttempt(game.attemptId)
+            .then((saved) => {
+                if (attempt === game.attempt) renderAverage(saved);
+            })
+            .catch((error) => {
+                console.error("Couldn't complete saved quiz attempt", error);
+                if (attempt === game.attempt) renderAverage({ error: true });
+            });
+    } else {
+        renderAverage({ error: true });
     }
+}
+
+// "How do I compare?": the average final score of everyone who completed this quiz, including this attempt.
+function renderAverage(saved) {
+    const line = els.resultsAverageLine;
+    const compare = els.resultsAverageCompare;
+    if (!saved) {
+        line.textContent = "Comparing with other players...";
+        compare.textContent = "";
+        return;
+    }
+    const stats = saved.quiz_stats;
+    if (saved.error || !stats || stats.average_score === null) {
+        line.textContent = "The average score isn't available right now.";
+        compare.textContent = "";
+        return;
+    }
+    const players = stats.completed_attempts;
+    if (players === 1) {
+        line.textContent = `Average score: ${stats.average_score.toFixed(1)} (you're the first to finish this quiz)`;
+        compare.textContent = "Your score sets the average for now.";
+        return;
+    }
+    line.textContent = `Average score: ${stats.average_score.toFixed(1)} across ${players} completed attempts`;
+    const diff = Math.round((saved.score - stats.average_score) * 10) / 10;
+    compare.textContent = diff === 0
+        ? "You scored exactly the average."
+        : `You scored ${Math.abs(diff).toFixed(1)} ${diff > 0 ? "above" : "below"} the average.`;
 }
 
 // ---------- Results ----------
@@ -477,21 +519,110 @@ function renderReview() {
 
 // ---------- Setup ----------
 
+// ---------- Sharing ----------
+
+const share = {
+    panel: document.getElementById("share-panel"),
+    banner: document.getElementById("publish-banner"),
+    link: document.getElementById("share-link"),
+    copyBtn: document.getElementById("copy-link-btn"),
+    status: document.getElementById("share-status"),
+    ownerControls: document.getElementById("owner-controls"),
+    visibility: document.getElementById("visibility-select"),
+    resetBtn: document.getElementById("reset-link-btn"),
+};
+
+function renderSharePanel() {
+    const quiz = game.quiz;
+    // The owner's token comes with the quiz; anyone else on an unlisted quiz arrived with it in the URL.
+    const token = quiz.share_token || game.shareToken;
+    if (quiz.visibility === "UNLISTED" && !token) {
+        share.panel.classList.add("hidden");
+        return;
+    }
+    share.link.value = quizShareUrl(quiz, token);
+    share.ownerControls.classList.toggle("hidden", !quiz.is_owner);
+    share.visibility.value = quiz.visibility;
+    share.resetBtn.classList.toggle("hidden", quiz.visibility !== "UNLISTED");
+    share.resetBtn.nextElementSibling.classList.toggle("hidden", quiz.visibility !== "UNLISTED");
+    share.panel.classList.remove("hidden");
+}
+
+function updateQuiz(quiz, message) {
+    game.quiz = { ...game.quiz, ...quiz };
+    if (game.shareToken && quiz.share_token) {
+        game.shareToken = quiz.share_token;
+        const url = new URL(window.location.href);
+        url.searchParams.set("share", quiz.share_token);
+        window.history.replaceState(null, "", url);
+    }
+    renderSharePanel();
+    share.status.textContent = message;
+}
+
+share.copyBtn.addEventListener("click", async () => {
+    const copied = await copyText(share.link.value, share.link);
+    share.status.textContent = copied ? "Link copied." : "Press Ctrl+C to copy the selected link.";
+});
+
+share.visibility.addEventListener("change", async () => {
+    const wanted = share.visibility.value;
+    share.visibility.disabled = true;
+    try {
+        const quiz = await api.updateSharing(game.quiz.id, wanted);
+        updateQuiz(quiz, wanted === "UNLISTED"
+            ? "Unlisted: removed from Browse. Only people with the link can play."
+            : "Public: listed in Browse for everyone.");
+    } catch (error) {
+        console.error(error);
+        share.visibility.value = game.quiz.visibility;
+        share.status.textContent = "Couldn't change who can see this quiz. Please try again.";
+    } finally {
+        share.visibility.disabled = false;
+    }
+});
+
+share.resetBtn.addEventListener("click", async () => {
+    share.resetBtn.disabled = true;
+    try {
+        updateQuiz(await api.resetShareLink(game.quiz.id), "New link created. The old link no longer works.");
+    } catch (error) {
+        console.error(error);
+        share.status.textContent = "Couldn't reset the link. Please try again.";
+    } finally {
+        share.resetBtn.disabled = false;
+    }
+});
+
+// ---------- Setup ----------
+
 async function init() {
-    const quizId = new URLSearchParams(window.location.search).get("id");
-    if (!quizId) {
+    const params = new URLSearchParams(window.location.search);
+    const quizId = params.get("id");
+    game.shareToken = params.get("share") || "";
+    if (!quizId && !game.shareToken) {
         showError("No quiz was selected.");
         return;
     }
 
     try {
-        const data = await api.getQuizForPlay(quizId);
+        const data = game.shareToken ? await api.getSharedQuiz(game.shareToken) : await api.getQuizForPlay(quizId);
         game.quiz = data.quiz;
         game.questions = data.questions;
         renderIntro();
+        renderSharePanel();
+        if (params.get("published")) {
+            share.banner.textContent = game.quiz.visibility === "UNLISTED"
+                ? "Quiz published as unlisted. Share the link below; it is the only way to open it."
+                : "Quiz published. It is listed in Browse, and you can share the link below.";
+            share.banner.classList.remove("hidden");
+        }
     } catch (error) {
         console.error(error);
-        showError(error.status === 404 ? "That quiz doesn't exist." : "Couldn't load this quiz. Is the backend running?");
+        showError(error.status === 404
+            ? (game.shareToken ? "This share link doesn't work. It may have been reset by the quiz owner."
+                               : "That quiz doesn't exist, or it is only available through its share link.")
+            : "Couldn't load this quiz. Is the backend running?");
     }
 }
 

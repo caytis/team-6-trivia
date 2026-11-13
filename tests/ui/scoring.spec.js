@@ -1,14 +1,15 @@
 const { test, expect, startMixed } = require('./fixtures');
 
 // Real browser submissions and saved results must agree even when question
-// display points differ from the documented +1/-1 scoring rule.
+// display points differ from the scoring rule: +1 for a correct answer, 0 for a wrong one
+// (Sprint 3; wrong answers were -1 before).
 for (const scenario of [
-  { name: 'mixed', answers: ['Paris', 'True', 'zero'], awards: [1, -1, 1], score: 1 },
-  { name: 'all correct', answers: ['Paris', 'False', 'zero'], awards: [1, 1, 1], score: 3 },
-  { name: 'all wrong', answers: ['Rome', 'True', '100'], awards: [-1, -1, -1], score: -3 },
-  { name: 'negative mixed', answers: ['Rome', 'True', 'zero'], awards: [-1, -1, 1], score: -1 },
+  { id: 'TC-S3-SC-001', name: 'mixed', answers: ['Paris', 'True', 'zero'], awards: [1, 0, 1], score: 2 },
+  { id: 'TC-S3-SC-002', name: 'all correct', answers: ['Paris', 'False', 'zero'], awards: [1, 1, 1], score: 3 },
+  { id: 'TC-S3-SC-003', name: 'all wrong', answers: ['Rome', 'True', '100'], awards: [0, 0, 0], score: 0 },
+  { id: 'TC-S3-SC-004', name: 'mostly wrong', answers: ['Rome', 'True', 'zero'], awards: [0, 0, 1], score: 1 },
 ]) {
-  test(`TRIVIA-62 ${scenario.name} results and review match saved signed awards`, async ({ page, catalog }) => {
+  test(`${scenario.id} TRIVIA-62 ${scenario.name} results and review match saved signed awards`, async ({ page, catalog }) => {
     await startMixed(page, catalog);
     for (let index = 0; index < scenario.answers.length; index++) {
       const answer = scenario.answers[index];
@@ -37,12 +38,12 @@ for (const scenario of [
   });
 }
 
-test('TRIVIA-62 intro maximum uses the attainable server score', async ({ page, catalog }) => {
+test('TC-S3-SC-005 TRIVIA-62 intro maximum uses the attainable server score', async ({ page, catalog }) => {
   await page.goto(`/quiz.html?id=${catalog.mixed.id}`);
   await expect(page.locator('#quiz-stats')).toHaveText('3 questions · 3 points possible · No time limit');
 });
 
-test('TRIVIA-62 unanswered timeout results retain zero awards', async ({ page, catalog, request }) => {
+test('TC-S3-SC-006 TRIVIA-62 unanswered timeout results retain zero awards', async ({ page, catalog, request }) => {
   expect((await request.patch(`/api/quizzes/${catalog.mixed.id}/`, { data: { time_limit_seconds: 1 } })).ok()).toBeTruthy();
   const completion = page.waitForResponse(response => /\/quiz-attempts\/\d+\/complete\/$/.test(response.url()));
   await startMixed(page, catalog);

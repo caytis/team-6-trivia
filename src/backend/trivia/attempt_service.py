@@ -1,5 +1,6 @@
 """Transactional application service for anonymous quiz attempts."""
 from django.db import IntegrityError, transaction
+from django.db.models import Avg, Count
 from django.utils import timezone
 from rest_framework.exceptions import APIException, ValidationError
 
@@ -133,9 +134,9 @@ def submit_response(*, attempt_id, owner_token, question_id, submitted):
                 answer_text=normalized,
                 selected_choice=selected,
                 is_correct=correct,
-                # Preserve the documented SRS formula: each correct answer is +1,
-                # each wrong answer is -1, independent of the question's display points.
-                points_awarded=1 if correct else -1,
+                # Scoring rule (Sprint 3): each correct answer is +1 and a wrong answer is 0, so a
+                # score never goes below 0. Independent of the question's display points.
+                points_awarded=1 if correct else 0,
                 status=QuizResponse.Status.SUBMITTED,
             )
     except IntegrityError:
@@ -150,6 +151,18 @@ def submit_response(*, attempt_id, owner_token, question_id, submitted):
     attempt.question_deadline = None
     attempt.save(update_fields=["score", "current_position", "question_started_at", "question_deadline"])
     return response, question, False, False
+
+
+def quiz_score_stats(quiz):
+    """Average final score over every completed attempt of `quiz` (abandoned attempts are not counted)."""
+    stats = QuizAttempt.objects.filter(quiz=quiz, completed_at__isnull=False).aggregate(
+        average=Avg("score"), attempts=Count("id")
+    )
+    average = stats["average"]
+    return {
+        "average_score": None if average is None else round(float(average), 1),
+        "completed_attempts": stats["attempts"],
+    }
 
 
 @transaction.atomic

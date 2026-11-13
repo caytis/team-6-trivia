@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Quizzes | Team 6 Trivia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-text)]">
+
+    <nav aria-label="Main" class="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-[var(--color-accent)]">
+                Team 6 Trivia
+            </a>
+
+            <div class="flex gap-6">
+                <a href="index.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Home
+                </a>
+                <a href="browse.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Browse
+                </a>
+                <a href="create.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Create
+                </a>
+                <span id="auth-nav" class="flex gap-4 items-center" aria-live="polite"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 w-full max-w-6xl mx-auto px-6 py-12">
+        <div class="mb-8 flex flex-wrap justify-between items-end gap-4">
+            <div>
+                <h1 class="text-3xl md:text-4xl font-bold mb-3">My Quizzes</h1>
+                <p class="text-[var(--color-text-muted)]">
+                    Quizzes you published, including unlisted ones. Copy a link to share it.
+                </p>
+            </div>
+            <a href="create.html"
+               class="inline-block bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-button-text)] font-semibold px-6 py-3 rounded-xl transition">
+                Create a Quiz
+            </a>
+        </div>
+
+        <div id="my-quizzes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <p class="col-span-full text-center py-12 text-[var(--color-text-muted)]">Loading your quizzes...</p>
+        </div>
+    </main>
+
+    <footer class="border-t border-[var(--color-border)] py-6 text-center text-[var(--color-text-muted)]">
+        Team 6 Trivia
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/my-quizzes.js"></script>
+</body>
+</html>

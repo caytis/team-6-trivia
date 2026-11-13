@@ -1,4 +1,5 @@
 import re
+import secrets
 
 from django.conf import settings
 from django.core.exceptions import ObjectDoesNotExist
@@ -25,6 +26,16 @@ class Difficulty(models.TextChoices):
     EASY = "EASY", "Easy"
     MEDIUM = "MEDIUM", "Medium"
     HARD = "HARD", "Hard"
+
+
+class Visibility(models.TextChoices):
+    PUBLIC = "PUBLIC", "Public"        # listed in Browse; playable by anyone
+    UNLISTED = "UNLISTED", "Unlisted"  # not listed; playable only with the share link
+
+
+def new_share_token():
+    """Unguessable token for share links (72 random bits, 12 URL-safe characters)."""
+    return secrets.token_urlsafe(9)
 
 
 class LeaderboardType(models.TextChoices):
@@ -121,6 +132,12 @@ class Quiz(models.Model):
     description = models.TextField(blank=True)
     # Time allowed for the whole quiz; null means untimed.
     time_limit_seconds = models.PositiveIntegerField(null=True, blank=True)
+    # Signed-in creator; null for quizzes created by guests or before accounts existed.
+    owner = models.ForeignKey(
+        "User", on_delete=models.SET_NULL, null=True, blank=True, related_name="owned_quizzes"
+    )
+    visibility = models.CharField(max_length=10, choices=Visibility.choices, default=Visibility.PUBLIC)
+    share_token = models.CharField(max_length=32, unique=True, default=new_share_token, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -129,6 +146,11 @@ class Quiz(models.Model):
 
     def get_questions(self):
         return self.questions.all()
+
+    def regenerate_share_token(self):
+        """Issue a new share link; the old link stops working."""
+        self.share_token = new_share_token()
+        self.save(update_fields=["share_token", "updated_at"])
 
     def __str__(self):
         return self.title

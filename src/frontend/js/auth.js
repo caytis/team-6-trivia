@@ -33,7 +33,11 @@ function renderAuthNav(state) {
                 who.textContent = "Could not log out. Please try again.";
             }
         });
-        slot.append(who, out);
+        const mine = document.createElement("a");
+        mine.href = "my-quizzes.html";
+        mine.className = NAV_LINK;
+        mine.textContent = "My quizzes";
+        slot.append(mine, who, out);
     } else {
         for (const [href, label] of [["login.html", "Sign in"], ["register.html", "Create account"]]) {
             const a = document.createElement("a");

@@ -99,7 +99,7 @@ class GuestInputEquivalencePartitionTests(TestCase):
         response = self.answer(attempt.data["id"], self.mc, str(self.mc_wrong.pk))
         self.assertEqual(response.status_code, 201, response.data)
         self.assertFalse(response.data["is_correct"])
-        self.assertEqual(response.data["points_awarded"], -1)
+        self.assertEqual(response.data["points_awarded"], 0)
 
     def test_TC_S2_EP_AS_003_nonexistent_multiple_choice_option(self):
         """Invalid answer class: option ID does not exist."""
@@ -130,7 +130,7 @@ class GuestInputEquivalencePartitionTests(TestCase):
         response = self.answer(attempt.data["id"], self.tf, "false")
         self.assertEqual(response.status_code, 201, response.data)
         self.assertFalse(response.data["is_correct"])
-        self.assertEqual(response.data["points_awarded"], -1)
+        self.assertEqual(response.data["points_awarded"], 0)
 
     def test_TC_S2_EP_AS_007_invalid_true_false_literal(self):
         """Invalid true/false class: non-boolean literal is rejected."""
@@ -158,7 +158,7 @@ class GuestInputEquivalencePartitionTests(TestCase):
         response = self.answer(attempt.data["id"], self.blank, "purple")
         self.assertEqual(response.status_code, 201, response.data)
         self.assertFalse(response.data["is_correct"])
-        self.assertEqual(response.data["points_awarded"], -1)
+        self.assertEqual(response.data["points_awarded"], 0)
 
     def test_TC_S2_EP_AS_010_empty_answer_is_invalid(self):
         """Invalid answer class: empty/whitespace-only response is rejected."""

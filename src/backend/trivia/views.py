@@ -2,13 +2,17 @@
 from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import NotAuthenticated, PermissionDenied, ValidationError
 from rest_framework.permissions import BasePermission
+from django.db.models import Q
+from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from secrets import token_urlsafe
 from datetime import timedelta
-from .attempt_service import complete_attempt, public_correct_answer, submit_response
+from .auth_views import current_profile
+from .attempt_service import complete_attempt, quiz_score_stats, public_correct_answer, submit_response
 from .models import (
+    Visibility,
     User,
     Category,
     Quiz,
@@ -85,13 +89,48 @@ class CategoryViewSet(viewsets.ModelViewSet):
 
 
 class QuizViewSet(viewsets.ModelViewSet):
-    queryset = Quiz.objects.select_related("category").order_by("-created_at")
+    queryset = Quiz.objects.select_related("category", "owner").order_by("-created_at")
     serializer_class = QuizSerializer
 
-    @action(detail=True, methods=["get"])
-    def play(self, request, pk=None):
-        """GET /api/quizzes/<id>/play/ - the quiz plus its questions, without answers."""
-        quiz = self.get_object()
+    def get_serializer_context(self):
+        return {**super().get_serializer_context(), "profile": current_profile(self.request)}
+
+    def get_queryset(self):
+        qs = super().get_queryset()
+        if self.action == "list":
+            return qs.filter(visibility=Visibility.PUBLIC)
+        # By ID: public quizzes, plus the requester's own unlisted ones. Others need the share link.
+        visible = Q(visibility=Visibility.PUBLIC)
+        profile = current_profile(self.request)
+        if profile:
+            visible |= Q(owner=profile)
+        return qs.filter(visible)
+
+    def _require_owner(self, quiz):
+        # Quizzes with an owner can only be changed by that owner. Guest-created
+        # quizzes (no owner) keep the earlier open behavior.
+        profile = current_profile(self.request)
+        if quiz.owner_id is not None and (profile is None or quiz.owner_id != profile.id):
+            raise PermissionDenied("Only the quiz owner can change this quiz.")
+
+    def perform_update(self, serializer):
+        self._require_owner(serializer.instance)
+        serializer.save()
+
+    def perform_destroy(self, instance):
+        self._require_owner(instance)
+        instance.delete()
+
+    def _owned(self, pk):
+        profile = current_profile(self.request)
+        if profile is None:
+            raise NotAuthenticated("Sign in to manage sharing.")
+        quiz = get_object_or_404(self.queryset, pk=pk)
+        if quiz.owner_id != profile.id:
+            raise PermissionDenied("Only the quiz owner can manage sharing.")
+        return quiz
+
+    def _play_response(self, quiz):
         questions = (
             quiz.questions.select_related(
                 "multiplechoicequestion", "truefalsequestion", "fillintheblankquestion"
@@ -100,22 +139,62 @@ class QuizViewSet(viewsets.ModelViewSet):
             .order_by("id")
         )
         return Response({
-            "quiz": QuizSerializer(quiz).data,
+            "quiz": QuizSerializer(quiz, context=self.get_serializer_context()).data,
             "questions": PlayQuestionSerializer(questions, many=True).data,
         })
 
-    # No authentication so the create page can POST without a CSRF token.
-    @action(detail=False, methods=["post"], url_path="build", authentication_classes=[])
+    @action(detail=True, methods=["get"])
+    def play(self, request, pk=None):
+        """GET /api/quizzes/<id>/play/ - the quiz plus its questions, without answers."""
+        return self._play_response(self.get_object())
+
+    @action(detail=False, methods=["get"], url_path=r"shared/(?P<token>[A-Za-z0-9_-]+)")
+    def shared(self, request, token=None):
+        """GET /api/quizzes/shared/<token>/ - play payload for anyone holding the share link."""
+        return self._play_response(get_object_or_404(self.queryset, share_token=token))
+
+    @action(detail=False, methods=["get"])
+    def mine(self, request):
+        """GET /api/quizzes/mine/ - the signed-in user's quizzes, public and unlisted."""
+        profile = current_profile(request)
+        if profile is None:
+            raise NotAuthenticated("Sign in to see your quizzes.")
+        quizzes = self.queryset.filter(owner=profile)
+        return Response(QuizSerializer(quizzes, many=True, context=self.get_serializer_context()).data)
+
+    @action(detail=True, methods=["patch"])
+    def sharing(self, request, pk=None):
+        """PATCH /api/quizzes/<id>/sharing/ {"visibility": "PUBLIC"|"UNLISTED"} - owner only."""
+        quiz = self._owned(pk)
+        visibility = request.data.get("visibility")
+        if visibility not in Visibility.values:
+            raise ValidationError({"visibility": f"Choose one of: {', '.join(Visibility.values)}."})
+        quiz.visibility = visibility
+        quiz.save(update_fields=["visibility", "updated_at"])
+        return Response(QuizSerializer(quiz, context=self.get_serializer_context()).data)
+
+    @action(detail=True, methods=["post"], url_path="share-link")
+    def share_link(self, request, pk=None):
+        """POST /api/quizzes/<id>/share-link/ - issue a new link; the old one stops working. Owner only."""
+        quiz = self._owned(pk)
+        quiz.regenerate_share_token()
+        return Response(QuizSerializer(quiz, context=self.get_serializer_context()).data)
+
+    @action(detail=False, methods=["post"], url_path="build")
     def build(self, request):
-        """POST /api/quizzes/build/ - create a quiz and all of its questions in one request."""
-        serializer = QuizBuilderSerializer(data=request.data)
+        """POST /api/quizzes/build/ - create a quiz and all of its questions in one request.
+
+        Guests may publish public quizzes; unlisted quizzes need an account (the owner manages the link).
+        """
+        context = self.get_serializer_context()
+        serializer = QuizBuilderSerializer(data=request.data, context=context)
         serializer.is_valid(raise_exception=True)
         quiz = serializer.save()
-        return Response(QuizSerializer(quiz).data, status=status.HTTP_201_CREATED)
+        return Response(QuizSerializer(quiz, context=context).data, status=status.HTTP_201_CREATED)
 
 
 class QuestionViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Question.objects.all()
+    queryset = Question.objects.filter(quiz__visibility=Visibility.PUBLIC)
     serializer_class = QuestionSerializer
 
     # The legacy check endpoint disclosed the answer key without an attempt.
@@ -129,22 +208,22 @@ class QuestionViewSet(viewsets.ReadOnlyModelViewSet):
 
 
 class MultipleChoiceQuestionViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = MultipleChoiceQuestion.objects.all()
+    queryset = MultipleChoiceQuestion.objects.filter(quiz__visibility=Visibility.PUBLIC)
     serializer_class = MultipleChoiceQuestionSerializer
 
 
 class TrueFalseQuestionViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = TrueFalseQuestion.objects.all()
+    queryset = TrueFalseQuestion.objects.filter(quiz__visibility=Visibility.PUBLIC)
     serializer_class = TrueFalseQuestionSerializer
 
 
 class FillInTheBlankQuestionViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = FillInTheBlankQuestion.objects.all()
+    queryset = FillInTheBlankQuestion.objects.filter(quiz__visibility=Visibility.PUBLIC)
     serializer_class = FillInTheBlankQuestionSerializer
 
 
 class ChoiceViewSet(viewsets.ReadOnlyModelViewSet):
-    queryset = Choice.objects.all()
+    queryset = Choice.objects.filter(question__quiz__visibility=Visibility.PUBLIC)
     serializer_class = ChoiceSerializer
 
 
@@ -266,6 +345,8 @@ class QuizAttemptViewSet(viewsets.GenericViewSet):
         data = QuizAttemptSerializer(attempt).data
         data["question_order"] = attempt.question_order
         data["current_position"] = attempt.current_position
+        # How this result compares: the average over all completed attempts, including this one (SRS-G-012).
+        data["quiz_stats"] = quiz_score_stats(attempt.quiz)
         return Response(data)
 
 

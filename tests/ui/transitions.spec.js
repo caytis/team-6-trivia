@@ -82,7 +82,7 @@ test('TC-S2-ST-004 a second Publish while saving creates only one quiz', async (
   await publish.click();
   await publish.click({ force: true, timeout: 2000 }).catch(() => {});
   held.release();
-  await expect(page).toHaveURL(/quiz.html\?id=\d+$/);
+  await expect(page).toHaveURL(/quiz.html\?id=\d+&published=1$/);
   expect(saveRequests).toBe(1);
   const body = await (await request.get('/api/quizzes/')).json();
   const quizzes = Array.isArray(body) ? body : body.results;

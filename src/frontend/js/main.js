@@ -29,6 +29,33 @@ function formatTimeLimit(totalSeconds) {
     return [m && `${m} min`, s && `${s} sec`].filter(Boolean).join(" ");
 }
 
+// Link other people can open: public quizzes by ID, unlisted quizzes by their share token.
+function quizShareUrl(quiz, shareToken = quiz.share_token) {
+    const page = new URL("quiz.html", window.location.href);
+    if (quiz.visibility === "UNLISTED") page.searchParams.set("share", shareToken);
+    else page.searchParams.set("id", quiz.id);
+    return page.href;
+}
+
+// Copies text, falling back to selecting it when the Clipboard API is unavailable (e.g. plain http).
+async function copyText(text, input) {
+    try {
+        await navigator.clipboard.writeText(text);
+        return true;
+    } catch {
+        if (input) {
+            input.focus();
+            input.select();
+        }
+        return false;
+    }
+}
+
+const VISIBILITY_LABELS = {
+    PUBLIC: "Public: listed in Browse",
+    UNLISTED: "Unlisted: only people with the link",
+};
+
 // Card linking to a quiz's own page (quiz.html?id=...).
 function renderQuizCard(quiz) {
     const description = quiz.description || "No description yet.";

@@ -55,8 +55,10 @@ class CategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Quiz)
 class QuizAdmin(admin.ModelAdmin):
-    list_display = ("title", "category", "time_limit_seconds", "created_at")
-    list_filter = ("category",)
+    list_display = ("title", "category", "visibility", "owner", "time_limit_seconds", "created_at")
+    list_filter = ("category", "visibility")
+    # Owners manage sharing in the app (PATCH /api/quizzes/<id>/sharing/); the admin only shows it.
+    readonly_fields = ("owner", "visibility", "share_token")
     inlines = [QuestionInline]
 
 

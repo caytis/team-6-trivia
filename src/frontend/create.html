@@ -113,6 +113,26 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Visibility: public (listed) or unlisted (link only, needs an account) -->
+                <fieldset class="pt-2">
+                    <legend class="block text-sm font-medium mb-2">Who can see this quiz?</legend>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-start gap-3 p-4 border border-[var(--color-border)] rounded-xl cursor-pointer hover:bg-[var(--color-surface-hover)] transition has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-surface-hover)] has-[:disabled]:opacity-50 has-[:disabled]:cursor-not-allowed">
+                            <input type="radio" name="visibility" value="PUBLIC" checked class="mt-1 h-4 w-4 accent-[var(--color-primary)]">
+                            <span><span class="block font-medium">Public</span>
+                                <span class="block text-xs text-[var(--color-text-muted)]">Listed in Browse. Anyone can play it.</span></span>
+                        </label>
+                        <label class="flex items-start gap-3 p-4 border border-[var(--color-border)] rounded-xl cursor-pointer hover:bg-[var(--color-surface-hover)] transition has-[:checked]:border-[var(--color-primary)] has-[:checked]:bg-[var(--color-surface-hover)] has-[:disabled]:opacity-50 has-[:disabled]:cursor-not-allowed">
+                            <input type="radio" name="visibility" value="UNLISTED" class="mt-1 h-4 w-4 accent-[var(--color-primary)]">
+                            <span><span class="block font-medium">Unlisted</span>
+                                <span class="block text-xs text-[var(--color-text-muted)]">Not in Browse. Only people with the link can play it.</span></span>
+                        </label>
+                    </div>
+                    <p id="visibility-hint" class="hidden mt-2 text-xs text-[var(--color-text-muted)]">
+                        <a href="login.html" class="text-[var(--color-accent)] underline">Sign in</a> to publish an unlisted quiz and manage its link.
+                    </p>
+                </fieldset>
             </section>
 
             <!-- Questions (rendered by js/create.js) -->

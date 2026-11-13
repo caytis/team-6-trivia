@@ -21,7 +21,7 @@ test('TC-S2-UI-015 guest plays mixed quiz with feedback, review, scoring and rep
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
   await expect(page.getByRole('status')).toHaveText('Correct! +1 point');
   await page.getByRole('button', { name: 'See Results', exact: true }).click();
-  await expect(page.locator('#results-score')).toHaveText('1 / 3');
+  await expect(page.locator('#results-score')).toHaveText('2 / 3'); // +1, 0, +1
   await expect(page.locator('#results-summary')).toHaveText('You answered 2 of 3 correctly (67%).');
   await expect(page.locator('#results-review li')).toHaveCount(3);
   await expect(page.locator('#results-review li').nth(1)).toContainText('Correct answer');
@@ -41,7 +41,7 @@ test('TC-S2-UI-015 guest plays mixed quiz with feedback, review, scoring and rep
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
   await expect(page.getByRole('status')).toContainText('0 / zero');
   await page.getByRole('button', { name: 'See Results', exact: true }).click();
-  await expect(page.locator('#results-score')).toHaveText('-3 / 3');
+  await expect(page.locator('#results-score')).toHaveText('0 / 3');
   await expect(page.locator('#results-review li')).toHaveCount(3);
 });
 
@@ -61,7 +61,7 @@ test('TC-S2-UI-017 missing and nonexistent quiz IDs show helpful errors', async 
   await page.goto('/quiz.html');
   await expect(page.locator('#error-message')).toHaveText('No quiz was selected.');
   await page.goto('/quiz.html?id=2147483647');
-  await expect(page.locator('#error-message')).toHaveText("That quiz doesn't exist.");
+  await expect(page.locator('#error-message')).toHaveText("That quiz doesn't exist, or it is only available through its share link.");
   await page.locator('#error-view').getByRole('link', { name: 'Browse Quizzes', exact: true }).click();
   await expect(page).toHaveURL(/browse.html$/);
 });

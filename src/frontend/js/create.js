@@ -431,6 +431,7 @@ function buildPayload() {
         title: els.title.value.trim(),
         description: els.description.value.trim(),
         time_limit_seconds: timeLimitSeconds(),
+        visibility: els.form.querySelector('input[name="visibility"]:checked').value,
         questions: questions.map((question) => {
             const data = {
                 text: question.text.trim(),
@@ -503,7 +504,10 @@ async function handleSubmit(event) {
 
     try {
         const quiz = await api.createQuiz(buildPayload());
-        window.location.href = `quiz.html?id=${encodeURIComponent(quiz.id)}`;
+        // Unlisted quizzes open through their share link; ?published shows the share panel's confirmation.
+        const target = new URL(quizShareUrl(quiz));
+        target.searchParams.set("published", "1");
+        window.location.href = target.href;
     } catch (error) {
         console.error(error);
         showErrors(error.status === 400 ? flattenServerErrors(error.data) : ["Couldn't save the quiz. Is the backend running?"]);
@@ -538,6 +542,20 @@ els.form.addEventListener("change", handleFieldChange);
 els.form.addEventListener("submit", handleSubmit);
 els.category.addEventListener("change", handleCategoryChange);
 els.timerEnabled.addEventListener("change", handleTimerToggle);
+
+// Unlisted quizzes need an account (the owner manages the link), so guests can only publish publicly.
+async function loadVisibilityOptions() {
+    let signedIn = false;
+    try {
+        signedIn = Boolean((await authApi.me()).authenticated);
+    } catch {
+        signedIn = false;
+    }
+    const unlisted = els.form.querySelector('input[name="visibility"][value="UNLISTED"]');
+    unlisted.disabled = !signedIn;
+    document.getElementById("visibility-hint").classList.toggle("hidden", signedIn);
+}
+loadVisibilityOptions();
 els.timerFields.addEventListener("click", handleTimerPreset);
 
 questions.push(newQuestion("MULTIPLE_CHOICE"));

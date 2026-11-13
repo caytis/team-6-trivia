@@ -18,7 +18,7 @@ test('TC-S2-UI-007 builder publishes all three question types and a new category
   await third.getByLabel('Points', { exact: true }).fill('30');
   await expect(page.locator('#question-summary')).toHaveText('3 questions · 60 points');
   await page.getByRole('button', { name: 'Publish Quiz', exact: true }).click();
-  await expect(page).toHaveURL(/quiz.html\?id=\d+$/);
+  await expect(page).toHaveURL(/quiz.html\?id=\d+&published=1$/);
   await expect(page.locator('#quiz-title')).toHaveText('UI Created Quiz');
   await expect(page.locator('#quiz-category')).toHaveText('UI New Category');
   const id = new URL(page.url()).searchParams.get('id');
@@ -94,7 +94,7 @@ test('TC-S2-UI-013 server validation error preserves builder values and permits 
   await expect(page.getByLabel('Title', { exact: true })).toHaveValue('UI Created Quiz');
   await expect(page.getByRole('button', { name: 'Publish Quiz', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Publish Quiz', exact: true }).click();
-  await expect(page).toHaveURL(/quiz.html\?id=\d+$/);
+  await expect(page).toHaveURL(/quiz.html\?id=\d+&published=1$/);
 });
 
 test('TC-S2-UI-014 category loading failure still allows a new category', async ({ page, catalog }) => {
@@ -134,5 +134,5 @@ test('TC-S2-UI-024 failed publish preserves data and allows successful retry', a
   await expect(page.getByRole('alert')).toContainText("Couldn't save the quiz.");
   await expect(page.getByPlaceholder('Option 1', { exact: true })).toHaveValue('Paris');
   await page.getByRole('button', { name: 'Publish Quiz', exact: true }).click();
-  await expect(page).toHaveURL(/quiz.html\?id=\d+$/);
+  await expect(page).toHaveURL(/quiz.html\?id=\d+&published=1$/);
 });

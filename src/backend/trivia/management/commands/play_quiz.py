@@ -14,7 +14,6 @@ from trivia.models import (
     TrueFalseQuestion,
     UserAnswer,
 )
-from trivia.scoreCalc import calculate_score
 
 
 class Command(BaseCommand):
@@ -107,7 +106,7 @@ class Command(BaseCommand):
                 answer_text=answer_text,
                 selected_choice=selected_choice,
                 is_correct=is_correct,
-                points_awarded=question.points if is_correct else 0,
+                points_awarded=1 if is_correct else 0,  # same rule as the web: +1 correct, 0 wrong
             )
             if isinstance(question, MultipleChoiceQuestion):
                 UserAnswer.objects.create(
@@ -124,7 +123,8 @@ class Command(BaseCommand):
         self.show_results(attempt, legacy_session, player_name, correct_count, wrong_count)
 
     def show_results(self, attempt, legacy_session, player_name, correct_count, wrong_count):
-        name, score = calculate_score(player_name, correct_count, wrong_count)
+        # Same rule as the web: one point per correct answer, nothing for a wrong one.
+        name, score = player_name, correct_count
         total = correct_count + wrong_count
         attempt.complete(score=score)
         legacy_session.score = score

@@ -46,10 +46,11 @@ const api = {
     // Quiz details + its questions/options (answers are not included).
     getQuizForPlay: (quizId) => apiRequest(`/quizzes/${quizId}/play/`),
     // Anonymous attempts and submitted answers are persisted by the backend.
-    createAttempt: (quizId, playerName = "Guest") =>
+    // Unlisted quizzes need the token from their share link.
+    createAttempt: (quizId, playerName = "Guest", shareToken = "") =>
         apiRequest("/quiz-attempts/", {
             method: "POST",
-            body: JSON.stringify({ quiz: quizId, player_name: playerName }),
+            body: JSON.stringify({ quiz: quizId, player_name: playerName, share_token: shareToken }),
         }),
     submitAnswer: (attemptId, questionId, answer) =>
         apiRequest("/quiz-responses/", {
@@ -64,6 +65,13 @@ const api = {
             method: "POST",
             body: JSON.stringify({ answer }),
         }),
+    // Sharing: play by link, the signed-in user's quizzes, and owner-only controls.
+    getSharedQuiz: (token) => apiRequest(`/quizzes/shared/${encodeURIComponent(token)}/`),
+    getMyQuizzes: () => apiRequest("/quizzes/mine/"),
+    updateSharing: (quizId, visibility) =>
+        apiRequest(`/quizzes/${quizId}/sharing/`, { method: "PATCH", body: JSON.stringify({ visibility }) }),
+    resetShareLink: (quizId) =>
+        apiRequest(`/quizzes/${quizId}/share-link/`, { method: "POST", body: JSON.stringify({}) }),
     // Creates a quiz with all of its questions at once. Returns the new quiz.
     createQuiz: (quiz) =>
         apiRequest("/quizzes/build/", {

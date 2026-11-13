@@ -5,6 +5,7 @@ from .question_factory import QuestionFactory
 from .models import (
     Difficulty,
     QuestionType,
+    Visibility,
     User,
     Category,
     Quiz,
@@ -40,11 +41,24 @@ class CategorySerializer(serializers.ModelSerializer):
 class QuizSerializer(serializers.ModelSerializer):
     category_name = serializers.CharField(source="category.name", read_only=True)
     question_count = serializers.IntegerField(source="questions.count", read_only=True)
+    owner_username = serializers.CharField(source="owner.username", read_only=True, default=None)
+    is_owner = serializers.SerializerMethodField()
 
     class Meta:
         model = Quiz
-        fields = "__all__"
-        read_only_fields = ["id", "created_at", "updated_at"]
+        exclude = ["owner"]
+        # Sharing settings change only through the owner-only sharing actions.
+        read_only_fields = ["id", "created_at", "updated_at", "visibility", "share_token"]
+
+    def get_is_owner(self, quiz):
+        profile = self.context.get("profile")
+        return bool(profile and quiz.owner_id == profile.id)
+
+    def to_representation(self, quiz):
+        data = super().to_representation(quiz)
+        if not data["is_owner"]:
+            data.pop("share_token", None)  # only the owner (or someone already holding the link) has it
+        return data
 
 
 class PlayQuestionSerializer(serializers.BaseSerializer):
@@ -208,11 +222,15 @@ class QuizBuilderSerializer(serializers.Serializer):
         min_value=Quiz.MIN_TIME_LIMIT_SECONDS,
         max_value=Quiz.MAX_TIME_LIMIT_SECONDS,
     )
+    visibility = serializers.ChoiceField(choices=Visibility.choices, default=Visibility.PUBLIC)
     questions = NewQuestionSerializer(many=True)
 
     def validate(self, data):
         if not data.get("category") and not data.get("new_category_name", "").strip():
             raise serializers.ValidationError({"category": "Choose a category or create a new one."})
+        # Unlisted quizzes are managed by their owner, so they need an account.
+        if data["visibility"] == Visibility.UNLISTED and not self.context.get("profile"):
+            raise serializers.ValidationError({"visibility": "Sign in to publish an unlisted quiz."})
         if not data["questions"]:
             raise serializers.ValidationError({"questions": "Add at least one question."})
         return data
@@ -231,6 +249,8 @@ class QuizBuilderSerializer(serializers.Serializer):
             title=validated_data["title"],
             description=validated_data["description"],
             time_limit_seconds=validated_data["time_limit_seconds"],
+            visibility=validated_data["visibility"],
+            owner=self.context.get("profile"),  # None for guests
         )
 
         for question_data in validated_data["questions"]:
@@ -240,10 +260,20 @@ class QuizBuilderSerializer(serializers.Serializer):
 
 
 class QuizAttemptSerializer(serializers.ModelSerializer):
+    # Required to play an unlisted quiz: the token from its share link.
+    share_token = serializers.CharField(write_only=True, required=False, allow_blank=True)
+
     class Meta:
         model = QuizAttempt
-        fields = ["id", "quiz", "player_name", "score", "started_at", "completed_at", "is_complete"]
+        fields = ["id", "quiz", "player_name", "score", "started_at", "completed_at", "is_complete", "share_token"]
         read_only_fields = ["id", "score", "started_at", "completed_at", "is_complete"]
+
+    def validate(self, data):
+        quiz = data["quiz"]
+        token = data.pop("share_token", "")
+        if quiz.visibility == Visibility.UNLISTED and token != quiz.share_token:
+            raise serializers.ValidationError({"quiz": "This quiz is only available through its share link."})
+        return data
 
 
 class QuizResponseSerializer(serializers.ModelSerializer):

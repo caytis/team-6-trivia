@@ -81,8 +81,8 @@ class AnonymousAttemptStateTests(TestCase):
         self.assertEqual(attempt.current_position, 1)
         self.assertEqual(attempt.responses.count(), 1)
 
-    def test_wrong_answer_uses_negative_score_and_invalid_choice_is_rejected(self):
-        """TC-S2-ATT-009: scoring is server-derived and wrong answers subtract points."""
+    def test_wrong_answer_scores_zero_and_invalid_choice_is_rejected(self):
+        """TC-S2-ATT-009: scoring is server-derived; a wrong answer scores 0 (Sprint 3 rule, was -1)."""
         attempt_id = self.start()
         invalid = self.answer(attempt_id, self.mc, 99999)
         self.assertEqual(invalid.status_code, 400)
@@ -90,7 +90,7 @@ class AnonymousAttemptStateTests(TestCase):
         wrong = self.answer(attempt_id, self.mc, self.wrong.pk)
         self.assertEqual(wrong.status_code, 201, wrong.data)
         attempt = QuizAttempt.objects.get(pk=attempt_id)
-        self.assertEqual(attempt.score, -1)
+        self.assertEqual(attempt.score, 0)
         self.assertFalse(wrong.data["is_correct"])
 
     def test_free_response_normalization_and_correct_answer_reveal_after_submit(self):

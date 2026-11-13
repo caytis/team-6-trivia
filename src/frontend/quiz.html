@@ -62,6 +62,39 @@
                     class="w-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] disabled:opacity-50 disabled:cursor-not-allowed text-[var(--color-button-text)] font-semibold py-3 rounded-xl transition">
                 Start Quiz
             </button>
+
+            <!-- Share link (everyone who can see the quiz) and owner-only sharing settings -->
+            <div id="share-panel" class="hidden mt-8 pt-6 border-t border-[var(--color-border)]">
+                <p id="publish-banner" class="hidden mb-4 p-3 rounded-xl border border-[var(--color-success)] bg-[var(--color-success-soft)] text-[var(--color-success)] text-sm font-medium" role="status"></p>
+                <label for="share-link" class="block text-sm font-medium mb-2">Share this quiz</label>
+                <div class="flex gap-2">
+                    <input id="share-link" type="text" readonly
+                           class="flex-1 min-w-0 bg-[var(--color-background)] border border-[var(--color-border)] rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[var(--color-primary)]">
+                    <button id="copy-link-btn" type="button"
+                            class="shrink-0 border border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] font-semibold px-4 py-2 rounded-xl text-sm transition">
+                        Copy link
+                    </button>
+                </div>
+                <p id="share-status" class="mt-2 text-xs text-[var(--color-text-muted)]" role="status"></p>
+
+                <div id="owner-controls" class="hidden mt-5 space-y-3">
+                    <div>
+                        <label for="visibility-select" class="block text-sm font-medium mb-2">Who can see this quiz?</label>
+                        <select id="visibility-select"
+                                class="w-full bg-[var(--color-background)] border border-[var(--color-border)] rounded-xl px-4 py-2 text-sm focus:outline-none focus:border-[var(--color-primary)]">
+                            <option value="PUBLIC">Public: listed in Browse</option>
+                            <option value="UNLISTED">Unlisted: only people with the link</option>
+                        </select>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button id="reset-link-btn" type="button"
+                                class="border border-[var(--color-border)] hover:border-[var(--color-error)] hover:text-[var(--color-error)] font-semibold px-4 py-2 rounded-xl text-sm transition">
+                            Reset link
+                        </button>
+                        <span class="text-xs text-[var(--color-text-muted)]">Gives the quiz a new link; the old link stops working.</span>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <!-- Question -->
@@ -112,6 +145,11 @@
             <p id="results-score" class="text-5xl font-bold text-[var(--color-accent)] mb-4"></p>
             <p id="results-summary" class="text-[var(--color-text-muted)] mb-2"></p>
             <p id="results-time" class="hidden text-sm text-[var(--color-text-muted)]"></p>
+            <!-- Average over all completed attempts of this quiz, filled in once the attempt is saved (SRS-G-012) -->
+            <div id="results-average" class="mt-4 mx-auto max-w-md p-4 rounded-xl border border-[var(--color-border)] text-sm" role="status" aria-live="polite">
+                <p id="results-average-line" class="font-semibold">Comparing with other players...</p>
+                <p id="results-average-compare" class="text-[var(--color-text-muted)] mt-1"></p>
+            </div>
             <div class="mb-8"></div>
 
             <div class="flex flex-col sm:flex-row gap-3">
