@@ -1,5 +1,21 @@
 const { defineConfig, devices } = require('@playwright/test');
 
+// Branded browsers (SRS-Q-013) drive the locally installed Google Chrome / Microsoft Edge,
+// not Playwright's bundled engines, so they are opt-in and CI is unaffected:
+//   $env:BRANDED_BROWSERS = "msedge,chrome"; npm run test:ui -- --project=branded-edge
+// Branded Mozilla Firefox cannot be driven by Playwright; it is verified manually
+// (docs/sprint3/browser-compatibility.md).
+const BRANDED_PROJECTS = {
+  chrome: { name: 'branded-chrome', use: { ...devices['Desktop Chrome'], channel: 'chrome' } },
+  msedge: { name: 'branded-edge', use: { ...devices['Desktop Edge'], channel: 'msedge' } },
+};
+const brandedProjects = (process.env.BRANDED_BROWSERS || '')
+  .split(',').map((name) => name.trim()).filter(Boolean)
+  .map((name) => {
+    if (!BRANDED_PROJECTS[name]) throw new Error(`Unknown BRANDED_BROWSERS entry "${name}" (use chrome, msedge)`);
+    return BRANDED_PROJECTS[name];
+  });
+
 // Always start our isolated server. Never reuse a developer's application/database.
 module.exports = defineConfig({
   testDir: './tests/ui',
@@ -17,6 +33,7 @@ module.exports = defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
     { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
     { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+    ...brandedProjects,
   ],
   webServer: {
     command: `"${process.env.UI_TEST_PYTHON || 'python'}" tools/ui_tests/server.py`,

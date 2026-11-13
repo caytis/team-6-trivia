@@ -1,0 +1,40 @@
+AssertionError: 'Incorrect.' not found in '========================================\nWelcome to the Team 6 Trivia Game!\n========================================\n\nAvailable quizzes:\n  1. Test Quiz (1 questions)\n\nStarting quiz: Test Quiz\nQuestion 1: What is 2 + 2?\nUnsupported question type, skipping.\n========================================\nQuiz complete!\n========================================\nPlayer: Jordan\nCorrect answers: 0 / 0\nFinal score: 0\n'
+
+======================================================================
+FAIL: test_srs_gameplay_accept_player_submitted_answer (trivia.tests.SRSRequirementsTests.test_srs_gameplay_accept_player_submitted_answer)
+SRS (3) [essential]: The system shall accept the player's submitted answer for the current question.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+    self.assertIsNotNone(ua)
+AssertionError: unexpectedly None
+
+======================================================================
+FAIL: test_srs_gameplay_calculate_and_display_final_score (trivia.tests.SRSRequirementsTests.test_srs_gameplay_calculate_and_display_final_score)
+SRS (3) [essential]: Calculate and display player's final score at the end of the quiz.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+    self.assertIn("Correct answers: 1 / 2", output)
+AssertionError: 'Correct answers: 1 / 2' not found in '========================================\nWelcome to the Team 6 Trivia Game!\n========================================\n\nAvailable quizzes:\n  1. Score Display Quiz (2 questions)\n\nStarting quiz: Score Display Quiz\nQuestion 1: Q1\nUnsupported question type, skipping.\nQuestion 2: Q2\nUnsupported question type, skipping.\n========================================\nQuiz complete!\n========================================\nPlayer: Charlie\nCorrect answers: 0 / 0\nFinal score: 0\n'
+
+======================================================================
+FAIL: test_srs_gameplay_guest_can_play_without_account (trivia.tests.SRSRequirementsTests.test_srs_gameplay_guest_can_play_without_account)
+SRS (3) [essential]: A guest shall be able to play a quiz without creating an account.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+    self.assertEqual(session.score, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_srs_gameplay_reveal_correct_answer_immediately_after_submit (trivia.tests.SRSRequirementsTests.test_srs_gameplay_reveal_correct_answer_immediately_after_submit)
+SRS (3) [essential]: Reveal the correct answer immediately after player submits an answer.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+    self.assertIn("Incorrect. The correct answer was Rome.", out_wrong.getvalue())
+AssertionError: 'Incorrect. The correct answer was Rome.' not found in '========================================\nWelcome to the Team 6 Trivia Game!\n========================================\n\nAvailable quizzes:\n  1. Immediate Reveal Quiz (1 questions)\n\nStarting quiz: Immediate Reveal Quiz\nQuestion 1: Capital of Italy?\nUnsupported question type, skipping.\n========================================\nQuiz complete!\n========================================\nPlayer: Bob\nCorrect answers: 0 / 0\nFinal score: 0\n'
+
+----------------------------------------------------------------------
+Ran 106 tests in 0.796s
+
+FAILED (failures=12)
+Destroying test database for alias 'default'...
+Found 106 test(s).

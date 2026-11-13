@@ -9,6 +9,15 @@ const mixedQuestions = () => [
 ];
 
 const test = base.extend({
+  // Record the exact browser build with every result (SRS-Q-013 requires the version).
+  browserVersion: [async ({ browser }, use, testInfo) => {
+    const channel = testInfo.project.use.channel;
+    testInfo.annotations.push({
+      type: 'browser-version',
+      description: `${channel || browser.browserType().name()} ${browser.version()}`,
+    });
+    await use();
+  }, { auto: true }],
   cleanDatabase: [async ({ request }, use) => {
     // Only the disposable launcher exposes this route. One worker per server
     // keeps reset from racing another test; attempts have protected quiz FKs.

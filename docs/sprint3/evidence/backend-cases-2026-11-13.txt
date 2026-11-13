@@ -1,0 +1,236 @@
+Run (UTC): 2026-11-13T21:18:50Z | commit 6644a48 + uncommitted Sprint 3 changes | docker compose web container
+Python 3.12.16
+Django 5.2.18 DRF 3.18.3
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 97 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, rest_framework, staticfiles
+  Apply all migrations: admin, auth, contenttypes, sessions, trivia
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+  Applying trivia.0001_initial... OK
+  Applying trivia.0002_fill_in_the_blank_question... OK
+  Applying trivia.0003_quiz_time_limit... OK
+  Applying trivia.0004_restore_quiz_attempt_contract... OK
+  Applying trivia.0005_anonymous_attempt_state... OK
+  Applying trivia.0006_user_auth_link...test_TC_S2_EP_AS_001_correct_multiple_choice_option (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_001_correct_multiple_choice_option)
+Valid answer class: option belonging to current MC question and correct. ... ok
+test_TC_S2_EP_AS_002_wrong_multiple_choice_option (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_002_wrong_multiple_choice_option)
+Valid answer class: option belonging to current MC question but incorrect. ... ok
+test_TC_S2_EP_AS_003_nonexistent_multiple_choice_option (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_003_nonexistent_multiple_choice_option)
+Invalid answer class: option ID does not exist. ... ok
+test_TC_S2_EP_AS_004_option_from_another_question (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_004_option_from_another_question)
+Invalid answer class: option exists but belongs to a different question. ... ok
+test_TC_S2_EP_AS_005_true_false_true_value (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_005_true_false_true_value)
+Valid true/false class: case-insensitive true literal on current question. ... ok
+test_TC_S2_EP_AS_006_true_false_false_value (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_006_true_false_false_value)
+Valid true/false class: false literal, graded against the stored key. ... ok
+test_TC_S2_EP_AS_007_invalid_true_false_literal (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_007_invalid_true_false_literal)
+Invalid true/false class: non-boolean literal is rejected. ... ok
+test_TC_S2_EP_AS_008_accepted_free_response_with_case_and_space_variation (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_008_accepted_free_response_with_case_and_space_variation)
+Valid free-response class: accepted answer after normalization. ... ok
+test_TC_S2_EP_AS_009_nonmatching_nonempty_free_response_is_valid_but_wrong (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_009_nonmatching_nonempty_free_response_is_valid_but_wrong)
+Valid syntax class: nonempty free text is accepted and graded incorrect. ... ok
+test_TC_S2_EP_AS_010_empty_answer_is_invalid (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_010_empty_answer_is_invalid)
+Invalid answer class: empty/whitespace-only response is rejected. ... ok
+test_TC_S2_EP_QS_001_existing_quiz_with_questions_is_valid (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_001_existing_quiz_with_questions_is_valid)
+Valid quiz selection class: existing playable quiz ID. ... ok
+test_TC_S2_EP_QS_002_unknown_quiz_id_is_invalid (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_002_unknown_quiz_id_is_invalid)
+Invalid quiz selection class: positive ID with no matching quiz. ... ok
+test_TC_S2_EP_QS_003_non_integer_quiz_id_is_invalid (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_003_non_integer_quiz_id_is_invalid)
+Invalid quiz selection class: malformed ID. ... ok
+test_TC_S2_EP_QS_004_quiz_without_questions_is_not_playable (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_004_quiz_without_questions_is_not_playable)
+Invalid quiz selection class: existing quiz with no questions. ... ok
+test_TC_S2_BVA_M1 (trivia.test_boundaries.ModelDatabaseBoundaryTests.test_TC_S2_BVA_M1)
+TC-S2-BVA-M1: model full_clean rejects title length 256. ... ok
+test_TC_S2_BVA_M2 (trivia.test_boundaries.ModelDatabaseBoundaryTests.test_TC_S2_BVA_M2)
+TC-S2-BVA-M2: SQLite save does not enforce varchar length 255. ... ok
+test_TC_S2_BVA_I1 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I1)
+TC-S2-BVA-I1: correct_index=-1, valid=False ... ok
+test_TC_S2_BVA_I2 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I2)
+TC-S2-BVA-I2: correct_index=0, valid=True ... ok
+test_TC_S2_BVA_I3 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I3)
+TC-S2-BVA-I3: correct_index=1, valid=True ... ok
+test_TC_S2_BVA_I4 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I4)
+TC-S2-BVA-I4: correct_index=2, valid=True ... ok
+test_TC_S2_BVA_I5 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I5)
+TC-S2-BVA-I5: correct_index=3, valid=False ... ok
+test_TC_S2_BVA_P1 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P1)
+TC-S2-BVA-P1: points=0, valid=False ... ok
+test_TC_S2_BVA_P2 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P2)
+TC-S2-BVA-P2: points=1, valid=True ... ok
+test_TC_S2_BVA_P3 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P3)
+TC-S2-BVA-P3: points=2, valid=True ... ok
+test_TC_S2_BVA_T1 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T1)
+TC-S2-BVA-T1: title=0, valid=False ... ok
+test_TC_S2_BVA_T2 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T2)
+TC-S2-BVA-T2: title=1, valid=True ... ok
+test_TC_S2_BVA_T3 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T3)
+TC-S2-BVA-T3: title=2, valid=True ... ok
+test_TC_S2_BVA_T4 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T4)
+TC-S2-BVA-T4: title=254, valid=True ... ok
+test_TC_S2_BVA_T5 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T5)
+TC-S2-BVA-T5: title=255, valid=True ... ok
+test_TC_S2_BVA_T6 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T6)
+TC-S2-BVA-T6: title=256, valid=False ... ok
+test_play_and_check_api_contract (trivia.test_sprint2.QuizBuilderRegressionTests.test_play_and_check_api_contract)
+TC-S2-RF-003: locally demonstrate creation, safe play payload, grading. ... ok
+test_retired_check_endpoint_rejects_grading_without_an_attempt (trivia.test_sprint2.QuizBuilderRegressionTests.test_retired_check_endpoint_rejects_grading_without_an_attempt) ... ok
+test_subtypes_fields_and_grading (trivia.test_sprint2.QuizBuilderRegressionTests.test_subtypes_fields_and_grading)
+TC-S2-RF-001: all construction branches and persisted relationships. ... ok
+test_transaction_rolls_back_partial_build (trivia.test_sprint2.QuizBuilderRegressionTests.test_transaction_rolls_back_partial_build)
+TC-S2-RF-002: child persistence failure leaves no partial quiz/category. ... ok
+test_choice_api_does_not_expose_correctness_flag (trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_choice_api_does_not_expose_correctness_flag)
+TC-S2-ATT-005: public choice listing does not expose the correct-answer flag. ... ok
+test_guest_attempt_and_answer_are_persisted_and_graded (trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_guest_attempt_and_answer_are_persisted_and_graded)
+TC-S2-ATT-001: guest attempt and answer persist with server-side grading. ... ok
+test_one_response_per_question_per_attempt (trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_one_response_per_question_per_attempt)
+TC-S2-ATT-003: identical retries reuse the one durable response. ... ok
+test_response_rejects_question_from_another_quiz (trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_response_rejects_question_from_another_quiz)
+TC-S2-ATT-002: an attempt cannot record an answer from another quiz. ... ok
+test_terminal_gameplay_persists_legacy_and_current_records (trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_terminal_gameplay_persists_legacy_and_current_records)
+TC-S2-ATT-004: CLI records a completed attempt and compatibility session answers. ... ok
+test_delete_question_removes_choices (trivia.tests.CascadeDeleteIntegrationTests.test_delete_question_removes_choices)
+Deleting a Question removes its Choices but NOT the Quiz. ... ok
+test_delete_quiz_preserves_game_sessions_without_quiz (trivia.tests.CascadeDeleteIntegrationTests.test_delete_quiz_preserves_game_sessions_without_quiz)
+Deleting a Quiz retains session history through the nullable quiz FK. ... ok
+test_delete_quiz_removes_choices (trivia.tests.CascadeDeleteIntegrationTests.test_delete_quiz_removes_choices)
+Deleting a Quiz cascades through Questions to remove all Choices. ... ok
+test_delete_quiz_removes_questions (trivia.tests.CascadeDeleteIntegrationTests.test_delete_quiz_removes_questions)
+TC-S1-016: Deleting a Quiz removes all its Questions. ... ok
+test_choice_creation_correct (trivia.tests.ChoiceModelTests.test_choice_creation_correct)
+A correct Choice can be created and is_correct is True. ... ok
+test_choice_creation_wrong (trivia.tests.ChoiceModelTests.test_choice_creation_wrong)
+A wrong Choice has is_correct == False. ... ok
+test_choice_str (trivia.tests.ChoiceModelTests.test_choice_str)
+TC-S1-006 (partial): Choice.__str__ returns choice text. ... ok
+test_only_one_correct_choice_per_question (trivia.tests.ChoiceModelTests.test_only_one_correct_choice_per_question)
+TC-S1-018: Filtering for is_correct=True returns exactly one choice. ... ok
+test_question_choices_reverse_relation (trivia.tests.ChoiceModelTests.test_question_choices_reverse_relation)
+question.choices contains exactly the choices created for it. ... ok
+test_no_correct_choice_filter_returns_none (trivia.tests.EmptyQuizIntegrationTests.test_no_correct_choice_filter_returns_none)
+Filtering is_correct=True on a question with no choices returns None. ... ok
+test_question_with_no_choices (trivia.tests.EmptyQuizIntegrationTests.test_question_with_no_choices)
+A question with no choices has an empty choices queryset. ... ok
+test_quiz_with_no_questions (trivia.tests.EmptyQuizIntegrationTests.test_quiz_with_no_questions)
+TC-S1-017: A newly created quiz has zero questions. ... ok
+test_correct_answer_recorded (trivia.tests.FullQuizFlowIntegrationTests.test_correct_answer_recorded)
+TC-S1-013: Selecting the correct choice is persisted in UserAnswer. ... ok
+test_multiple_user_answers_in_one_session (trivia.tests.FullQuizFlowIntegrationTests.test_multiple_user_answers_in_one_session)
+A GameSession can hold multiple UserAnswers (one per question). ... ok
+test_score_saved_after_calculate (trivia.tests.FullQuizFlowIntegrationTests.test_score_saved_after_calculate)
+TC-S1-012 (integration): Score from calculate_score is saved on GameSession. ... ok
+test_wrong_answer_recorded (trivia.tests.FullQuizFlowIntegrationTests.test_wrong_answer_recorded)
+TC-S1-014: Selecting the wrong choice is persisted in UserAnswer. ... ok
+test_game_session_creation (trivia.tests.GameSessionModelTests.test_game_session_creation)
+GameSession is saved with player name and default score of 0. ... ok
+test_game_session_score_update (trivia.tests.GameSessionModelTests.test_game_session_score_update)
+TC-S1-012: Score can be updated and saved on a GameSession. ... ok
+test_game_session_str (trivia.tests.GameSessionModelTests.test_game_session_str)
+TC-S1-006 (partial): GameSession.__str__ includes player name and quiz title. ... ok
+test_leaderboard_ordered_by_score_descending (trivia.tests.LeaderboardIntegrationTests.test_leaderboard_ordered_by_score_descending)
+Sessions for the same quiz ordered by -score match expected ranking. ... ok
+test_leaderboard_single_player (trivia.tests.LeaderboardIntegrationTests.test_leaderboard_single_player)
+A leaderboard with one player returns that player at the top. ... ok
+test_leaderboard_with_tied_scores (trivia.tests.LeaderboardIntegrationTests.test_leaderboard_with_tied_scores)
+Players with the same score both appear in leaderboard. ... ok
+test_correct_answer_outputs_correct_feedback (trivia.tests.PlayQuizCommandTests.test_correct_answer_outputs_correct_feedback)
+TC-S1-021: Selecting the correct choice prints "Correct!" and shows a positive final score. ... ok
+test_empty_name_defaults_to_guest (trivia.tests.PlayQuizCommandTests.test_empty_name_defaults_to_guest)
+TC-S1-025: Pressing Enter with no name sets player_name to "Guest". ... ok
+test_game_session_score_persisted_after_play (trivia.tests.PlayQuizCommandTests.test_game_session_score_persisted_after_play)
+TC-S1-027: After play_quiz completes, the GameSession in the DB has the correct non-zero score. ... ok
+test_invalid_answer_letter_counts_as_wrong (trivia.tests.PlayQuizCommandTests.test_invalid_answer_letter_counts_as_wrong)
+TC-S1-023: Entering a letter not in the choice list counts as wrong and saves a UserAnswer. ... ok
+test_invalid_quiz_selection_retries_until_valid (trivia.tests.PlayQuizCommandTests.test_invalid_quiz_selection_retries_until_valid)
+TC-S1-024: Entering a bad quiz number prints an error and re-prompts; valid entry proceeds. ... ok
+test_multi_question_quiz_all_answers_saved (trivia.tests.PlayQuizCommandTests.test_multi_question_quiz_all_answers_saved)
+TC-S1-026: A quiz with 3 questions saves 3 UserAnswers and computes the correct final score. ... ok
+test_no_quizzes_shows_message_and_exits (trivia.tests.PlayQuizCommandTests.test_no_quizzes_shows_message_and_exits)
+TC-S1-019: When the DB has no quizzes, the command prints a setup message and exits without prompting. ... ok
+test_quiz_with_no_questions_exits_early (trivia.tests.PlayQuizCommandTests.test_quiz_with_no_questions_exits_early)
+TC-S1-020: Playing a quiz with no questions shows a warning and returns without creating a GameSession. ... ok
+test_wrong_answer_outputs_incorrect_feedback_with_correct_text (trivia.tests.PlayQuizCommandTests.test_wrong_answer_outputs_incorrect_feedback_with_correct_text)
+TC-S1-022: Selecting the wrong choice prints "Incorrect." and shows the correct answer's text. ... ok
+test_question_creation (trivia.tests.QuestionModelTests.test_question_creation)
+Question is saved and linked to its Quiz. ... ok
+test_question_str (trivia.tests.QuestionModelTests.test_question_str)
+TC-S1-006 (partial): Question.__str__ returns the question text. ... ok
+test_quiz_questions_reverse_relation (trivia.tests.QuestionModelTests.test_quiz_questions_reverse_relation)
+Quiz.questions is the reverse FK queryset and contains the question. ... ok
+test_quiz_creation (trivia.tests.QuizModelTests.test_quiz_creation)
+Quiz object is saved with correct field values. ... ok
+test_quiz_str (trivia.tests.QuizModelTests.test_quiz_str)
+TC-S1-006 (partial): Quiz.__str__ returns the title. ... ok
+test_quiz_timestamps_set (trivia.tests.QuizModelTests.test_quiz_timestamps_set)
+created_at and updated_at are auto-populated on save. ... ok
+test_srs_gameplay_accept_player_submitted_answer (trivia.tests.SRSRequirementsTests.test_srs_gameplay_accept_player_submitted_answer)
+SRS (3) [essential]: The system shall accept the player's submitted answer for the current question. ... ok
+test_srs_gameplay_calculate_and_display_final_score (trivia.tests.SRSRequirementsTests.test_srs_gameplay_calculate_and_display_final_score)
+SRS (3) [essential]: Calculate and display player's final score at the end of the quiz. ... ok
+test_srs_gameplay_guest_can_play_without_account (trivia.tests.SRSRequirementsTests.test_srs_gameplay_guest_can_play_without_account)
+SRS (3) [essential]: A guest shall be able to play a quiz without creating an account. ... ok
+test_srs_gameplay_reveal_correct_answer_immediately_after_submit (trivia.tests.SRSRequirementsTests.test_srs_gameplay_reveal_correct_answer_immediately_after_submit)
+SRS (3) [essential]: Reveal the correct answer immediately after player submits an answer. ... ok
+test_srs_quiz_creation_multiple_choice_at_least_two_options_one_correct (trivia.tests.SRSRequirementsTests.test_srs_quiz_creation_multiple_choice_at_least_two_options_one_correct)
+SRS (1) [essential]: Multiple choice questions with at least two answer options and exactly one correct answer. ... ok
+test_srs_quiz_creation_title_is_mandatory (trivia.tests.SRSRequirementsTests.test_srs_quiz_creation_title_is_mandatory)
+SRS (1) [essential]: Every quiz shall have a title. ... ok
+test_srs_quiz_creation_title_max_length_enforced (trivia.tests.SRSRequirementsTests.test_srs_quiz_creation_title_max_length_enforced)
+SRS (1) [essential]: Every quiz shall have a title (up to max length). ... ok
+test_srs_quiz_publishing_appears_in_playable_quizzes_list (trivia.tests.SRSRequirementsTests.test_srs_quiz_publishing_appears_in_playable_quizzes_list)
+SRS (2) [essential]: Published quizzes appear in the list of playable quizzes. ... ok
+test_srs_system_qualities_handle_50_concurrent_players (trivia.tests.SRSRequirementsTests.test_srs_system_qualities_handle_50_concurrent_players)
+SRS (4) [essential]: The system shall be able to handle 50 users playing at a time without lag. ... ok
+test_srs_system_qualities_question_transition_under_one_second (trivia.tests.SRSRequirementsTests.test_srs_system_qualities_question_transition_under_one_second)
+SRS (4) [essential]: The system shall load the next question within 1 second of previous answer submission. ... ok
+test_all_correct (trivia.tests.ScoreCalculatorTests.test_all_correct)
+TC-S1-007: All correct answers — score equals correct count. ... ok
+test_all_wrong (trivia.tests.ScoreCalculatorTests.test_all_wrong)
+TC-S1-008: All wrong answers — score is negative (correct - wrong = 0 - 5 = -5). ... ok
+test_equal_correct_and_wrong (trivia.tests.ScoreCalculatorTests.test_equal_correct_and_wrong)
+Equal correct and wrong answers — score equals 0 (correct - wrong = 3 - 3 = 0). ... ok
+test_mixed_answers (trivia.tests.ScoreCalculatorTests.test_mixed_answers)
+TC-S1-009: Mixed — score = correct - wrong. ... ok
+test_returns_player_name_unchanged (trivia.tests.ScoreCalculatorTests.test_returns_player_name_unchanged)
+TC-S1-011: calculate_score returns the exact name passed in. ... ok
+test_single_correct (trivia.tests.ScoreCalculatorTests.test_single_correct)
+Single correct answer — score is 1. ... ok
+test_single_wrong (trivia.tests.ScoreCalculatorTests.test_single_wrong)
+Single wrong answer — score is -1 (correct - wrong = 0 - 1 = -1). ... ok
+test_zero_questions (trivia.tests.ScoreCalculatorTests.test_zero_questions)
+TC-S1-010: Zero questions answered — score is 0 (no divide-by-zero). ... ok
+test_user_answer_creation_correct (trivia.tests.UserAnswerModelTests.test_user_answer_creation_correct)
+UserAnswer can be created linking session, question, and correct choice. ... ok
+test_user_answer_creation_wrong (trivia.tests.UserAnswerModelTests.test_user_answer_creation_wrong)
+UserAnswer can be created with an incorrect choice. ... ok
+test_user_answer_str (trivia.tests.UserAnswerModelTests.test_user_answer_str)
+TC-S1-006 (partial): UserAnswer.__str__ contains player name, question text, and choice. ... ok
+
+----------------------------------------------------------------------
+Ran 97 tests in 0.689s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

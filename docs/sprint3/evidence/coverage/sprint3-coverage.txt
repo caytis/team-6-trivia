@@ -1,0 +1,19 @@
+Name                                      Stmts   Miss Branch BrPart  Cover
+---------------------------------------------------------------------------
+trivia\__init__.py                            0      0      0      0   100%
+trivia\accounts.py                           69      8     26      7    84%
+trivia\admin.py                             100      1      0      0    99%
+trivia\apps.py                                3      0      0      0   100%
+trivia\attempt_service.py                   124     17     42      7    84%
+trivia\auth_views.py                         76      5     20      2    93%
+trivia\management\__init__.py                 0      0      0      0   100%
+trivia\management\commands\__init__.py        0      0      0      0   100%
+trivia\management\commands\play_quiz.py      98     15     36      3    81%
+trivia\models.py                            311     76     28      1    71%
+trivia\question_factory.py                   14      0      4      0   100%
+trivia\scoreCalc.py                           6      0      2      0   100%
+trivia\serializers.py                       143      6     28      8    92%
+trivia\urls.py                               22      0      0      0   100%
+trivia\views.py                             162     10     14      3    93%
+---------------------------------------------------------------------------
+TOTAL                                      1128    138    200     31    85%

@@ -1,13 +1,16 @@
 """Retain a compact, portable execution record after a Playwright run.
 
-Usage: python tools/ui_tests/record_results.py
+Usage: python tools/ui_tests/record_results.py [output.json]
 Run after test:ui, before its generated results are overwritten. Does not alter tests.
+The default output is the Sprint 2 record; pass a new path for later runs so dated
+results are kept (e.g. docs/sprint3/evidence/branded-edge-<date>.json).
 """
 import hashlib
 import json
 from pathlib import Path
 import platform
 import subprocess
+import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -27,6 +30,9 @@ if __name__ == '__main__':
                         'file': str(Path(spec['file']).relative_to(ROOT) if Path(spec['file']).is_absolute()
                                     else Path('tests/ui') / spec['file']).replace('\\', '/'),
                         'line': spec['line'], 'browser': test['projectName'],
+                        'browserVersion': next((a.get('description')
+                                                for a in result.get('annotations', []) + test.get('annotations', [])
+                                                if a.get('type') == 'browser-version'), None),
                         'runnerStatus': result['status'],
                         'classification': 'Blocked' if infrastructure else ('Pass' if result['status'] == 'passed' else 'Fail'),
                         'durationMs': result['duration'],
@@ -47,6 +53,7 @@ if __name__ == '__main__':
                          if p.is_file() and p.suffix in ('.py', '.js', '.html', '.css') and '__pycache__' not in p.parts},
         'executions': rows,
     }
-    output = ROOT / 'docs/sprint2/evidence/ui-results.json'
+    output = ROOT / (sys.argv[1] if len(sys.argv) > 1 else 'docs/sprint2/evidence/ui-results.json')
+    output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(payload, indent=2) + '\n', encoding='utf-8')
     print(f'{len(rows)} browser executions recorded in {output.relative_to(ROOT)}')
