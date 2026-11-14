@@ -180,6 +180,8 @@ test('TC-PRO-UI-002 saving a display name shows confirmation and persists across
   await page.reload();
   await expect(page.getByLabel('Display name', { exact: true })).toHaveValue('Trivia Titan');
   await page.getByRole('button', { name: 'Log out', exact: true }).click();
+  // Let the logout request and its redirect finish before navigating again.
+  await expect(page.getByRole('link', { name: 'Sign in' }).first()).toBeVisible();
   await page.goto('/login.html');
   await page.getByLabel('Username or email', { exact: true }).fill(name);
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
@@ -227,7 +229,9 @@ test('TC-PRO-UI-005 profile form works by keyboard with visible focus and labels
   await register(page, unique());
   await page.goto('/profile.html');
   const input = page.getByLabel('Display name', { exact: true });
+  await expect(input).toBeVisible(); // the form stays hidden until the profile has loaded
   await input.focus();
+  await expect(input).toBeFocused();
   expect(await input.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe('none');
   await page.keyboard.press('Control+A');
   await page.keyboard.type('Keyboard Kim');
