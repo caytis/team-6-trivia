@@ -1,11 +1,11 @@
 import json
 
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, get_user, login, logout
 from django.db import IntegrityError
 from django.http import JsonResponse
 from django.middleware.csrf import get_token
 from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from . import accounts
 from .models import User
@@ -30,6 +30,20 @@ def _bad_request():
 def current_profile(request):
     """The trivia.User for the signed-in, active request user, else None."""
     user = request.user
+    if not user.is_authenticated or not user.is_active:
+        return None
+    profile = getattr(user, "trivia_profile", None)
+    return profile if profile is not None and profile.is_active else None
+
+
+def session_profile(request):
+    """Like current_profile, but safe inside DRF views that disable authentication.
+
+    DRF replaces request.user with AnonymousUser when a view has no authenticators, so read the
+    signed-in user straight from the session instead.
+    """
+    django_request = getattr(request, "_request", request)
+    user = get_user(django_request)
     if not user.is_authenticated or not user.is_active:
         return None
     profile = getattr(user, "trivia_profile", None)
@@ -98,3 +112,23 @@ def login_view(request):
 def logout_view(request):
     logout(request)  # flushes the session server-side
     return JsonResponse({"authenticated": False})
+
+
+@require_http_methods(["GET", "PATCH"])
+@csrf_protect
+def profile_view(request):
+    """The signed-in user's own profile. Identifiers are never taken from the request."""
+    profile = current_profile(request)
+    if profile is None:
+        return JsonResponse({"detail": "Sign in to view your profile."}, status=401)
+    if request.method == "PATCH":
+        data = _json_body(request)
+        if data is None:
+            return _bad_request()
+        name, errors = accounts.validate_display_name(data.get("display_name"))
+        if errors:
+            return JsonResponse({"errors": errors}, status=400)
+        if profile.display_name != name:  # retrying the same save changes nothing
+            profile.display_name = name
+            profile.save(update_fields=["display_name"])
+    return JsonResponse({"user": accounts.serialize_account(profile)})

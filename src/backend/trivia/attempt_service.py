@@ -18,8 +18,8 @@ class Conflict(APIException):
 
 def ensure_question_order(attempt):
     if not attempt.question_order:
-        attempt.question_order = list(
-            attempt.quiz.questions.order_by("id").values_list("id", flat=True)
+        attempt.question_order = (
+            list(attempt.quiz.questions.order_by("id").values_list("id", flat=True)) if attempt.quiz_id else []
         )
         attempt.save(update_fields=["question_order"])
     return attempt.question_order
@@ -37,6 +37,16 @@ def public_correct_answer(question):
         answers = question.get_accepted_answers()
         return {"id": None, "text": " / ".join(answers)} if answers else None
     return None
+
+
+def answer_snapshot(question):
+    """Copy what history needs, so a later quiz edit or delete cannot change a saved result."""
+    correct = public_correct_answer(question)
+    return {
+        "question_text": question.text,
+        "question_type": question.question_type,
+        "correct_answer_text": correct["text"] if correct else "",
+    }
 
 
 def grade(question, submitted):
@@ -114,7 +124,8 @@ def submit_response(*, attempt_id, owner_token, question_id, submitted):
             or (attempt.attempt_deadline and now >= attempt.attempt_deadline)):
         response, _ = QuizResponse.objects.get_or_create(
             attempt=attempt, question=question,
-            defaults={"answer_text": "", "is_correct": False, "points_awarded": 0, "timed_out": True, "status": QuizResponse.Status.TIMED_OUT},
+            defaults={"answer_text": "", "is_correct": False, "points_awarded": 0, "timed_out": True,
+                      "status": QuizResponse.Status.TIMED_OUT, **answer_snapshot(question)},
         )
         attempt.current_position += 1
         attempt.question_started_at = now if attempt.current_position < len(order) else None
@@ -138,6 +149,7 @@ def submit_response(*, attempt_id, owner_token, question_id, submitted):
                 # score never goes below 0. Independent of the question's display points.
                 points_awarded=1 if correct else 0,
                 status=QuizResponse.Status.SUBMITTED,
+                **answer_snapshot(question),
             )
     except IntegrityError:
         # A concurrent/retried request cannot create or score a second response.
@@ -181,9 +193,11 @@ def complete_attempt(*, attempt_id, owner_token):
     missing = [qid for qid in order if qid not in existing]
     deadline_expired = bool(attempt.attempt_deadline and timezone.now() >= attempt.attempt_deadline)
     for question in Question.objects.filter(pk__in=missing, quiz_id=attempt.quiz_id):
+        question = question.as_subclass()
         QuizResponse.objects.get_or_create(
             attempt=attempt, question=question,
             defaults={
+                **answer_snapshot(question),
                 "answer_text": "", "is_correct": False, "points_awarded": 0,
                 "timed_out": deadline_expired,
                 "status": QuizResponse.Status.TIMED_OUT if deadline_expired else QuizResponse.Status.UNANSWERED,

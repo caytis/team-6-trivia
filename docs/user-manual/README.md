@@ -161,3 +161,7 @@ an attempt; recreate those questions through the builder or concrete subtype adm
 ## Accounts (new)
 
 Select **Create account** in the top bar, enter a username, email, and a password twice, and you are signed in. Your name appears in the top bar and stays after a refresh; **Log out** ends the session. Guests can still browse and play without an account. See `docs/accounts.md` for rules and limits. (Screenshots of the two new pages are still to be added.)
+
+## History and profile (new)
+
+When signed in, the top bar also shows **My quizzes**, **History** and **Profile**. **History** lists your finished quizzes, newest first, with points and percent; select one to see each question, your answer, the correct answer and the points. Quizzes you leave unfinished are not listed, and a quiz that was later edited or deleted still shows what you saw when you played it. **Profile** shows your username and email (fixed) and lets you change your display name, which only you see. See `docs/history-and-profile.md`. (Screenshots of the two new pages are still to be added.)

@@ -4,6 +4,8 @@ Policy (documented in docs/accounts.md):
 * username: NFKC-normalized, trimmed, 3-30 chars of letters, digits and @ . + - _ ;
   unique ignoring case. The casing the user typed is kept for display.
 * email: trimmed and lowercased, must be a valid address, unique.
+* display name (profile, optional): NFKC-normalized, trimmed, inner whitespace collapsed to single
+  spaces, 2-40 characters, no control characters. Blank on an account means the username is shown.
 * password: Django AUTH_PASSWORD_VALIDATORS (similarity, min length 8, common, numeric)
   plus a 128 character maximum. Passwords are never trimmed or altered.
 """
@@ -21,6 +23,7 @@ from .models import User
 
 USERNAME_RE = re.compile(r"^[\w.@+-]+$", re.ASCII)
 USERNAME_MIN, USERNAME_MAX, PASSWORD_MAX = 3, 30, 128
+DISPLAY_NAME_MIN, DISPLAY_NAME_MAX = 2, 40
 GENERIC_LOGIN_ERROR = "Incorrect username or password."
 
 
@@ -30,6 +33,24 @@ def normalize_username(value):
 
 def normalize_email(value):
     return unicodedata.normalize("NFKC", (value or "")).strip().lower()
+
+
+def normalize_display_name(value):
+    return " ".join(unicodedata.normalize("NFKC", (value or "")).split())
+
+
+def validate_display_name(value):
+    """Return (cleaned, errors) for a profile display name."""
+    if not isinstance(value, str):
+        return "", {"display_name": ["Display name must be text."]}
+    name = normalize_display_name(value)
+    if not name:
+        return name, {"display_name": ["Enter a display name."]}
+    if not (DISPLAY_NAME_MIN <= len(name) <= DISPLAY_NAME_MAX):
+        return name, {"display_name": [f"Display name must be {DISPLAY_NAME_MIN}-{DISPLAY_NAME_MAX} characters."]}
+    if any(unicodedata.category(ch).startswith("C") for ch in name):
+        return name, {"display_name": ["Display name cannot contain control characters."]}
+    return name, {}
 
 
 def validate_registration(data):
@@ -102,4 +123,9 @@ def find_profile(identifier):
 
 
 def serialize_account(profile):
-    return {"id": profile.id, "username": profile.username, "email": profile.email}
+    return {
+        "id": profile.id,
+        "username": profile.username,
+        "email": profile.email,
+        "display_name": profile.shown_name,  # the stored display name, else the username
+    }

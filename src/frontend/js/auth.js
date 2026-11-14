@@ -5,6 +5,8 @@ const authApi = {
     register: (body) => apiRequest("/auth/register/", { method: "POST", body: JSON.stringify(body) }),
     login: (body) => apiRequest("/auth/login/", { method: "POST", body: JSON.stringify(body) }),
     logout: () => apiRequest("/auth/logout/", { method: "POST", body: JSON.stringify({}) }),
+    profile: () => apiRequest("/auth/profile/"),
+    saveProfile: (body) => apiRequest("/auth/profile/", { method: "PATCH", body: JSON.stringify(body) }),
 };
 
 const NAV_LINK = "text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition";
@@ -17,7 +19,7 @@ function renderAuthNav(state) {
         const who = document.createElement("span");
         who.id = "nav-username";
         who.className = "text-[var(--color-accent)] font-semibold";
-        who.textContent = `Signed in as ${state.user.username}`;
+        who.textContent = `Signed in as ${state.user.display_name || state.user.username}`;
         const out = document.createElement("button");
         out.type = "button";
         out.id = "logout-button";
@@ -33,11 +35,17 @@ function renderAuthNav(state) {
                 who.textContent = "Could not log out. Please try again.";
             }
         });
-        const mine = document.createElement("a");
-        mine.href = "my-quizzes.html";
-        mine.className = NAV_LINK;
-        mine.textContent = "My quizzes";
-        slot.append(mine, who, out);
+        const links = [["my-quizzes.html", "My quizzes"], ["history.html", "History"], ["profile.html", "Profile"]].map(
+            ([href, label]) => {
+                const a = document.createElement("a");
+                a.href = href;
+                a.className = NAV_LINK;
+                a.textContent = label;
+                if (window.location.pathname.endsWith(`/${href}`)) a.setAttribute("aria-current", "page");
+                return a;
+            }
+        );
+        slot.append(...links, who, out);
     } else {
         for (const [href, label] of [["login.html", "Sign in"], ["register.html", "Create account"]]) {
             const a = document.createElement("a");

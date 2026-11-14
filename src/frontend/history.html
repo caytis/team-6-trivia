@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History | Team 6 Trivia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-text)]">
+
+    <nav aria-label="Main" class="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-[var(--color-accent)]">
+                Team 6 Trivia
+            </a>
+
+            <div class="flex gap-6">
+                <a href="index.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Home
+                </a>
+                <a href="browse.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Browse
+                </a>
+                <a href="create.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Create
+                </a>
+                <span id="auth-nav" class="flex gap-4 items-center" aria-live="polite"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 w-full max-w-3xl mx-auto px-6 py-12">
+        <div id="history-list-view">
+            <h1 class="text-3xl md:text-4xl font-bold mb-3">History</h1>
+            <p class="text-[var(--color-text-muted)] mb-8">Quizzes you finished while signed in, newest first.</p>
+
+            <p id="history-status" role="status" aria-live="polite" class="text-center py-12 text-[var(--color-text-muted)]">Loading your history...</p>
+            <div id="history-error" class="hidden text-center py-12" role="alert">
+                <p id="history-error-text" class="text-[var(--color-error)] mb-4"></p>
+                <button type="button" id="history-retry"
+                        class="bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-button-text)] font-semibold px-5 py-2 rounded-xl transition">
+                    Try again
+                </button>
+            </div>
+            <ol id="history-list" class="space-y-3" aria-label="Completed quizzes"></ol>
+            <nav id="history-pager" class="hidden mt-8 flex items-center justify-between gap-4" aria-label="History pages">
+                <button type="button" id="history-prev"
+                        class="border border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] font-semibold px-4 py-2 rounded-xl transition">Previous</button>
+                <span id="history-page-label" class="text-sm text-[var(--color-text-muted)]" aria-live="polite"></span>
+                <button type="button" id="history-next"
+                        class="border border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] font-semibold px-4 py-2 rounded-xl transition">Next</button>
+            </nav>
+        </div>
+
+        <div id="history-detail-view" class="hidden">
+            <a id="history-back" href="history.html" class="inline-block mb-6 text-[var(--color-accent)] underline">&larr; Back to history</a>
+            <h1 id="detail-title" class="text-3xl font-bold mb-2" tabindex="-1"></h1>
+            <p id="detail-meta" class="text-[var(--color-text-muted)] mb-2"></p>
+            <p id="detail-note" class="hidden mb-4 text-sm border border-[var(--color-border)] rounded-xl px-4 py-3 text-[var(--color-text-muted)]"></p>
+            <p id="detail-score" class="text-xl font-semibold mb-6"></p>
+            <ol id="detail-rows" class="space-y-3" aria-label="Your answers"></ol>
+            <div id="detail-error" class="hidden py-6" role="alert">
+                <p id="detail-error-text" class="text-[var(--color-error)] mb-4"></p>
+                <button type="button" id="detail-retry"
+                        class="bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-button-text)] font-semibold px-5 py-2 rounded-xl transition">
+                    Try again
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="border-t border-[var(--color-border)] py-6 text-center text-[var(--color-text-muted)]">
+        Team 6 Trivia
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/history.js"></script>
+</body>
+</html>
