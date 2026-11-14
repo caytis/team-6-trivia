@@ -144,6 +144,37 @@ class QuizViewSet(viewsets.ModelViewSet):
         })
 
     @action(detail=True, methods=["get"])
+    def leaderboard(self, request, pk=None):
+        """One best completed account result per immutable content version."""
+        from django.db.models import Max
+        from .attempt_service import snapshot_quiz
+        quiz = self.get_object()  # enforce publication visibility before exposing names
+        _, current_version = snapshot_quiz(quiz)
+        version = request.query_params.get("version", current_version)
+        try:
+            page = int(request.query_params.get("page", 1))
+            if page < 1 or page > 100000:
+                raise ValueError
+        except ValueError:
+            raise ValidationError({"page": "Use an integer from 1 to 100000."})
+        eligible = QuizAttempt.objects.filter(quiz=quiz, content_version=version,
+            completed_at__isnull=False, owner__isnull=False, owner__is_active=True,
+            owner__auth_user__is_active=True).exclude(content_version="")
+        players = eligible.order_by().values("owner_id", "owner__username").annotate(
+            score=Max("score"), possible=Max("possible_points")).order_by("-score", "owner_id")
+        rows = list(players[(page-1)*20:page*20+1])
+        profile = current_profile(request)
+        result = []
+        for row in rows[:20]:
+            higher = eligible.order_by().values("owner_id").annotate(best=Max("score")).filter(best__gt=row["score"]).count()
+            result.append({"rank": higher + 1, "display_name": row["owner__username"],
+                "score": row["score"], "possible_points": row["possible"],
+                "is_you": bool(profile and profile.pk == row["owner_id"])})
+        return Response({"quiz": quiz.pk, "version": version, "page": page,
+            "results": result, "has_next": len(rows) > 20,
+            "viewer_has_score": bool(profile and eligible.filter(owner=profile).exists())})
+
+    @action(detail=True, methods=["get"])
     def play(self, request, pk=None):
         """GET /api/quizzes/<id>/play/ - the quiz plus its questions, without answers."""
         return self._play_response(self.get_object())
@@ -261,6 +292,9 @@ class GameResultViewSet(OwnRecordsMixin, viewsets.ReadOnlyModelViewSet):
 
 def session_owner_token(request):
     """Stable, unguessable owner capability scoped to the Django browser session."""
+    profile = current_profile(request)
+    if profile:
+        return f"account:{profile.pk}"
     token = request.session.get("trivia_attempt_owner_token")
     if not token:
         token = token_urlsafe(32)
@@ -272,11 +306,28 @@ def session_owner_token(request):
 class QuizAttemptViewSet(viewsets.GenericViewSet):
     queryset = QuizAttempt.objects.select_related("quiz").all()
     serializer_class = QuizAttemptSerializer
-    authentication_classes = []
     http_method_names = ["get", "post", "options"]
 
     def get_queryset(self):
-        return super().get_queryset().filter(owner_token=session_owner_token(self.request))
+        profile = current_profile(self.request)
+        if profile:
+            return super().get_queryset().filter(owner=profile)
+        return super().get_queryset().filter(owner__isnull=True, owner_token=session_owner_token(self.request))
+
+    @action(detail=False, methods=["get"])
+    def mine(self, request):
+        if current_profile(request) is None:
+            raise NotAuthenticated("Sign in to see your saved attempts.")
+        try:
+            page = int(request.query_params.get("page", 1))
+            if page < 1 or page > 100000:
+                raise ValueError
+        except ValueError:
+            raise ValidationError({"page": "Use a positive integer."})
+        rows = self.get_queryset().order_by("-started_at")[(page-1)*20:page*20+1]
+        rows = list(rows)
+        return Response({"results": QuizAttemptSerializer(rows[:20], many=True).data,
+                         "page": page, "has_next": len(rows) > 20})
 
     def retrieve(self, request, *args, **kwargs):
         attempt = self.get_object()
@@ -293,11 +344,18 @@ class QuizAttemptViewSet(viewsets.GenericViewSet):
         question_ids = list(quiz.questions.order_by("id").values_list("id", flat=True))
         if not question_ids:
             raise ValidationError({"quiz": "This quiz has no questions to play."})
+        from .attempt_service import snapshot_quiz
+        snapshot, version = snapshot_quiz(quiz)
+        profile = current_profile(request)
         now = timezone.now()
         limit = quiz.time_limit_seconds
         attempt = QuizAttempt.objects.create(
             quiz=quiz,
-            player_name=serializer.validated_data.get("player_name", "Guest"),
+            owner=profile,
+            content_snapshot=snapshot,
+            content_version=version,
+            possible_points=sum(q["points"] for q in snapshot),
+            player_name=profile.username if profile else serializer.validated_data.get("player_name", "Guest"),
             owner_token=session_owner_token(request),
             question_order=question_ids,
             current_position=0,
@@ -316,23 +374,31 @@ class QuizAttemptViewSet(viewsets.GenericViewSet):
         responses = attempt.responses.select_related("question", "selected_choice").order_by("question_id")
         rows = []
         for response in responses:
-            question = response.question.as_subclass()
+            question = response.question
+            snapshot = next((q for q in attempt.content_snapshot if q["id"] == question.pk), None)
+            if snapshot is None:
+                question = question.as_subclass()
             rows.append({
                 "question_id": question.pk,
-                "question": question.text,
+                "question": snapshot["text"] if snapshot else question.text,
+                "possible_points": snapshot["points"] if snapshot else question.points,
                 "question_position": attempt.question_order.index(question.pk) + 1 if question.pk in attempt.question_order else None,
                 "answer_text": response.answer_text,
                 "selected_choice_id": response.selected_choice_id,
                 "is_correct": response.is_correct,
                 "points_awarded": response.points_awarded,
                 "status": response.status,
-                "correct_answer": public_correct_answer(question) if attempt.is_complete or response.status == QuizResponse.Status.SUBMITTED else None,
+                "correct_answer": (snapshot["correct_answer"] if snapshot else public_correct_answer(question)) if attempt.is_complete or response.status == QuizResponse.Status.SUBMITTED else None,
                 "answered_at": response.answered_at,
             })
         return Response({
             "attempt": attempt.pk,
             "quiz": attempt.quiz_id,
+            "quiz_details": QuizSerializer(attempt.quiz, context={"profile": current_profile(request)}).data,
             "score": attempt.score,
+            "possible_points": attempt.possible_points,
+            "content_version": attempt.content_version,
+            "questions": [{k: v for k, v in q.items() if k not in {"correct_answer", "accepted_answers", "correct_ids"}} for q in attempt.content_snapshot],
             "is_complete": attempt.is_complete,
             "completed_at": attempt.completed_at,
             "responses": rows,
@@ -346,7 +412,7 @@ class QuizAttemptViewSet(viewsets.GenericViewSet):
         data["question_order"] = attempt.question_order
         data["current_position"] = attempt.current_position
         # How this result compares: the average over all completed attempts, including this one (SRS-G-012).
-        data["quiz_stats"] = quiz_score_stats(attempt.quiz)
+        data["quiz_stats"] = quiz_score_stats(attempt.quiz, attempt.content_version)
         return Response(data)
 
 
@@ -354,7 +420,6 @@ class QuizResponseViewSet(viewsets.GenericViewSet):
     """Accept a response exactly once for the owning anonymous browser session."""
     queryset = QuizResponse.objects.select_related("attempt", "question", "selected_choice").all()
     serializer_class = QuizResponseSerializer
-    authentication_classes = []
     http_method_names = ["post", "options"]
 
     def create(self, request, *args, **kwargs):
@@ -384,5 +449,6 @@ class QuizResponseViewSet(viewsets.GenericViewSet):
         data["correct"] = response.is_correct
         data["timed_out"] = timed_out
         data["status"] = response.status
-        data["correct_answer"] = public_correct_answer(question) if not timed_out else None
+        snapshot = next((q for q in response.attempt.content_snapshot if q["id"] == question.pk), None)
+        data["correct_answer"] = (snapshot["correct_answer"] if snapshot else public_correct_answer(question)) if not timed_out else None
         return Response(data, status=status.HTTP_200_OK if duplicate else status.HTTP_201_CREATED)

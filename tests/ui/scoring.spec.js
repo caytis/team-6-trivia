@@ -4,10 +4,10 @@ const { test, expect, startMixed } = require('./fixtures');
 // display points differ from the scoring rule: +1 for a correct answer, 0 for a wrong one
 // (Sprint 3; wrong answers were -1 before).
 for (const scenario of [
-  { id: 'TC-S3-SC-001', name: 'mixed', answers: ['Paris', 'True', 'zero'], awards: [1, 0, 1], score: 2 },
-  { id: 'TC-S3-SC-002', name: 'all correct', answers: ['Paris', 'False', 'zero'], awards: [1, 1, 1], score: 3 },
+  { id: 'TC-S3-SC-001', name: 'mixed', answers: ['Paris', 'True', 'zero'], awards: [10, 0, 30], score: 40 },
+  { id: 'TC-S3-SC-002', name: 'all correct', answers: ['Paris', 'False', 'zero'], awards: [10, 20, 30], score: 60 },
   { id: 'TC-S3-SC-003', name: 'all wrong', answers: ['Rome', 'True', '100'], awards: [0, 0, 0], score: 0 },
-  { id: 'TC-S3-SC-004', name: 'mostly wrong', answers: ['Rome', 'True', 'zero'], awards: [0, 0, 1], score: 1 },
+  { id: 'TC-S3-SC-004', name: 'mostly wrong', answers: ['Rome', 'True', 'zero'], awards: [0, 0, 30], score: 30 },
 ]) {
   test(`${scenario.id} TRIVIA-62 ${scenario.name} results and review match saved signed awards`, async ({ page, catalog }) => {
     await startMixed(page, catalog);
@@ -30,7 +30,7 @@ for (const scenario of [
     const result = await resultResponse.json();
     expect(result.score).toBe(scenario.score);
     expect(result.responses.map(row => row.points_awarded)).toEqual(scenario.awards);
-    await expect(page.locator('#results-score')).toHaveText(`${result.score} / 3`);
+    await expect(page.locator('#results-score')).toHaveText(`${result.score} / 60`);
     for (const [index, award] of scenario.awards.entries()) {
       await expect(page.locator('#results-review li').nth(index)).toContainText(
         `${award > 0 ? '✓ +' : '✕ '}${award} pts`);
@@ -40,7 +40,7 @@ for (const scenario of [
 
 test('TC-S3-SC-005 TRIVIA-62 intro maximum uses the attainable server score', async ({ page, catalog }) => {
   await page.goto(`/quiz.html?id=${catalog.mixed.id}`);
-  await expect(page.locator('#quiz-stats')).toHaveText('3 questions · 3 points possible · No time limit');
+  await expect(page.locator('#quiz-stats')).toHaveText('3 questions · 60 points possible · No time limit');
 });
 
 test('TC-S3-SC-006 TRIVIA-62 unanswered timeout results retain zero awards', async ({ page, catalog, request }) => {
@@ -53,7 +53,7 @@ test('TC-S3-SC-006 TRIVIA-62 unanswered timeout results retain zero awards', asy
   const result = await (await page.request.get(`/api/quiz-attempts/${saved.id}/result/`)).json();
   expect(result.score).toBe(0);
   expect(result.responses.map(row => row.points_awarded)).toEqual([0, 0, 0]);
-  await expect(page.locator('#results-score')).toHaveText('0 / 3');
+  await expect(page.locator('#results-score')).toHaveText('0 / 60');
   await expect(page.locator('#results-review li')).toHaveCount(3);
   for (const row of await page.locator('#results-review li').all()) await expect(row).toContainText('– 0 pts');
 });

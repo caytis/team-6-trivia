@@ -161,3 +161,21 @@ an attempt; recreate those questions through the builder or concrete subtype adm
 ## Accounts (new)
 
 Select **Create account** in the top bar, enter a username, email, and a password twice, and you are signed in. Your name appears in the top bar and stays after a refresh; **Log out** ends the session. Guests can still browse and play without an account. See `docs/accounts.md` for rules and limits. (Screenshots of the two new pages are still to be added.)
+
+## Saved account results and quiz rankings — 2026-11-14
+
+These steps supersede earlier statements that history, countdowns or averages are only planned. Existing screenshots and walkthrough results remain historical evidence.
+
+1. Register or sign in, open a quiz and choose **Start Quiz**. The address now includes an attempt identifier. Keep that address to resume or review. Reload resumes recorded progress. Timed quizzes have one whole-quiz deadline; reloading does not grant extra time.
+2. Submit each answer and read feedback, then choose **Next Question** or **See Results**. Correct answers earn that question's points; wrong answers earn zero. On timeout, unanswered questions earn zero and are shown in review.
+3. Wait for **Result saved** before relying on history. If saving cannot be confirmed, choose **Retry saving result**. The retry uses the original attempt, including when the first request saved but its response was lost. Do not choose Play Again to retry a save.
+4. Open **My history** in signed-in navigation. Choose a completed row to reopen its score/ordered review, or an incomplete row to resume. Use Next/Previous for more than 20 attempts. A signed-out visitor is told to sign in; an empty account has an honest empty message. Guest history belongs to the browser session and is not transferred into a later account.
+5. Choose **Quiz leaderboard** from the quiz. It shows your account username publicly, rank and best earned/possible score for this quiz content version. Equal scores share rank (1,1,3); lower repeat scores do not replace your best. Your row says “(you)”. Next/Previous pages contain 20 players each. No-score/empty/error states explain what happened. Quiz edits create a distinct content version; scores from unrelated versions/quizzes are not combined.
+
+![Saved result review after re-login, Chromium, 2026-11-14](images/saved-review-2026-11-14.png)
+
+The saved review above is reopened through My history after logout/login, showing all three supported question types and the server's point total.
+
+![Per-quiz leaderboard with viewer marked, Chromium, 2026-11-14](images/quiz-ranking-2026-11-14.png)
+
+The leaderboard above uses synthetic browser-test data. These screenshots illustrate tested engine behavior, not branded-browser or real-device certification. For a database restart demonstration, exact current results and known limitations see [verification](../sprint3/saved-results-verification.md).

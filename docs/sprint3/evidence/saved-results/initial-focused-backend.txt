@@ -1,0 +1,5 @@
+Terminal transcription — 2026-11-14, initial focused run
+Command: .venv/bin/python src/backend/manage.py test trivia.test_anonymous_attempt_state trivia.test_accounts trivia.test_quiz_attempts --verbosity=1
+Ran 42 tests in 3.345s; FAILED (failures=3), 39 passed.
+ATT-008 expected retry.points_awarded=1; actual=2. ATT-015 expected attempt.score=1; actual=2. ATT-001 expected saved.points_awarded=1; actual=3.
+Cause: new snapshot question-point scoring supersedes fixed-one-point assertions. Updated fixture assertions; final full retest passed 166. This file is a transcription, not original raw stdout.

@@ -1,6 +1,6 @@
 # Architecture Documentation - Trivia Web App (Team 6)
 
-Revision: Sprint 2 / TRIVIA-21, updated 2026-10-24. The integrated diagram reflects the implemented frontend and APIs while distinguishing remaining core work and future extensions. Section 8 records the browser testing approach and results.
+Revision: TRIVIA-20/21 cumulative update 2026-11-14; earlier sections below retain historical context. The integrated diagram reflects the implemented frontend and APIs while distinguishing remaining core work and future extensions. Section 8 records the browser testing approach and results.
 
 ## 1. Scope and architectural decisions
 
@@ -12,54 +12,29 @@ MySQL 8.4 is configured for normal operation in docker-compose.yml. SQLite is se
 
 ![Whole-system architecture](architecture-whole-system.svg)
 
-The same integrated diagram appears on page 1 of Architecture Diagram Guide.pdf. Read arrows as requests or data access unless explicitly labeled broadcast. Responses return along the same interaction. Proposed browser-to-service paths are dashed. Every application feature accesses persistent records through the shared ORM boundary.
+The SVG and Mermaid below are the current diagram. Architecture Diagram Guide.pdf retains the historical Sprint 2 diagram and is not the current implementation boundary. Read arrows as requests or data access unless explicitly labeled broadcast. Responses return along the same interaction. Proposed browser-to-service paths are dashed. Every application feature accesses persistent records through the shared ORM boundary.
 
 Legend: green solid boxes/lines = present in the inspected source/configuration; blue dashed = intended core quiz flow still requiring integration/completion; amber dashed = future product-backlog extension or candidate mechanism. Present in source is not a claim of successful deployment, complete behavior, or passing runtime tests. Mixed-status boxes explicitly identify existing model definitions and proposed relationships.
 
 ```mermaid
 flowchart TB
-  subgraph P[Presentation tier - HTML / CSS / JavaScript]
-    B[Implemented home / browse / creator / guest play / feedback / progress / results; browser-memory score and review]
-    C[Remaining countdown / publication visibility / saved-attempt UI]
-    U[Future account / history / ghost / friends / room / leaderboard screens]
-  end
-  subgraph A[Application tier - Python / Django]
-    R[Existing router / admin / DRF category and quiz APIs; validation / factory / answer grading]
-    Q[Planned publication policy / persistent attempts / authoritative scores and deadlines]
-    H[Future account authentication / ownership / history]
-    W[Future room coordination / WebSocket consumers]
-    G[Future friends / ghost comparison / leaderboard aggregation]
-    O[Existing Django ORM model boundary]
-  end
-  subgraph D[Data tier]
-    M[(Configured MySQL 8.4)]
-    T[(SQLite - isolated Django and Playwright tests)]
-    F[Existing model definitions plus proposed account-attempt / room-code / friendship / best-run relationships]
-  end
-  B -->|HTTP: list / build / play / check| R
-  C -. HTTP .-> R
-  U -. HTTP .-> R
-  U -. WebSocket proposed .-> W
-  R -.-> Q
-  R -.-> H
-  R -.-> G
-  R --> O
-  Q -.-> O
-  H -. identity / permissions .-> Q
-  H -.-> O
-  W -. shared scoring / attempt rules .-> Q
-  W -.-> O
-  W -. score broadcasts .-> U
-  G -.-> O
+  B[HTML/CSS/JS: play, feedback, review, history, quiz leaderboard]
+  A[Django sessions + existing auth.User to trivia.User profile]
+  R[DRF: visibility, private ownership, bounded history/ranking]
+  S[TRIVIA-30 attempt service: snapshot grading, atomic answer/finalize]
+  O[Django ORM: row locks, unique attempt/question, ranking index]
+  M[(MySQL 8.4 Docker retained volume)]
+  T[(SQLite isolated regression only)]
+  F[Proposed rooms/friends/WebSockets; no deployment claim]
+  B -->|same-origin HTTP + CSRF| R
+  R -->|authenticated identity| A
+  A -->|account owner or guest capability| S
+  R --> S
+  R -->|best completed per content version; 20 rows/page| O
+  S --> O
   O --> M
   O --> T
-  F -. logical records through ORM .-> M
-  classDef current fill:#e5f2e9,stroke:#285943;
-  classDef core fill:#e8effa,stroke:#315e9c,stroke-dasharray:5 3;
-  classDef future fill:#fff1d6,stroke:#9a6a1b,stroke-dasharray:5 3;
-  class B,R,O,M,T current;
-  class C,Q core;
-  class U,H,W,G,F future;
+  F -. future integration .-> S
 ```
 
 ## 3. Current implementation boundary
@@ -139,3 +114,27 @@ Use architecture-whole-system.svg for insertion into the cumulative document and
 The CI/CD branch adds a proposed single-VM runtime: public HTTPS enters Caddy, which serves baked frontend/collected static assets and proxies API/admin/readiness to Gunicorn/Django. MySQL 8.4 stays internal with a persistent volume; Caddy certificate storage also persists. GitHub-hosted runners run tests/builds separately from the VM. Passing main CI publishes the exact tested image; a protected deployment workflow sends its immutable digest and commit over verified SSH. Backup/upload precedes migration, health checks follow replacement, and rollback does not reverse schema changes.
 
 This is configuration prepared for review, not proof of a deployed service or achieved NFR. The production image and disposable MySQL/Caddy smoke tests now pass locally, including persistence, clean backup/restore and outage handling. Activation remains blocked by existing product tests, owner settings and confirmed Azure resources/cost. The current architecture diagram's deployment status is unchanged until live evidence exists. See [the deployment runbook](deployment/README.md) and [dated verification](deployment/evidence/2026-11-07.md).
+
+
+## 10. 2026-11-14 implementation and NFR reconciliation (TRIVIA-20/21, parent TRIVIA-45)
+
+This dated section supersedes the implementation-status statements in sections 1–9. Historical evidence and the older PDF are retained. Current accounts use Django session authentication and the existing `trivia.User.auth_user` one-to-one relation. Browser play uses QuizAttempt/QuizResponse from TRIVIA-30, not GameSession/Answer or a new result table. A completed QuizAttempt is the one result; nullable completed_at distinguishes unfinished runs. Migrations 0009–0010 add account ownership, immutable ordered content/answer-key snapshot, SHA-256 content version, possible points and ranking index. No guest history is attached at login. Existing unsnapshotted results are retained as legacy and excluded from version rankings.
+
+The server grades recorded scalar answers against its private snapshot. Submitted owner, correctness, points and completion fields are ignored. Atomic per-attempt row locking and the unique (attempt, question) constraint serialize answer/finalization retries; completion is an idempotent state transition on the same row. History retrieves 20 rows, and ranking groups completed account attempts for one quiz/hash, takes Max(score) per owner and returns 20 rows plus a has-next probe. Shared rank counts distinct owners with a higher best score; stable owner ID orders tied rows without breaking ties. The composite quiz/version/owner/completed/score index supports filtering/grouping. Rank calculation currently uses up to 20 additional count queries per page: bounded round trips, but work still grows with eligible attempts. EXPLAIN and realistic fixtures are required before claiming scale; a window-query or cached projection is an alternative if measurements justify it.
+
+| Current NFR | Architectural decision and measurable objective | Tradeoff / verification |
+|---|---|---|
+| SRS-Q-001: next question <1 s, one active session | Same-origin DRF; answer transaction touches one attempt and response; optional ranking/history stays off answer path | UI deliberately shows feedback until Next is clicked. Literal Submit-to-next includes human dwell and conflicts with the requirement; record as defect NFR-DEF-001, clarify metric rather than claiming pass. Measure request/feedback and Next/render separately. |
+| SRS-Q-005/Q-008: 50 active sessions, every transition <1 s, zero errors | Independent attempt row locks permit unrelated users to progress; MySQL transactions protect results; bounded response/history/ranking payloads | Durable writes cost more than old browser-only scoring. One application service and database remain failure points. Existing TRIVIA-23 only probes a legacy backend route, not real browser transitions; repeat on product paths. |
+| SRS-Q-006: 3 new users each publish mixed quiz in <=300 s without help | Existing plain HTML builder, labels, validation and guest access preserved | No new SPA/auth gate to creation; observation with three independent people required. Automation cannot establish usability. |
+| SRS-Q-007: timer error <=1 s | Approved whole-quiz policy: server absolute deadline; browser renders remaining elapsed time; reload retains deadline | Network/clock skew and throttling affect rendering; browser countdown alone is not authoritative. Test foreground/background and delayed requests. No per-question resets. |
+| SRS-Q-009: Docker-only one-command startup | Existing Compose health/migration/startup and MySQL 8.4 volume | Startup can fail on migration/database readiness; execute clean-checkout Docker test. Docker unavailable on this host. |
+| SRS-Q-010/Q-012: quiz reload/restart durability; saved-result story extends review durability | Existing ORM/MySQL retained volume plus server snapshot; URL attempt ID and account history reopen durable review | Volume deletion loses data; browser harness SQLite proves frontend integration only. Verify restart on Compose and restore separately; no HA guarantee. |
+| SRS-Q-011: HTML text remains text | textContent for history/ranking names; existing escapeHtml for review | Exercise stored markup in names/content, all affected views, and browser regression. |
+| SRS-Q-013: latest branded Chrome/Firefox/Edge on Windows 11 | Standard HTML/JS/HTTP and existing responsive styles | Three Playwright engines are regression evidence only; retain branded-browser checklist and historical Edge record. Q-002/003/004 remain retired. |
+
+Availability/recovery has no approved uptime/RTO/RPO number in the inspected SRS. Proposed engineering recovery gate: restart with volume retained, no acknowledged-answer/result loss or duplicates; service ready within 60 s (team approval pending). A single Django process/host and single MySQL instance cannot guarantee continuous availability. Backup/restore configuration in deployment docs is prepared evidence, not verified production recovery. See the cumulative [NFR strategy](prototypes/trivia23/README.md#8-product-nfr-verification-addendum-2026-11-14).
+
+Alternatives considered: (1) browser-only scoring is cheap but cannot provide durable trusted history; rejected for saved results. (2) Persisting every answer through existing ORM chosen for integrity, at write/lock cost. (3) Additional workers may improve CPU concurrency but increase connections and do not survive a host/database outage; measure before changing runtime. (4) Caches/materialized best-result tables speed reads but introduce stale-result invalidation and another write path; defer until query measurements justify them. (5) Replicas, parallel servers, backup databases, managed cloud services and WebSockets introduce cost/operational complexity and are not adopted for this correction. Existing deployment proposals remain proposed until independently verified.
+
+Performance/capacity verification must collect browser end-to-end timing, request latency distribution, throughput, error rates, actual handler overlap, SQL timings/query counts/EXPLAIN, CPU/RSS and MySQL connections/locks. SQLite does not verify MySQL row-lock concurrency. The test strategy defines repeatable load/stress/recovery and acceptance gates; no numeric performance or uptime claim is made here. Completion evidence lives in `docs/sprint3/evidence/saved-results/` and `WORK_COMPLETED.txt`; team points/owner/sprint commitment are unassigned.

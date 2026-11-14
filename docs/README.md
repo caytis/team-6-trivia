@@ -166,7 +166,7 @@ See the [historical Sprint 1 QA plan](sprint1_testing_plan.md) for original case
 
 After starting the app, open http://localhost:8000/create.html to build a quiz and http://localhost:8000/browse.html to find a quiz to play. The builder supports an existing or new category and multiple-choice, true/false, and fill-in-the-blank questions.
 
-The frontend uses these API actions:
+Historical Sprint 2 API list (superseded by the current saved-result API list below):
 
 | Endpoint | Purpose |
 |---|---|
@@ -274,3 +274,21 @@ net start MySQL80
 **`No module named 'mysqlclient'`** — Make sure your virtual environment is activated before running `pip install`.
 
 </details>
+
+
+## 2026-11-14: account results, leaderboard and NFR evidence
+
+This dated update supersedes older current-status statements above while retaining their historical results. The full Django suite now imports and runs; UserAnswer compatibility was restored before this change. Browser grading uses TRIVIA-30 attempts and responses, not the disabled `/questions/<id>/check/` endpoint.
+
+Sign in, play a quiz, and wait for **Result saved**. **My history** reopens completed review or resumes an incomplete attempt. Reload retains the URL attempt ID and whole-quiz server deadline. If saving fails, **Retry saving result** uses the same ID. Guest play remains session-bound and is never retroactively attached to an account. New attempts use snapshotted question points, wrong/unanswered/timeout zero; old unsnapshotted runs retain historical grading. **Quiz leaderboard** shows one best account result per content version, shared ranks and 20-player pages. Public username is the display name.
+
+| Endpoint | Current use |
+|---|---|
+| POST `/api/quiz-attempts/` | Start server-owned attempt with immutable content/version |
+| POST `/api/quiz-responses/` | Persist/grade ordered response, safe exact retry |
+| POST `/api/quiz-attempts/<id>/complete/` | Idempotent final score from recorded answers |
+| GET `/api/quiz-attempts/<id>/` and `/result/` | Private resume/review |
+| GET `/api/quiz-attempts/mine/?page=1` | Signed-in private history (20 rows) |
+| GET `/api/quizzes/<id>/leaderboard/?page=1&version=<hash>` | Visibility-checked version ranking; defaults to current content |
+
+Apply migrations 0009–0010 with the normal Compose startup. Preserve the database volume when restarting. For a reviewable demonstration and exact validation status see [saved-result verification](sprint3/saved-results-verification.md); the [illustrated manual](user-manual/README.md) contains the new screens. Architecture feedback is reconciled in [section 10](Architecture%20Diagram%20Guide.md#10-2026-11-14-implementation-and-nfr-reconciliation-trivia-2021-parent-trivia-45) and [TRIVIA-23 section 8](prototypes/trivia23/README.md#8-product-nfr-verification-addendum-2026-11-14). Docker/MySQL restart, production capacity/recovery and branded browser sign-off require their own evidence; SQLite/browser checks do not establish them.

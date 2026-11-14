@@ -24,8 +24,10 @@ class QuizAverageTests(TestCase):
         return quiz
 
     def finished_by_others(self, quiz, *scores):
+        from .attempt_service import snapshot_quiz
+        _, version = snapshot_quiz(quiz)
         for score in scores:
-            QuizAttempt.objects.create(quiz=quiz, score=score, completed_at=timezone.now(), owner_token="someone-else")
+            QuizAttempt.objects.create(quiz=quiz, score=score, content_version=version, completed_at=timezone.now(), owner_token="someone-else")
 
     def play_and_complete(self, answer=None):
         attempt = self.client.post("/api/quiz-attempts/", {"quiz": self.quiz.pk}, content_type="application/json").json()

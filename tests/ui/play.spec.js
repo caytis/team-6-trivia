@@ -7,21 +7,21 @@ test('TC-S2-UI-015 guest plays mixed quiz with feedback, review, scoring and rep
   await expect(page.getByRole('button', { name: 'Submit Answer', exact: true })).toBeDisabled();
   await page.getByRole('radio', { name: 'Paris', exact: true }).check();
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('Correct! +1 point');
+  await expect(page.locator('#feedback')).toHaveText('Correct! +10 points');
   await expect(page.getByRole('radio', { name: 'Paris', exact: true })).toBeDisabled();
   await page.getByRole('button', { name: 'Next Question', exact: true }).click();
   await expect(page.locator('#progress-label')).toHaveText('Question 2 of 3');
   await page.getByRole('radio', { name: 'True', exact: true }).check();
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('Incorrect. The correct answer was "False".');
+  await expect(page.locator('#feedback')).toHaveText('Incorrect. The correct answer was "False".');
   await page.getByRole('button', { name: 'Next Question', exact: true }).click();
   await expect(page.locator('#progress-percent')).toHaveText('100%');
   await page.getByRole('textbox', { name: 'Your answer', exact: true }).fill('  ZERO  ');
   await expect(page.locator('#blank-preview')).toHaveText('ZERO');
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('Correct! +1 point');
+  await expect(page.locator('#feedback')).toHaveText('Correct! +30 points');
   await page.getByRole('button', { name: 'See Results', exact: true }).click();
-  await expect(page.locator('#results-score')).toHaveText('2 / 3'); // +1, 0, +1
+  await expect(page.locator('#results-score')).toHaveText('40 / 60'); // +1, 0, +1
   await expect(page.locator('#results-summary')).toHaveText('You answered 2 of 3 correctly (67%).');
   await expect(page.locator('#results-review li')).toHaveCount(3);
   await expect(page.locator('#results-review li').nth(1)).toContainText('Correct answer');
@@ -32,16 +32,16 @@ test('TC-S2-UI-015 guest plays mixed quiz with feedback, review, scoring and rep
   await expect(page.getByRole('radio', { name: 'Paris', exact: true })).not.toBeChecked();
   await page.getByRole('radio', { name: 'Rome', exact: true }).check();
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('Incorrect.');
+  await expect(page.locator('#feedback')).toContainText('Incorrect.');
   await page.getByRole('button', { name: 'Next Question', exact: true }).click();
   await page.getByRole('radio', { name: 'True', exact: true }).check();
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
   await page.getByRole('button', { name: 'Next Question', exact: true }).click();
   await page.getByRole('textbox', { name: 'Your answer', exact: true }).fill('100');
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
-  await expect(page.getByRole('status')).toContainText('0 / zero');
+  await expect(page.locator('#feedback')).toContainText('0 / zero');
   await page.getByRole('button', { name: 'See Results', exact: true }).click();
-  await expect(page.locator('#results-score')).toHaveText('0 / 3');
+  await expect(page.locator('#results-score')).toHaveText('0 / 60');
   await expect(page.locator('#results-review li')).toHaveCount(3);
 });
 
@@ -50,11 +50,11 @@ test('TC-S2-UI-016 answer request failure unlocks selection and can retry once',
   await page.route('**/api/quiz-responses/', route => route.fulfill({ status: 503, json: {} }), { times: 1 });
   await page.getByRole('radio', { name: 'Paris', exact: true }).check();
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText("Couldn't check your answer. Please try again.");
+  await expect(page.locator('#feedback')).toHaveText("Couldn't check your answer. Please try again.");
   await expect(page.getByRole('radio', { name: 'Paris', exact: true })).toBeEnabled();
   await expect(page.getByRole('button', { name: 'Submit Answer', exact: true })).toBeEnabled();
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('Correct! +1 point');
+  await expect(page.locator('#feedback')).toHaveText('Correct! +10 points');
 });
 
 test('TC-S2-UI-017 missing and nonexistent quiz IDs show helpful errors', async ({ page, catalog }) => {

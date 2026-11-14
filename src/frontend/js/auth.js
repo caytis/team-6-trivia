@@ -37,7 +37,9 @@ function renderAuthNav(state) {
         mine.href = "my-quizzes.html";
         mine.className = NAV_LINK;
         mine.textContent = "My quizzes";
-        slot.append(mine, who, out);
+        const historyLink = document.createElement("a");
+        historyLink.href = "/history.html"; historyLink.textContent = "My history"; historyLink.className = NAV_LINK;
+        slot.append(mine, historyLink, who, out);
     } else {
         for (const [href, label] of [["login.html", "Sign in"], ["register.html", "Create account"]]) {
             const a = document.createElement("a");

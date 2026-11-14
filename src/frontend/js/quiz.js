@@ -98,8 +98,8 @@ function showError(message) {
 }
 
 function maximumScore() {
-    // Saved attempts award +1 per correct answer, regardless of display points.
-    return game.questions.length;
+    // New saved attempts use their snapshotted question point values.
+    return game.questions.reduce((total, question) => total + question.points, 0);
 }
 
 function formatDifficulty(difficulty) {
@@ -147,6 +147,12 @@ async function startQuiz() {
         const savedAttempt = await api.createAttempt(game.quiz.id, "Guest", game.quiz.share_token || game.shareToken);
         if (localAttempt !== game.attempt) return;
         game.attemptId = savedAttempt.id;
+        const url = new URL(location.href);
+        url.searchParams.set("attempt", savedAttempt.id);
+        history.replaceState(null, "", url);
+        game.serverDeadline = savedAttempt.attempt_deadline;
+        const review = await api.getAttemptResult(savedAttempt.id);
+        if (review.questions.length) game.questions = review.questions;
         startTimer();
         renderQuestion();
         showView("question");
@@ -164,7 +170,7 @@ async function startQuiz() {
 
 function startTimer() {
     stopTimer();
-    game.startedAt = Date.now();
+    game.startedAt = game.serverDeadline ? Date.parse(game.serverDeadline) - game.quiz.time_limit_seconds * 1000 : Date.now();
     game.timedOut = false;
 
     const limit = game.quiz.time_limit_seconds;
@@ -176,7 +182,7 @@ function startTimer() {
 
     // Track a deadline (not a countdown of ticks) so the timer stays accurate
     // even if the browser throttles intervals in a background tab.
-    game.deadline = game.startedAt + limit * 1000;
+    game.deadline = game.serverDeadline ? Date.parse(game.serverDeadline) : game.startedAt + limit * 1000;
     els.timer.classList.remove("hidden");
     tickTimer();
     game.timerId = setInterval(tickTimer, TIMER_TICK_MS);
@@ -379,18 +385,69 @@ function finishQuiz() {
 
     renderResults();
     renderAverage(null);
-    if (game.attemptId) {
-        const attempt = game.attempt;
-        api.completeAttempt(game.attemptId)
-            .then((saved) => {
-                if (attempt === game.attempt) renderAverage(saved);
-            })
-            .catch((error) => {
-                console.error("Couldn't complete saved quiz attempt", error);
-                if (attempt === game.attempt) renderAverage({ error: true });
-            });
-    } else {
+    saveResult();
+}
+
+const saveStatus = document.createElement("p");
+saveStatus.setAttribute("role", "status");
+const saveRetry = document.createElement("button");
+saveRetry.textContent = "Retry saving result";
+saveRetry.className = "btn-primary";
+saveRetry.hidden = true;
+els.resultsAverage.before(saveStatus, saveRetry);
+saveRetry.addEventListener("click", saveResult);
+
+async function saveResult() {
+    const id = game.attemptId;
+    saveRetry.hidden = true;
+    saveStatus.textContent = "Saving result…";
+    try {
+        const saved = await api.completeAttempt(id);
+        const result = await api.getAttemptResult(id);
+        if (id !== game.attemptId) return;
+        applySavedReview(result);
+        renderResults();
+        renderAverage(saved);
+        saveStatus.textContent = "Result saved. You can reopen this result from this page.";
+    } catch (error) {
+        if (id !== game.attemptId) return;
+        saveStatus.textContent = "Couldn't confirm your result was saved. Retry saving with the same attempt.";
+        saveRetry.hidden = false;
         renderAverage({ error: true });
+    }
+}
+
+function applySavedReview(result) {
+    game.score = result.score;
+    game.correctCount = result.responses.filter(row => row.is_correct).length;
+    game.history = result.responses.sort((a, b) => a.question_position - b.question_position).map(row => ({
+        question: game.questions.find(q => q.id === row.question_id),
+        yourAnswer: row.answer_text, correctAnswer: row.correct_answer?.text,
+        correct: row.is_correct, pointsAwarded: row.points_awarded,
+        unanswered: row.status !== "SUBMITTED",
+    }));
+}
+
+async function restoreAttempt(id) {
+    const saved = await api.getAttempt(id);
+    const result = await api.getAttemptResult(id);
+    if (saved.quiz !== game.quiz.id) throw new Error("Attempt belongs to another quiz");
+    game.attemptId = saved.id;
+    if (result.questions.length) game.questions = result.questions;
+    game.serverDeadline = saved.attempt_deadline;
+    game.startedAt = Date.parse(saved.started_at);
+    applySavedReview(result);
+    game.index = saved.current_position;
+    if (saved.is_complete) {
+        game.finished = true;
+        renderResults();
+        saveStatus.textContent = "Saved result loaded.";
+    } else if (game.index >= game.questions.length || (saved.attempt_deadline && Date.now() >= Date.parse(saved.attempt_deadline))) {
+        finishQuiz();
+    } else {
+        startTimer();
+        renderQuestion();
+        showView("question");
     }
 }
 
@@ -606,11 +663,14 @@ async function init() {
     }
 
     try {
-        const data = game.shareToken ? await api.getSharedQuiz(game.shareToken) : await api.getQuizForPlay(quizId);
+        const stored = params.get("attempt") ? await api.getAttemptResult(params.get("attempt")) : null;
+        const data = stored ? {quiz: stored.quiz_details, questions: stored.questions} : game.shareToken ? await api.getSharedQuiz(game.shareToken) : await api.getQuizForPlay(quizId);
         game.quiz = data.quiz;
+        document.getElementById("leaderboard-link").href = `/leaderboard.html?id=${data.quiz.id}`;
         game.questions = data.questions;
         renderIntro();
         renderSharePanel();
+        if (params.get("attempt")) await restoreAttempt(params.get("attempt"));
         if (params.get("published")) {
             share.banner.textContent = game.quiz.visibility === "UNLISTED"
                 ? "Quiz published as unlisted. Share the link below; it is the only way to open it."

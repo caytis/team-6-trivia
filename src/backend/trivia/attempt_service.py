@@ -16,6 +16,44 @@ class Conflict(APIException):
     default_detail = "The attempt state has changed. Refresh and try again."
 
 
+def snapshot_quiz(quiz):
+    """Canonical private answer key and content hash; never return the key before grading."""
+    import hashlib
+    import json
+    from .serializers import PlayQuestionSerializer
+    rows = []
+    questions = quiz.questions.select_related("multiplechoicequestion__correct_option", "truefalsequestion", "fillintheblankquestion").prefetch_related("multiplechoicequestion__options", "options").order_by("id")
+    for base in questions:
+        question = base.as_subclass()
+        row = dict(PlayQuestionSerializer(base).data)
+        row["correct_answer"] = public_correct_answer(question)
+        row["correct_ids"] = [choice.pk for choice in question.options.all() if choice.is_correct]
+        if isinstance(question, MultipleChoiceQuestion) and question.correct_option_id:
+            row["correct_ids"] = [question.correct_option_id]
+        row["accepted_answers"] = question.get_accepted_answers() if isinstance(question, FillInTheBlankQuestion) else []
+        rows.append(row)
+    version = hashlib.sha256(json.dumps(rows, sort_keys=True).encode()).hexdigest()
+    return rows, version
+
+
+def grade_snapshot(row, submitted):
+    kind = row["question_type"]
+    if kind == "MULTIPLE_CHOICE":
+        selected = next((o for o in row["options"] if str(o["id"]) == str(submitted) or o["text"].strip().casefold() == str(submitted).strip().casefold()), None)
+        if not selected:
+            raise ValidationError({"answer_text": "Choose a valid option for this question."})
+        return selected["text"], Choice.objects.filter(pk=selected["id"]).first(), selected["id"] in row["correct_ids"]
+    if kind == "TRUE_FALSE":
+        value = str(submitted).strip().casefold()
+        if value not in {"true", "false"}:
+            raise ValidationError({"answer_text": "Answer must be true or false."})
+        return value, None, value == str(row["correct_answer"]["id"])
+    answer = FillInTheBlankQuestion.normalize(submitted)
+    if not answer:
+        raise ValidationError({"answer_text": "Enter an answer."})
+    return answer, None, answer in [FillInTheBlankQuestion.normalize(a) for a in row["accepted_answers"]]
+
+
 def ensure_question_order(attempt):
     if not attempt.question_order:
         attempt.question_order = list(
@@ -123,7 +161,8 @@ def submit_response(*, attempt_id, owner_token, question_id, submitted):
         return response, question, True, False
 
     try:
-        normalized, selected, correct = grade(question, submitted)
+        snapshot = next((q for q in attempt.content_snapshot if q["id"] == question.pk), None)
+        normalized, selected, correct = grade_snapshot(snapshot, submitted) if snapshot else grade(question, submitted)
     except ValidationError:
         raise
     try:
@@ -134,9 +173,8 @@ def submit_response(*, attempt_id, owner_token, question_id, submitted):
                 answer_text=normalized,
                 selected_choice=selected,
                 is_correct=correct,
-                # Scoring rule (Sprint 3): each correct answer is +1 and a wrong answer is 0, so a
-                # score never goes below 0. Independent of the question's display points.
-                points_awarded=1 if correct else 0,
+                # New attempts use immutable point values; legacy attempts retain their rule.
+                points_awarded=(snapshot["points"] if snapshot else 1) if correct else 0,
                 status=QuizResponse.Status.SUBMITTED,
             )
     except IntegrityError:
@@ -153,9 +191,12 @@ def submit_response(*, attempt_id, owner_token, question_id, submitted):
     return response, question, False, False
 
 
-def quiz_score_stats(quiz):
+def quiz_score_stats(quiz, version=None):
     """Average final score over every completed attempt of `quiz` (abandoned attempts are not counted)."""
-    stats = QuizAttempt.objects.filter(quiz=quiz, completed_at__isnull=False).aggregate(
+    attempts = QuizAttempt.objects.filter(quiz=quiz, completed_at__isnull=False)
+    if version:
+        attempts = attempts.filter(content_version=version)
+    stats = attempts.aggregate(
         average=Avg("score"), attempts=Count("id")
     )
     average = stats["average"]

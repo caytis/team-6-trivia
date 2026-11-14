@@ -510,10 +510,14 @@ class UserAnswer(models.Model):
 
 
 class QuizAttempt(models.Model):
-    """A single anonymous or named guest's attempt at a quiz."""
+    """One durable guest or account-owned quiz attempt (TRIVIA-30)."""
 
     id = models.AutoField(primary_key=True)
     quiz = models.ForeignKey(Quiz, on_delete=models.PROTECT, related_name="attempts")
+    owner = models.ForeignKey(User, null=True, blank=True, on_delete=models.PROTECT, related_name="quiz_attempts")
+    content_snapshot = models.JSONField(default=list, blank=True)
+    content_version = models.CharField(max_length=64, blank=True, db_index=True)
+    possible_points = models.PositiveIntegerField(default=0)
     player_name = models.CharField(max_length=150, default="Guest")
     score = models.IntegerField(default=0)
     started_at = models.DateTimeField(auto_now_add=True)
@@ -529,6 +533,7 @@ class QuizAttempt(models.Model):
 
     class Meta:
         ordering = ("-started_at", "-pk")
+        indexes = [models.Index(fields=["quiz", "content_version", "owner", "completed_at", "score"], name="attempt_ranking_lookup")]
 
     @property
     def is_complete(self):

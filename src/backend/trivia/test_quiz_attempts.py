@@ -60,7 +60,7 @@ class AnonymousQuizAttemptTests(TestCase):
         self.assertEqual(response.status_code, 201, response.data)
         saved = QuizResponse.objects.get(attempt=attempt, question=self.mc)
         self.assertTrue(saved.is_correct)
-        self.assertEqual(saved.points_awarded, 1)
+        self.assertEqual(saved.points_awarded, 3)
         self.assertEqual(saved.selected_choice, self.correct)
 
     def test_response_rejects_question_from_another_quiz(self):

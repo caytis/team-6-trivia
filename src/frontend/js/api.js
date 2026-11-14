@@ -41,6 +41,9 @@ async function apiRequest(path, options = {}) {
 }
 
 const api = {
+    getAttempt: (id) => apiRequest(`/quiz-attempts/${id}/`),
+    getAttemptResult: (id) => apiRequest(`/quiz-attempts/${id}/result/`),
+    getHistory: (page = 1) => apiRequest(`/quiz-attempts/mine/?page=${page}`),
     getQuizzes: () => apiRequest("/quizzes/"),
     getCategories: () => apiRequest("/categories/"),
     // Quiz details + its questions/options (answers are not included).

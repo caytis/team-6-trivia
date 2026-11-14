@@ -75,9 +75,9 @@ class AnonymousAttemptStateTests(TestCase):
         self.assertEqual(first.status_code, 201, first.data)
         self.assertEqual(retry.status_code, 200, retry.data)
         self.assertTrue(retry.data["is_correct"])
-        self.assertEqual(retry.data["points_awarded"], 1)
+        self.assertEqual(retry.data["points_awarded"], 2)
         attempt = QuizAttempt.objects.get(pk=attempt_id)
-        self.assertEqual(attempt.score, 1)
+        self.assertEqual(attempt.score, 2)
         self.assertEqual(attempt.current_position, 1)
         self.assertEqual(attempt.responses.count(), 1)
 
@@ -159,7 +159,7 @@ class AnonymousAttemptStateTests(TestCase):
         self.assertEqual(changed.status_code, 409)
         self.assertEqual(QuizResponse.objects.filter(attempt_id=attempt_id).count(), 1)
         attempt = QuizAttempt.objects.get(pk=attempt_id)
-        self.assertEqual(attempt.score, 1)
+        self.assertEqual(attempt.score, 2)
         self.assertEqual(attempt.current_position, 1)
 
     def test_public_quiz_payload_does_not_disclose_answer_key(self):

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play Trivia | Team 6 Trivia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-text)]">
+
+    <nav aria-label="Main" class="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-[var(--color-accent)]">
+                Team 6 Trivia
+            </a>
+
+            <div class="flex gap-6">
+                <a href="index.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Home
+                </a>
+                <a href="browse.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Browse
+                </a>
+                <a href="create.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Create
+                </a>
+                <span id="auth-nav" class="flex gap-4 items-center" aria-live="polite"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-4xl mx-auto px-6 py-12">
+        <h1 class="text-3xl font-bold mb-6">Quiz leaderboard</h1>
+        <a id="back-to-quiz">Back to quiz</a>
+        <p id="ranking-status" role="status">Loading rankings…</p>
+        <table class="w-full text-left"><caption>Best completed result per player for this content version</caption>
+        <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Score</th></tr></thead>
+        <tbody id="ranking-rows"></tbody></table>
+        <button id="ranking-previous" class="btn-primary" hidden>Previous</button>
+        <button id="ranking-next" class="btn-primary" hidden>Next</button>
+        <button id="ranking-retry" class="btn-primary" hidden>Retry loading rankings</button>
+    </main>
+
+    <footer class="border-t border-[var(--color-border)] py-6 text-center text-[var(--color-text-muted)]">
+        Team 6 Trivia
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/leaderboard.js"></script>
+</body>
+</html>

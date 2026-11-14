@@ -7,7 +7,7 @@ test('TC-S2-UI-001 home cards navigate to quiz intro without login', async ({ pa
   await card.click();
   await expect(page).toHaveURL(new RegExp(`quiz.html\\?id=${catalog.mixed.id}$`));
   await expect(page.locator('#quiz-title')).toHaveText(catalog.mixed.title);
-  await expect(page.locator('#quiz-stats')).toHaveText('3 questions · 3 points possible · No time limit');
+  await expect(page.locator('#quiz-stats')).toHaveText('3 questions · 60 points possible · No time limit');
 });
 
 test('TC-S2-UI-002 browse combines case-insensitive search and category filtering', async ({ page, catalog }) => {
@@ -67,6 +67,6 @@ test('TC-S2-UI-021 mobile navigation and quiz controls remain usable without hor
   await page.getByRole('button', { name: 'Start Quiz', exact: true }).click();
   await page.getByRole('radio', { name: 'Paris', exact: true }).check();
   await page.getByRole('button', { name: 'Submit Answer', exact: true }).click();
-  await expect(page.getByRole('status')).toHaveText('Correct! +1 point');
+  await expect(page.locator('#feedback')).toHaveText('Correct! +10 points');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 });

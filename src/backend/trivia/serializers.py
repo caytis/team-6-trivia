@@ -265,8 +265,8 @@ class QuizAttemptSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = QuizAttempt
-        fields = ["id", "quiz", "player_name", "score", "started_at", "completed_at", "is_complete", "share_token"]
-        read_only_fields = ["id", "score", "started_at", "completed_at", "is_complete"]
+        fields = ["id", "quiz", "player_name", "score", "started_at", "completed_at", "is_complete", "share_token", "content_version", "possible_points"]
+        read_only_fields = ["id", "score", "started_at", "completed_at", "is_complete", "content_version", "possible_points"]
 
     def validate(self, data):
         quiz = data["quiz"]
