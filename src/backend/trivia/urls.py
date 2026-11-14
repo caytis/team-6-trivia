@@ -1,7 +1,7 @@
 
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-from . import auth_views
+from . import auth_views, history_views
 from .views import (
     UserViewSet,
     CategoryViewSet,
@@ -46,5 +46,8 @@ urlpatterns = [
     path("auth/register/", auth_views.register, name="auth-register"),
     path("auth/login/", auth_views.login_view, name="auth-login"),
     path("auth/logout/", auth_views.logout_view, name="auth-logout"),
+    path("auth/profile/", auth_views.profile_view, name="auth-profile"),
+    path("history/", history_views.history_list, name="history-list"),
+    path("history/<int:pk>/", history_views.history_detail, name="history-detail"),
     path("", include(router.urls)),
 ]

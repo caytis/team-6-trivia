@@ -9,7 +9,7 @@ from django.shortcuts import get_object_or_404
 from django.utils import timezone
 from secrets import token_urlsafe
 from datetime import timedelta
-from .auth_views import current_profile
+from .auth_views import current_profile, session_profile
 from .attempt_service import complete_attempt, quiz_score_stats, public_correct_answer, submit_response
 from .models import (
     Visibility,
@@ -297,6 +297,8 @@ class QuizAttemptViewSet(viewsets.GenericViewSet):
         limit = quiz.time_limit_seconds
         attempt = QuizAttempt.objects.create(
             quiz=quiz,
+            user=session_profile(request),  # None for guests; history lists only linked attempts
+            quiz_title=quiz.title,
             player_name=serializer.validated_data.get("player_name", "Guest"),
             owner_token=session_owner_token(request),
             question_order=question_ids,
@@ -316,6 +318,8 @@ class QuizAttemptViewSet(viewsets.GenericViewSet):
         responses = attempt.responses.select_related("question", "selected_choice").order_by("question_id")
         rows = []
         for response in responses:
+            if response.question_id is None:
+                continue  # the question was deleted after answering; history shows its snapshot
             question = response.question.as_subclass()
             rows.append({
                 "question_id": question.pk,
@@ -346,7 +350,9 @@ class QuizAttemptViewSet(viewsets.GenericViewSet):
         data["question_order"] = attempt.question_order
         data["current_position"] = attempt.current_position
         # How this result compares: the average over all completed attempts, including this one (SRS-G-012).
-        data["quiz_stats"] = quiz_score_stats(attempt.quiz)
+        data["quiz_stats"] = (
+            quiz_score_stats(attempt.quiz) if attempt.quiz_id else {"average_score": None, "completed_attempts": 0}
+        )
         return Response(data)
 
 

@@ -56,6 +56,8 @@ class User(models.Model):
     username = models.CharField(max_length=150, unique=True)
     email = models.EmailField(unique=True)
     password_hash = models.CharField(max_length=255, blank=True, default="")
+    # Optional name shown to the owner in the page header. Blank means "use the username".
+    display_name = models.CharField(max_length=40, blank=True, default="")
     created_at = models.DateTimeField(auto_now_add=True)
     is_active = models.BooleanField(default=True)
     auth_user = models.OneToOneField(
@@ -76,12 +78,19 @@ class User(models.Model):
             return self.is_active and self.auth_user.is_active and self.auth_user.check_password(password)
         return bool(self.password_hash) and check_password(password, self.password_hash)
 
-    def update_profile(self, username=None, email=None):
+    def update_profile(self, username=None, email=None, display_name=None):
         if username is not None:
             self.username = username
         if email is not None:
             self.email = email
+        if display_name is not None:
+            self.display_name = display_name
         self.save()
+
+    @property
+    def shown_name(self):
+        """What the owner sees as their name: the display name, else the username."""
+        return self.display_name or self.username
 
     def get_stats(self):
         results = GameResult.objects.filter(user=self)
@@ -513,7 +522,11 @@ class QuizAttempt(models.Model):
     """A single anonymous or named guest's attempt at a quiz."""
 
     id = models.AutoField(primary_key=True)
-    quiz = models.ForeignKey(Quiz, on_delete=models.PROTECT, related_name="attempts")
+    # Deleting a quiz keeps the attempt: history is read from the snapshot fields below.
+    quiz = models.ForeignKey(Quiz, on_delete=models.SET_NULL, null=True, blank=True, related_name="attempts")
+    # Set only when the attempt was started while signed in. Guest attempts stay unlinked.
+    user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="quiz_attempts")
+    quiz_title = models.CharField(max_length=255, blank=True, default="")  # title when the attempt started
     player_name = models.CharField(max_length=150, default="Guest")
     score = models.IntegerField(default=0)
     started_at = models.DateTimeField(auto_now_add=True)
@@ -541,7 +554,7 @@ class QuizAttempt(models.Model):
         self.save(update_fields=["score", "completed_at"])
 
     def __str__(self):
-        return f"{self.player_name} — {self.quiz.title}"
+        return f"{self.player_name} — {self.quiz.title if self.quiz_id else (self.quiz_title or 'deleted quiz')}"
 
 
 class QuizResponse(models.Model):
@@ -555,7 +568,11 @@ class QuizResponse(models.Model):
         UNANSWERED = "UNANSWERED", "Unanswered"
 
     attempt = models.ForeignKey(QuizAttempt, on_delete=models.CASCADE, related_name="responses")
-    question = models.ForeignKey(Question, on_delete=models.PROTECT, related_name="quiz_responses")
+    question = models.ForeignKey(Question, on_delete=models.SET_NULL, null=True, blank=True, related_name="quiz_responses")
+    # Snapshot taken when the response is saved, so history stays readable if the quiz changes.
+    question_text = models.TextField(blank=True, default="")
+    question_type = models.CharField(max_length=20, blank=True, default="")
+    correct_answer_text = models.TextField(blank=True, default="")
     answer_text = models.TextField()
     selected_choice = models.ForeignKey(
         Choice, on_delete=models.SET_NULL, null=True, blank=True, related_name="quiz_responses"

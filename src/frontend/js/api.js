@@ -67,6 +67,9 @@ const api = {
         }),
     // Sharing: play by link, the signed-in user's quizzes, and owner-only controls.
     getSharedQuiz: (token) => apiRequest(`/quizzes/shared/${encodeURIComponent(token)}/`),
+    // Signed-in history: completed attempts (20 per page) and one saved summary.
+    getHistory: (page = 1) => apiRequest(`/history/?page=${encodeURIComponent(page)}`),
+    getHistoryDetail: (attemptId) => apiRequest(`/history/${encodeURIComponent(attemptId)}/`),
     getMyQuizzes: () => apiRequest("/quizzes/mine/"),
     updateSharing: (quizId, visibility) =>
         apiRequest(`/quizzes/${quizId}/sharing/`, { method: "PATCH", body: JSON.stringify({ visibility }) }),
