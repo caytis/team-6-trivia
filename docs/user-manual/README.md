@@ -1,12 +1,20 @@
 # Team 6 Trivia user manual
 
-Sprint 2 draft, 2026-10-24. This guide covers the implemented local guest interface. Yellow numbered highlights in screenshots identify the controls described in the numbered steps. Screenshots show real pages with sample data, not UI mockups. Your quiz titles, IDs and category list may differ.
+Hosting and current-behavior text updated 2026-11-15; original illustrated walkthrough captured for Sprint 2 on 2026-10-24. Yellow numbered highlights identify the controls described in the numbered steps. Screenshots show real pages with sample data from that earlier version, not UI mockups or new production captures. Your quiz titles, IDs and category list may differ; current scoring and account behavior are described in the text.
 
 **Teammate walkthrough is pending.** Follow the guide and complete [the validation checklist](teammate-walkthrough.md) before closing [TRIVIA-13](https://uvu-team-6-trivia.atlassian.net/browse/TRIVIA-13).
 
-## 1. Start the local application
+## Use the hosted site
 
-The normal development environment is Django/Python with Django REST Framework and MySQL **8.4**, served locally with Docker Compose. The frontend uses HTML/CSS/JavaScript and loads Tailwind from a CDN, so internet access is needed for its styling. There is no hosted deployment or account requirement for the guest workflows below.
+Open [Team 6 Trivia](https://t6trivia.northcentralus.cloudapp.azure.com) in your browser. You do not need Docker or a local server. Choose **Browse** or **Create** and continue with section 2. Guests can create and play quizzes; accounts are optional for the signed-in features described at the end of this guide.
+
+Jordan reported that public access, home, creation, play, results and styling worked on [November 14, 2026](../deployment/evidence/2026-11-14.md). This report is separate from the TRIVIA-13 illustrated-manual validation checklist above. Hosting is scheduled through December 13, 2026, 07:00 UTC (midnight in Denver).
+
+For hosted-site problems, retry and report the page/action and error to the team. Operators use the [deployment runbook](../deployment/README.md); visitors do not need to run terminal commands. Do not use the development admin credentials on the public site.
+
+## 1. Start the local application (optional for development)
+
+The development environment is Django/Python with Django REST Framework and MySQL **8.4**, served locally with Docker Compose. The frontend uses HTML/CSS/JavaScript and loads Tailwind from a CDN, so internet access is needed for its styling. Follow these steps only when running your own local copy; the hosted site above is already running.
 
 1. Install Docker Desktop with Docker Compose and start Docker Desktop. **Expected:** Docker reports that its engine is running.
 2. Open a terminal in your local `team-6-trivia` repository, the folder containing `docker-compose.yml`. **Expected:** `docker compose config --services` lists `db` and `web`.
@@ -78,9 +86,9 @@ The builder starts with one Multiple Choice question. Buttons below the question
 2. Enter `0` as an accepted answer (highlight 2). Choose **+ Add another accepted answer** and enter `zero`. **Expected:** either answer can be graded correct; capitalization and extra spaces are ignored. At least one nonblank answer is required; the UI supports up to five answer rows.
 3. Set **Points** to `30` (highlight 3). **Expected:** the three-question example totals **60 points**.
 
-Use **Move up**, **Move down** and **Remove** in a question's header to organize the list. Review the correct answer and question order before saving. Choose **Publish Quiz** below the list. **Expected:** the saved quiz introduction opens with 3 questions and 3 points possible for this example. The builder's configured point values are question attributes; saved attempts score +1 for a correct answer and -1 for a wrong answer. If the save fails, read the error, correct the form or restore the server connection, and retry.
+Use **Move up**, **Move down** and **Remove** in a question's header to organize the list. Review the correct answer and question order before saving. Choose **Publish Quiz** below the list. **Expected:** the saved quiz introduction opens with 3 questions and 3 points possible for this example. The builder's configured point values are question attributes; saved attempts score 1 for a correct answer and 0 for a wrong or timed-out answer. If the save fails, read the error, correct the form or restore the server connection, and retry.
 
-The current **Publish Quiz** button creates a playable quiz in the local application. It does not offer separate private/public visibility settings. A local `localhost` link works on that computer; sending it to a friend does not make the app publicly hosted.
+The **Publish Quiz** button creates a playable quiz in the application you are using. It does not offer separate private/public visibility settings. On the hosted site, you can share the quiz link using the public hostname. A `localhost` link only works on the computer running that local copy; local and hosted databases contain different quizzes.
 
 ## 5. Play a quiz as a guest
 
@@ -98,18 +106,18 @@ The current **Publish Quiz** button creates a playable quiz in the local applica
 
 ![Incorrect-answer feedback with correct answer and Next Question highlighted](images/09-feedback.png)
 
-1. Read the feedback (highlight 1). **Expected:** correct answers show awarded points; incorrect answers show the correct answer. Selecting `True` for the false statement deducts 1 point.
+1. Read the feedback (highlight 1). **Expected:** correct answers show awarded points; incorrect answers show the correct answer. Selecting `True` for the false statement earns 0 points.
 2. Choose **Next Question** (highlight 2), or **See Results** after the final answer. **Expected:** the next question or the results page appears. Enter `zero` on the final sample question to earn 1 point.
 
-If checking an answer fails, the page asks you to try again and re-enables the controls. Restore the backend connection before retrying. The current browser run is not a saved game-history feature; refreshing or leaving gameplay can lose the run.
+If checking an answer fails, the page asks you to try again and re-enables the controls. Restore the backend connection before retrying. Answers and attempt progress are stored by the server and tied to your browser session. Keep the same session while playing; guest attempts are not added to account history. Only completed attempts started while signed in appear in **History**.
 
 ## 6. Review results and play again
 
 ![Results with final score, Play Again and answer review highlighted](images/11-results.png)
 
-1. Read the score and summary (highlight 1). **Expected:** the sample choices above produce **1 / 3**, with **2 of 3** answers correct. The score follows the saved server result: correct answers add 1, wrong answers subtract 1, and unanswered/timed-out questions receive 0. Negative totals are possible. The maximum is 1 point per question, regardless of configured question point attributes. The review shows each answer's signed award.
+1. Read the score and summary (highlight 1). **Expected:** the sample choices above produce **2 / 3**, with **2 of 3** answers correct. The score follows the saved server result: correct answers earn 1, and wrong or unanswered/timed-out questions earn 0. Scores cannot be negative. The maximum is 1 point per question, regardless of configured question-point attributes. Earlier screenshot totals may differ from this current rule.
 2. Choose **Play Again** (highlight 2) to restart, or **Browse More Quizzes** to return to discovery. **Expected:** replay starts at question 1 with a fresh score/review; browsing opens the quiz list.
-3. Review each recorded answer (highlight 3). **Expected:** you see your answer and the correct answer for missed questions. This is a summary of the current browser run, not a saved account history or comparison against average scores.
+3. Review each recorded answer (highlight 3). **Expected:** you see your answer and the correct answer for missed questions. Completed results can include the average over completed attempts for the quiz. Signed-in users can also reopen completed attempts from **History**; see the history section below.
 
 ## 7. Understand validation and unavailable workflows
 
@@ -122,10 +130,11 @@ If checking an answer fails, the page asks you to try again and re-enables the c
 |---|---|
 | No quiz selected / quiz not found | Use **Browse Quizzes** on the error page and choose an existing quiz |
 | Unstyled interface | Check internet access to the current Tailwind CDN dependency, then reload |
-| Cannot load/save/check | Confirm the Django container is running and inspect its logs |
+| Cannot load/save/check | Hosted site: retry and report the error to the team. Local copy: confirm the Django container is running and inspect its logs |
 | Admin management needed | Open `/admin/`; the current Compose development setup configures `admin` / `admin`. This is local development access, separate from guest play |
-| Legacy terminal game | `docker compose exec web python manage.py play_quiz` is the historical command, but it currently fails on the removed `UserAnswer` import (BUG-S2-001 / TRIVIA-28). Use browser gameplay; no successful CLI walkthrough is claimed |
-| Accounts, saved history, averages, multiplayer, countdown timer | Not covered as completed workflows by this guide |
+| Terminal game | Local development: `docker compose exec web python manage.py play_quiz`. The former import/schema blocker has been repaired; no new manual CLI walkthrough is claimed here |
+| Accounts, saved history and profile | See the current sections below; screenshots for these newer pages are still pending |
+| Multiplayer and separate publication visibility | Not established as completed workflows by this guide; stored deadline support alone does not demonstrate countdown accuracy |
 
 Keep terminal startup/admin instructions in the project README. Do not enter an unreported workaround as a successful step: record failures/corrections in the teammate checklist. Confirmed product bugs should be logged in Jira without fixing them as part of the manual work.
 
@@ -142,9 +151,9 @@ npx playwright test --config tools/manual/playwright.config.js
 
 Agent verification of screenshots/links is separate from the required teammate walkthrough. See [validation checklist](teammate-walkthrough.md) for the pending independent check.
 
-## Hosting setup status (2026-11-07)
+## Hosting status (updated 2026-11-15)
 
-The [Azure/CI/CD runbook](../deployment/README.md) describes proposed public hosting and team release operations. No verified public URL is available yet; use this manual's local instructions until public verification is recorded. The development admin credentials shown above are not production credentials and must not be used on a hosted site.
+The public site is [https://t6trivia.northcentralus.cloudapp.azure.com](https://t6trivia.northcentralus.cloudapp.azure.com). The [November 14 walkthrough record](../deployment/evidence/2026-11-14.md) documents Jordan's successful public guest-flow checks. The [Azure/CI/CD runbook](../deployment/README.md) describes release and recovery operations. Local development credentials are separate from hosted credentials. Existing screenshots retain their original capture provenance; this update does not claim new production screenshots or verification of every optional account feature.
 
 ### Admin question creation
 

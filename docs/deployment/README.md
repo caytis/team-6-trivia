@@ -1,8 +1,20 @@
 # CI/CD and Azure deployment
 
 Repository configuration for TRIVIA-58 (hosting), TRIVIA-59 (CI), and TRIVIA-60 (CD).
-The Azure VM is provisioned; application deployment must be verified separately.
-See [dated verification](evidence/2026-11-07.md) for historical checks.
+The school deployment is active at [https://t6trivia.northcentralus.cloudapp.azure.com](https://t6trivia.northcentralus.cloudapp.azure.com), with automatic CD enabled in the recorded setup. Jordan reported successful public user-flow checks on [November 14, 2026](evidence/2026-11-14.md). This documentation update does not re-query live Azure/GitHub settings or billing. See the closeout evidence below and [the November 7 record](evidence/2026-11-07.md) for historical checks.
+
+## Recorded hosting handoff (updated 2026-11-15)
+
+| Item | Recorded setup |
+| --- | --- |
+| Operator / access | Jordan operates the Azure subscription and operator SSH key; repository owner is `caytis`. CD uses a dedicated federated Azure identity, not the operator key. Team review/backup operator handoff still needs to be recorded. |
+| Azure layout | Subscription `b5352350-3f6f-4580-8b5b-c228a662df25`; application resource group `team6-trivia-rg`; VM `team6-trivia-vm`, North Central US, Ubuntu 24.04, Standard_B2as_v2 (2 vCPUs / 8 GiB), approximately 32 GiB OS disk. Terraform state storage is separate. |
+| Persistence / backups | Persistent MySQL and certificate volumes. Pre-migration logical backups on the VM and in private Blob storage `t6triviabackupb5352350`. Restore rehearsals use disposable data; do not replace the live database for acceptance testing. |
+| Budget | The approved setup used student credit, with $99.98 remaining when planned. The earlier estimate was approximately $80–85 for the planned hosting period, including VM/disk/IP/storage. This is a historical estimate, not a current balance or a hard cap; Azure usage must be checked for actual spend. |
+| Alerts / deadline | Recorded $90 quarterly budget alerts notify Jordan's UVU account; alerts do not stop spending. The VM deadline is **2026-12-13 07:00 UTC**, midnight December 13 in Denver. The deadline service checks the date before deallocating. Disk, IP and storage charges can continue after VM deallocation; resource cleanup is a separate operator task. |
+| Recovery limits | Single VM, no high availability. Image rollback preserves the database/schema. Database restore requires explicit approval of data replacement, downtime and compatibility review, and loses writes newer than the selected backup. No measured recovery-time or recovery-point target is claimed. |
+
+These are the recorded hosting decisions, not proof of completed team review or a fresh resource inventory. Do not publish private keys, protected environment files, Docker credentials, database dumps or Terraform state as evidence.
 
 ## What runs where
 
@@ -48,21 +60,19 @@ Gunicorn in `deploy/requirements.txt`, and npm uses the committed lockfile.
 OS/base-image patches still follow their upstream tags; rebuild and smoke-test
 when updating these. Do not reuse images across changed dependency resolutions.
 
-Open a PR from `codex/ci-cd-pipeline` to main. CI must finish before the owner
+Open a PR from a feature branch to main. CI must finish before the owner
 makes `CI / required` a required branch check. Require PR review for main changes
 so deploying automatically does not bypass team review. Fork/PR jobs receive no
 deployment secrets and cannot publish images. The aggregate check fails closed
 if a required job fails, is cancelled, or is skipped.
 
-The initial backend baseline had 12 failures. The user-approved follow-up
-modernizes gameplay fixtures/API expectations, tests session retention, fixes
-CLI fallback grading, and blocks generic admin question creation. All 143
-Django tests now pass locally on SQLite. Explicit ID declarations also reconcile
-the metadata with migration `0004`; migration consistency reports no changes
-without requiring a new migration. Dated evidence distinguishes these current
-results from historical failures. The follow-up harness and mobile-navigation
-fixes pass all 138 browser executions locally (46 per engine); verify GitHub's
-current required check before merging or activating deployment.
+The initial backend baseline had 12 failures. The November 7 follow-up updated
+gameplay fixtures/API expectations, tested session retention, fixed CLI fallback
+grading and blocked generic admin question creation. That recorded snapshot
+passed 143 Django tests on SQLite and 138 browser executions (46 per engine),
+with explicit IDs reconciling migration `0004`. These are historical counts;
+later history/profile work expanded the suite. Use the current commit's required
+CI result rather than treating an earlier pass count as today's total.
 
 Local Linux reproduction (repository root unless noted):
 
@@ -268,14 +278,34 @@ environment/Compose path. App/Caddy stdout logs rotate at 10 MB, three files;
 no HTTP access log is enabled. Avoid exporting secrets or private user data.
 Never attach `.env`, backup files or Docker credentials to Actions/Jira reports.
 
-## Acceptance evidence still required
+## Acceptance evidence and remaining closeout
 
-- Real passing CI and controlled deliberate-failure run links; remove the deliberate failure.
-- Verified subscription, cost, resource layout, hostname, access and retention ownership.
-- Public HTTPS check from another device: home, quiz build/play/results and assets.
-- Persistent data across restart/redeployment, off-VM backup and test-data restore.
-- Successful automatic main release, rejected failing/stale run, previous-image rollback.
-- Dated results in the team's test register and appropriate SRS/design/manual updates.
+| Check | Recorded evidence / remaining work |
+| --- | --- |
+| Public HTTPS guest flows | [November 14 user walkthrough](evidence/2026-11-14.md): separate-browser/device access, home, create, play, results and styling passed, user-reported. Device details/screenshots/commit were not supplied. |
+| CI and automatic release | Previously observed [successful CI](https://github.com/caytis/team-6-trivia/actions/runs/42446756729) and [successful CD attempt](https://github.com/caytis/team-6-trivia/actions/runs/42446981044/attempts/3), deploying `f8d2a01751c07b34a78f75e28428064a609c5064`. These identify that release, not today's live head. |
+| Image identity | That release used `ghcr.io/caytis/team-6-trivia@sha256:78748a2a0fc23b26770d81ad319452cfe19cc2e69765f323042505a25053d65f`. Read the VM's `/var/lib/trivia/current` for the running release when collecting new evidence. |
+| Rollback | The earlier rollback to `b0862b9c3e4d8273580689f3a5107ea813743880` and forward restoration to `f8d2a0…` passed HTTPS checks; the session evidence is recorded in [PR 21](https://github.com/caytis/team-6-trivia/pull/21). This was an image rollback, not a live database restore. |
+| Persistence, backups and errors | [Historical disposable production-image smoke evidence](evidence/2026-11-07.md) records data surviving app replacement, clean backup/restore and sanitized outage handling. The first VM release also reported off-VM backup upload. Consolidate case/run references in the current test register; the public walkthrough alone does not establish these checks. |
+| Hosting choice / ownership | Recorded above. Confirm team review, current cost/credit and backup retention/access ownership. |
+| Documentation / register | README, manual and deployment architecture updated in this branch. Dated workbook execution rows and any affected cumulative SRS/design compilation remain to be reconciled. Existing manual screenshots and whole-system SVG/PDF retain their October provenance. |
+| CI/CD rejection evidence | Workflow gates and regression tests cover failure/stale-run rejection; attach controlled live rejection run links if required for TRIVIA-59/60 signoff. Do not infer these from a successful deployment. |
+
+Do not close TRIVIA-58 solely because the site responds. Retain historical evidence,
+finish the remaining review/register items and distinguish source/configuration,
+isolated automated tests, operator observations and public user verification.
+
+### Documentation verification (2026-11-15)
+
+On the documentation branch, `.venv-ci/Scripts/python.exe src/backend/manage.py
+test trivia --verbosity 0` passed **197 tests** against the default isolated
+SQLite test database; Django reported no system-check issues. Local Markdown
+file targets were checked, the new deployment SVG parsed successfully and was
+rendered in headless Chrome for visual inspection. These checks do not constitute
+a fresh MySQL/browser regression run, Azure inventory/billing check or live-site
+walkthrough. The [October whole-system SVG/PDF](../Architecture%20Diagram%20Guide.md#2-historical-whole-system-architecture-diagram-2026-10-24)
+remain dated historical artifacts; the new deployment diagram documents current
+hosting separately.
 
 The existing requirements and historical tests remain authoritative. This
 pipeline does not certify unfinished login, publication, multiplayer or NFRs.

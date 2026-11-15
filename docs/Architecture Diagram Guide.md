@@ -1,6 +1,6 @@
 # Architecture Documentation - Trivia Web App (Team 6)
 
-Revision: Sprint 2 / TRIVIA-21, updated 2026-10-24. The integrated diagram reflects the implemented frontend and APIs while distinguishing remaining core work and future extensions. Section 8 records the browser testing approach and results.
+Hosting revision: 2026-11-15 / TRIVIA-58. [Section 10](#10-current-hosting-and-deployment-2026-11-15) describes the current deployment and feature inventory. Sections 2–8 retain the dated Sprint 2 / TRIVIA-21 design snapshot (2026-10-24), including then-planned features and historical test counts; they are not the current implementation inventory. The existing whole-system SVG/PDF are retained as that historical snapshot. The current deployment diagram is a separate, dated artifact below.
 
 ## 1. Scope and architectural decisions
 
@@ -8,7 +8,7 @@ The intended complete system retains the three tiers: HTML/CSS/JavaScript presen
 
 MySQL 8.4 is configured for normal operation in docker-compose.yml. SQLite is selected by backend/settings.py for the Django test command and by the isolated Playwright server settings; it is a separate test database, not a second production database. GitHub controls source versions. Django TestCase/unittest remains the backend test runner; Playwright Test is now used for browser UI regression. The older project description names pytest. Figma remains the documented design tool.
 
-## 2. Main whole-system architecture diagram
+## 2. Historical whole-system architecture diagram (2026-10-24)
 
 ![Whole-system architecture](architecture-whole-system.svg)
 
@@ -132,10 +132,52 @@ See docs/sprint2/ui-testing.md for setup, case mapping, deliberate API fault inj
 
 ## 9. Maintaining the diagram
 
-Use architecture-whole-system.svg for insertion into the cumulative document and the Mermaid source in section 2 for editable relationships. Keep the PDF, SVG and guide consistent after implementation changes. Update status using source and execution evidence rather than Jira status alone. Figma/draw.io versions should retain the same legend and flows if the team recreates the diagram there.
+The October whole-system SVG, PDF and Mermaid in section 2 remain a dated design snapshot. Use the current deployment SVG and Mermaid in section 10 for hosting discussions and the cumulative document's current hosting section; label the October diagram by date wherever it is retained. Future whole-system feature redraws must update the matching SVG/PDF/Mermaid together. Update status using source and execution evidence rather than Jira status alone.
 
-## 10. Deployment configuration addendum (2026-11-07)
+## 10. Current hosting and deployment (2026-11-15)
 
-The CI/CD branch adds a proposed single-VM runtime: public HTTPS enters Caddy, which serves baked frontend/collected static assets and proxies API/admin/readiness to Gunicorn/Django. MySQL 8.4 stays internal with a persistent volume; Caddy certificate storage also persists. GitHub-hosted runners run tests/builds separately from the VM. Passing main CI publishes the exact tested image; a protected deployment workflow sends its immutable digest and commit over verified SSH. Backup/upload precedes migration, health checks follow replacement, and rollback does not reverse schema changes.
+Public URL: [Team 6 Trivia](https://t6trivia.northcentralus.cloudapp.azure.com). Jordan reported a successful public home/create/play/results/styling walkthrough on [November 14](deployment/evidence/2026-11-14.md). This user report does not establish every optional feature or any load/security target.
 
-This is configuration prepared for review, not proof of a deployed service or achieved NFR. The production image and disposable MySQL/Caddy smoke tests now pass locally, including persistence, clean backup/restore and outage handling. Activation remains blocked by existing product tests, owner settings and confirmed Azure resources/cost. The current architecture diagram's deployment status is unchanged until live evidence exists. See [the deployment runbook](deployment/README.md) and [dated verification](deployment/evidence/2026-11-07.md).
+![Current Azure hosting and deployment layout](architecture-deployment.svg)
+
+```mermaid
+flowchart TB
+  Browser[Browser] -->|HTTPS| Caddy
+  subgraph Azure[Azure VM - North Central US]
+    Caddy[Caddy: TLS, frontend and collected static assets]
+    App[Gunicorn / Django / DRF]
+    DB[(Internal MySQL 8.4)]
+    Volumes[(Persistent MySQL and certificate volumes)]
+    Agent[Azure VM agent / reviewed release script]
+    Caddy -->|API / admin / health| App
+    App -->|Django ORM| DB
+    DB --> Volumes
+    Caddy --> Volumes
+    Agent -->|Backup, migrate, replace, health-check| App
+  end
+  GitHub[PR or push to main] --> CI[GitHub-hosted CI runners]
+  CI -->|Passing main push only| GHCR[GHCR: exact tested image digest]
+  GHCR --> CD[CD: enabled and latest-main checks]
+  CD -->|OIDC authentication and Azure Run Command| Agent
+  Agent -->|Pre-migration backup upload| Blob[(Private Azure Blob backups)]
+```
+
+Only Caddy publishes HTTP/HTTPS. Django and MySQL stay on the internal Compose network. The image contains the frontend, collected static assets and application code; production does not use developer bind mounts. Gunicorn serves Django with production settings, environment-managed secrets, DEBUG disabled, allowed-host/origin restrictions and secure cookies. MySQL data and Caddy certificates persist across application replacement.
+
+CI runs on GitHub-hosted runners, not the VM. PRs targeting `main` and pushes to `main` run checks. A successful main push publishes the tested image, then CD verifies activation and current-main identity before using short-lived GitHub OIDC credentials and Azure VM Run Command. Operator SSH remains available for maintenance; automated CD does not use repository SSH secrets. The main branch is not assumed to have enforced review protection; CI/deployment gates and team review policy are distinct.
+
+The release script makes a local/off-VM backup before migrations, starts the replacement application and checks health. Image rollback does not reverse migrations. Database restore is a separate explicit operation with downtime and possible loss of data newer than the selected backup. Single-VM hosting is not high availability. See the [runbook](deployment/README.md) for exact commands, identities, health checks, recovery limits, cost/deadline context and evidence links.
+
+### Current source inventory and limits
+
+The following updates supersede the October feature-status claims above. They are source/configuration observations, not additional November 14 browser checks:
+
+| Area | Current implementation / boundary |
+| --- | --- |
+| Guest gameplay | Session-bound `QuizAttempt` and `QuizResponse` records, stored question order/progress, server-side grading and duplicate-response handling. Current awards are 1 for correct and 0 otherwise; results can include completed-attempt averages. The old standalone check action rejects grading without an attempt. |
+| Timing | Attempt deadline fields and late-response handling exist. This is not evidence of the specified browser countdown accuracy or load targets. |
+| Accounts | Django built-in authentication linked to trivia profiles; registration, login/logout and session/CSRF handling. See [accounts](accounts.md). |
+| History/profile | Completed attempts started while signed in are linked to the account; snapshots support history after quiz edits/deletion. Display-name editing is implemented. Guests are not retroactively linked. See [history/profile](history-and-profile.md). |
+| Future work | Separate publication visibility, friends, ghost comparison and complete real-time room/WebSocket flows are not established by this hosting work. |
+
+Source references: `trivia/urls.py`, `views.py`, `attempt_service.py`, `auth_views.py`, `history_views.py` and `models.py` under `src/backend`; `deploy/compose.yml`, `deploy/Caddyfile`, `deploy/release.sh`; `.github/workflows/ci.yml`, `deploy.yml`; `tools/ci/azure_release.py`. Historical verification remains in [the November 7 record](deployment/evidence/2026-11-07.md); current closeout and known evidence gaps are listed in the runbook.

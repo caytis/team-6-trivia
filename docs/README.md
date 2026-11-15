@@ -2,13 +2,19 @@
 
 A trivia website built with Django and MySQL.
 
-The project currently runs locally; there is no active hosted deployment. The frontend supports quiz creation and play through Django REST Framework APIs, with multiple-choice, true/false, and fill-in-the-blank questions.
+**Hosted site:** [Team 6 Trivia](https://t6trivia.northcentralus.cloudapp.azure.com).
+
+The frontend supports quiz creation and play through Django REST Framework APIs, with multiple-choice, true/false, and fill-in-the-blank questions. Guests can browse and play without installing software. Optional accounts provide history and profile pages; see [accounts](accounts.md) and [history/profile](history-and-profile.md). Jordan reported a successful public home/create/play/results/styling walkthrough on [November 14, 2026](deployment/evidence/2026-11-14.md).
 
 See the [illustrated user manual](user-manual/README.md) for numbered startup, browsing, quiz-building, gameplay and results instructions with screenshots. The [teammate walkthrough record](user-manual/teammate-walkthrough.md) is pending independent validation for TRIVIA-13.
 
 ## CI/CD and hosting setup
 
-See the [CI/CD and Azure runbook](deployment/README.md) for automatic main deployment design, GitHub owner setup, production Docker configuration, backups and rollback. Deployment remains disabled until the existing test failures and hosting/account prerequisites are resolved. [Dated verification](deployment/evidence/2026-11-07.md) distinguishes local checks from pending GitHub/Azure evidence. The local-development credentials below must never be used on the public host.
+Pull requests targeting `main` and pushes to `main` run CI. A passing push to `main` publishes the tested image to GHCR and triggers CD when `DEPLOY_ENABLED=true`; deployment also checks that the commit is still the latest `main`. This includes direct pushes and PR merges. PR checks alone do not deploy.
+
+The enabled school deployment uses GitHub OIDC and Azure VM Run Command. The Azure VM runs Caddy for HTTPS/static files, Gunicorn/Django, and internal MySQL 8.4 with persistent volumes. See the [deployment architecture](Architecture%20Diagram%20Guide.md#10-current-hosting-and-deployment-2026-11-15) and [operations runbook](deployment/README.md) for access, migrations, backups, health checks and rollback. The recorded hosting deadline is **December 13, 2026, 07:00 UTC (midnight in Denver)**; VM deallocation does not remove storage or public-IP charges.
+
+The [November 7 record](deployment/evidence/2026-11-07.md) preserves historical failures and setup steps. Current closeout evidence is linked in the runbook. All Docker commands and default credentials below are for **local development**, not the hosted environment.
 
 ## Sprint 2 updates
 
@@ -118,7 +124,7 @@ docker compose up --build
 
 ## 🧪 Running Tests
 
-Backend tests use Django's built-in test runner. It automatically switches to a fast in-memory SQLite database when running tests, so **no Docker or MySQL server is required**.
+Backend tests use Django's built-in test runner. The default local test command selects SQLite, so **no Docker or MySQL server is required**. CI separately runs the suite against SQLite and disposable MySQL 8.4, checks migrations and Terraform, runs Playwright in Chromium/Firefox/WebKit, and smoke-tests the production image. Automated test databases are separate from hosted data.
 
 Browser UI regression tests use **Playwright Test**. See [setup and coverage](sprint2/ui-testing.md) and [recorded results](sprint2/ui-test-results.md). After installing the separate Python harness requirements and setting `UI_TEST_PYTHON` as documented, run `npm ci`, `npx playwright install chromium firefox webkit`, and `npm run test:ui`. Playwright starts the real app on a disposable SQLite database. The **UI cases** sheet of the [test register](sprint-2-test-case-register.xlsx) records these cases separately from historical/boundary results.
 
@@ -144,13 +150,13 @@ python3 tools/sprint2/report.py
 
 ### Full-suite status
 
-See the [TRIVIA-12 interim plan and execution report](sprint2/trivia12-testing-report.md) for the consolidated current results, measured coverage, function/requirement mapping and unresolved dependency work.
+See the [TRIVIA-12 interim plan and execution report](sprint2/trivia12-testing-report.md) for its dated Sprint 2 results, measured coverage and function/requirement mapping. That report retains its original scope; consult CI for the current commit.
 
 ```bash
 .venv/bin/python src/backend/manage.py test trivia --verbosity=2
 ```
 
-The historical suite currently fails to import the removed `UserAnswer` model. This existing incompatibility is tracked as **BUG-S2-001** in the [bug register](sprint2/bugs.csv). Earlier Sprint 1 pass counts describe historical code and do not represent the current full-suite status.
+The earlier `UserAnswer` import/schema incompatibility and subsequent gameplay failures are historical findings; the compatibility models, command and tests have since been updated. Preserve the original [bug register](sprint2/bugs.csv) and [dated follow-up](deployment/evidence/2026-11-07.md), but use the current [CI runs](https://github.com/caytis/team-6-trivia/actions/workflows/ci.yml) for the result of a particular commit. Historical Sprint 1/Sprint 2 counts do not describe the current suite.
 
 If Docker is already running, the equivalent focused command is:
 
@@ -172,13 +178,17 @@ The frontend uses these API actions:
 |---|---|
 | `POST /api/quizzes/build/` | Validate and create a quiz with its questions in one transaction |
 | `GET /api/quizzes/<id>/play/` | Return quiz questions and options without accepted answers |
-| `POST /api/questions/<id>/check/` | Grade a submitted answer and return feedback and awarded points |
+| `POST /api/quiz-attempts/` | Start a session-bound attempt and obtain stored question order/deadline |
+| `POST /api/quiz-responses/` | Submit the current answer for server-side grading and persistence |
+| `POST /api/quiz-attempts/<id>/complete/` | Finalize the attempt and return results/comparison |
+
+The old `/api/questions/<id>/check/` action rejects standalone grading; the browser uses the attempt/response flow. Current scoring awards 1 for a correct answer and 0 for an incorrect or timed-out answer, regardless of the builder's question-point attributes.
 
 The admin panel remains available at http://localhost:8000/admin/ for managing models and question subtypes.
 
 ### Terminal gameplay status
 
-The legacy `play_quiz` management command also imports the removed `UserAnswer` model and is currently blocked by BUG-S2-001. Its quiz-selection boundary cases are recorded as **Blocked**, not passed. Use the browser flow for local gameplay; the command requires schema compatibility work before it can run again.
+The `play_quiz` management command uses the restored compatibility models and shared grading logic. Run it locally with `docker compose exec web python manage.py play_quiz`. Historical blocked boundary cases remain historical evidence; the public-site walkthrough validates the browser flow and does not establish a new CLI walkthrough.
 
 ---
 

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="750" viewBox="0 0 1100 750" role="img" aria-labelledby="title description">
+  <title id="title">Team 6 Trivia — current hosting and release layout</title>
+  <desc id="description">Browser HTTPS reaches Caddy on a single Azure VM, then internal Gunicorn Django and persistent MySQL. GitHub hosted CI publishes a tested digest to GHCR. CD authenticates through OIDC and uses Azure VM Run Command for a backup, migration, replacement and health checks. Backups are uploaded to private Azure Blob storage. Updated November 15, 2026; public guest walkthrough reported November 14.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#37546b"/></marker>
+    <style>
+      text {font-family:Arial,sans-serif;fill:#183247}
+      .heading {font-size:22px;font-weight:bold}
+      .label {font-size:16px;font-weight:bold}
+      .body {font-size:14px}
+      .small {font-size:12px}
+      .box {fill:#edf5fa;stroke:#49718d;stroke-width:1.5;rx:10}
+      .runtime {fill:#edf7ef;stroke:#457453;stroke-width:1.5;rx:10}
+      .line {fill:none;stroke:#37546b;stroke-width:1.7;marker-end:url(#arrow)}
+    </style>
+  </defs>
+  <rect width="1100" height="750" fill="#fff"/>
+  <text x="30" y="37" class="heading">Team 6 Trivia | Azure hosting and release layout</text>
+  <text x="30" y="62" class="body">Documentation: November 15, 2026 · Public guest walkthrough: November 14, user-reported</text>
+  <text x="30" y="86" class="body">https://t6trivia.northcentralus.cloudapp.azure.com</text>
+
+  <rect x="30" y="120" width="230" height="76" class="box"/>
+  <text x="48" y="148" class="label">Visitor browser</text>
+  <text x="48" y="174" class="body">Home / create / play / results</text>
+
+  <rect x="310" y="114" width="755" height="366" rx="14" fill="#f7faf7" stroke="#738b76" stroke-width="2"/>
+  <text x="330" y="140" class="label">Azure VM: team6-trivia-vm | North Central US</text>
+  <text x="330" y="163" class="body">Ubuntu · Standard_B2as_v2 · Docker Compose · single host</text>
+  <rect x="335" y="187" width="202" height="100" class="runtime"/>
+  <text x="351" y="215" class="label">Caddy</text>
+  <text x="351" y="239" class="body">HTTPS + frontend</text>
+  <text x="351" y="261" class="body">Collected static assets</text>
+  <path d="M260 158 H286 V233 H331" class="line"/>
+  <text x="266" y="212" class="small">HTTPS</text>
+
+  <rect x="586" y="187" width="202" height="100" class="runtime"/>
+  <text x="602" y="215" class="label">Gunicorn / Django</text>
+  <text x="602" y="239" class="body">DRF / auth / attempts</text>
+  <text x="602" y="261" class="body">Internal app:8000</text>
+  <path d="M537 235 H582" class="line"/>
+  <text x="550" y="223" class="small">API</text>
+
+  <rect x="835" y="187" width="205" height="100" class="runtime"/>
+  <text x="851" y="215" class="label">MySQL 8.4</text>
+  <text x="851" y="239" class="body">Internal database</text>
+  <text x="851" y="261" class="body">Django ORM access</text>
+  <path d="M788 235 H831" class="line"/>
+
+  <rect x="335" y="328" width="202" height="70" class="runtime"/>
+  <text x="351" y="356" class="label">Certificate volumes</text>
+  <text x="351" y="380" class="body">Persist on replacement</text>
+  <path d="M436 287 V324" class="line"/>
+
+  <rect x="586" y="328" width="202" height="100" class="runtime"/>
+  <text x="602" y="356" class="label">VM agent / release</text>
+  <text x="602" y="380" class="body">Backup → migrate</text>
+  <text x="602" y="403" class="body">Replace → health-check</text>
+  <path d="M687 328 V291" class="line"/>
+
+  <rect x="835" y="328" width="205" height="70" class="runtime"/>
+  <text x="851" y="356" class="label">MySQL data volume</text>
+  <text x="851" y="380" class="body">Persist on replacement</text>
+  <path d="M938 287 V324" class="line"/>
+  <text x="330" y="458" class="small">Only Caddy exposes HTTP/HTTPS; app/database stay internal.</text>
+
+  <rect x="30" y="230" width="230" height="85" class="box"/>
+  <text x="48" y="258" class="label">GitHub-hosted CI</text>
+  <text x="48" y="281" class="body">PR + push to main checks</text>
+  <text x="48" y="302" class="small">Tests / migrations / image smoke</text>
+  <path d="M145 315 V348" class="line"/>
+  <rect x="30" y="352" width="230" height="78" class="box"/>
+  <text x="48" y="380" class="label">GHCR tested digest</text>
+  <text x="48" y="405" class="body">Passing main push only</text>
+  <path d="M145 430 V503" class="line"/>
+
+  <rect x="30" y="507" width="480" height="108" class="box"/>
+  <text x="48" y="536" class="label">Automatic CD</text>
+  <text x="48" y="561" class="body">DEPLOY_ENABLED + latest-main identity checks</text>
+  <text x="48" y="586" class="body">Short-lived OIDC → Azure VM Run Command</text>
+  <path d="M510 556 H565 V420 H582" class="line"/>
+
+  <rect x="811" y="507" width="254" height="108" class="box"/>
+  <text x="829" y="536" class="label">Private Azure Blob storage</text>
+  <text x="829" y="561" class="body">Off-VM logical backups</text>
+  <text x="829" y="586" class="body">Also retained locally on VM</text>
+  <path d="M788 416 H804 V551 H807" class="line"/>
+  <text x="823" y="488" class="small">Pre-migration upload</text>
+
+  <rect x="30" y="644" width="1035" height="79" rx="9" fill="#fff7e7" stroke="#c7ab6b"/>
+  <text x="48" y="669" class="body">Recovery: image rollback preserves schema; database restore is explicit and can lose newer writes.</text>
+  <text x="48" y="691" class="body">Deadline: December 13, 2026 at 07:00 UTC (midnight Denver). Deallocation leaves storage/IP charges.</text>
+  <text x="48" y="712" class="small">Evidence does not establish high availability, performance targets or verification of every optional feature.</text>
+</svg>
