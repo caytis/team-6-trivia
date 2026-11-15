@@ -7,14 +7,32 @@ The school deployment is active at [https://t6trivia.northcentralus.cloudapp.azu
 
 | Item | Recorded setup |
 | --- | --- |
-| Operator / access | Jordan operates the Azure subscription and operator SSH key; repository owner is `caytis`. CD uses a dedicated federated Azure identity, not the operator key. Team review/backup operator handoff still needs to be recorded. |
+| Operator / access | Jordan accepted hosting ownership on November 15, 2026, including operation through the semester deadline and shutdown/cleanup afterward. Jordan operates the Azure subscription and operator SSH key; repository owner is `caytis`. CD uses a dedicated federated Azure identity, not the operator key. |
 | Azure layout | Subscription `b5352350-3f6f-4580-8b5b-c228a662df25`; application resource group `team6-trivia-rg`; VM `team6-trivia-vm`, North Central US, Ubuntu 24.04, Standard_B2as_v2 (2 vCPUs / 8 GiB), approximately 32 GiB OS disk. Terraform state storage is separate. |
-| Persistence / backups | Persistent MySQL and certificate volumes. Pre-migration logical backups on the VM and in private Blob storage `t6triviabackupb5352350`. Restore rehearsals use disposable data; do not replace the live database for acceptance testing. |
+| Persistence / backups | Persistent MySQL and certificate volumes. Pre-migration logical backups on the VM and in private Blob storage `t6triviabackupb5352350`. Jordan's November 15 decision: keep backups during hosting, then delete local and off-VM copies at shutdown; no retention afterward. Restore rehearsals use disposable data; do not replace the live database for acceptance testing. |
 | Budget | The approved setup used student credit, with $99.98 remaining when planned. The earlier estimate was approximately $80–85 for the planned hosting period, including VM/disk/IP/storage. This is a historical estimate, not a current balance or a hard cap; Azure usage must be checked for actual spend. |
 | Alerts / deadline | Recorded $90 quarterly budget alerts notify Jordan's UVU account; alerts do not stop spending. The VM deadline is **2026-12-13 07:00 UTC**, midnight December 13 in Denver. The deadline service checks the date before deallocating. Disk, IP and storage charges can continue after VM deallocation; resource cleanup is a separate operator task. |
 | Recovery limits | Single VM, no high availability. Image rollback preserves the database/schema. Database restore requires explicit approval of data replacement, downtime and compatibility review, and loses writes newer than the selected backup. No measured recovery-time or recovery-point target is claimed. |
 
-These are the recorded hosting decisions, not proof of completed team review or a fresh resource inventory. Do not publish private keys, protected environment files, Docker credentials, database dumps or Terraform state as evidence.
+These are the recorded hosting decisions, including Jordan's ownership and backup-lifetime confirmation, not proof of completed team review or a fresh resource inventory. Do not publish private keys, protected environment files, Docker credentials, database dumps or Terraform state as evidence.
+
+### Semester-end cleanup responsibility
+
+Jordan will shut down the project at the agreed December 13 deadline. Backups
+remain available during hosting and have no retention requirement after shutdown.
+The existing expiry timer only deallocates the VM; it does not delete backups or
+stop all resource charges. No automatic backup deletion was added by this policy
+update.
+
+At shutdown, disable CD (`DEPLOY_ENABLED=false`) and let active deployment work
+finish. Review the Terraform destruction plan and Azure inventory before removing
+the project VM/disks, public IP and backup storage, including any retained backup
+versions or soft-deleted copies under the actual storage configuration. Confirm
+local backup copies are also removed with the project disk. Keep Terraform state
+available until application cleanup is complete, then separately review removal
+of the dedicated state resources. Verify that no billable project resources
+remain. Deleting the data/backups ends recovery; no post-semester recovery is
+promised. This checklist records future operator work, not a completed teardown.
 
 ## What runs where
 
@@ -287,7 +305,7 @@ Never attach `.env`, backup files or Docker credentials to Actions/Jira reports.
 | Image identity | That release used `ghcr.io/caytis/team-6-trivia@sha256:78748a2a0fc23b26770d81ad319452cfe19cc2e69765f323042505a25053d65f`. Read the VM's `/var/lib/trivia/current` for the running release when collecting new evidence. |
 | Rollback | The earlier rollback to `b0862b9c3e4d8273580689f3a5107ea813743880` and forward restoration to `f8d2a0…` passed HTTPS checks; the session evidence is recorded in [PR 21](https://github.com/caytis/team-6-trivia/pull/21). This was an image rollback, not a live database restore. |
 | Persistence, backups and errors | [Historical disposable production-image smoke evidence](evidence/2026-11-07.md) records data surviving app replacement, clean backup/restore and sanitized outage handling. The first VM release also reported off-VM backup upload. Consolidate case/run references in the current test register; the public walkthrough alone does not establish these checks. |
-| Hosting choice / ownership | Recorded above. Confirm team review, current cost/credit and backup retention/access ownership. |
+| Hosting choice / ownership | Jordan confirmed ownership, semester-end shutdown and deletion of all project backups at shutdown on November 15. Confirm team review and current cost/credit; no post-shutdown backup retention is required. |
 | Documentation / register | README, manual and deployment architecture updated in this branch. Dated workbook execution rows and any affected cumulative SRS/design compilation remain to be reconciled. Existing manual screenshots and whole-system SVG/PDF retain their October provenance. |
 | CI/CD rejection evidence | Workflow gates and regression tests cover failure/stale-run rejection; attach controlled live rejection run links if required for TRIVIA-59/60 signoff. Do not infer these from a successful deployment. |
 
