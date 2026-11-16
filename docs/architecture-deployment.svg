@@ -61,7 +61,7 @@
   <text x="851" y="356" class="label">MySQL data volume</text>
   <text x="851" y="380" class="body">Persist on replacement</text>
   <path d="M938 287 V324" class="line"/>
-  <text x="330" y="458" class="small">Only Caddy exposes HTTP/HTTPS; app/database stay internal.</text>
+  <text x="330" y="458" class="small">Caddy publishes HTTP/HTTPS.</text>
 
   <rect x="30" y="230" width="230" height="85" class="box"/>
   <text x="48" y="258" class="label">GitHub-hosted CI</text>
