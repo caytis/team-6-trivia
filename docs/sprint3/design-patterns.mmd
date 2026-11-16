@@ -1,0 +1,52 @@
+classDiagram
+ direction LR
+ class QuizBuilderSerializer {
+   +validate(data)
+ }
+ class QuestionFactory {
+   +create(kind, data)
+ }
+ class Question {
+   +is_correct(answer)
+ }
+ class MultipleChoiceQuestion
+ class TrueFalseQuestion
+ class FillBlankQuestion
+ QuizBuilderSerializer --> QuestionFactory : uses [existing in S2 docs]
+ QuestionFactory ..> MultipleChoiceQuestion : creates
+ QuestionFactory ..> TrueFalseQuestion : creates
+ QuestionFactory ..> FillBlankQuestion : creates
+ Question <|-- MultipleChoiceQuestion
+ Question <|-- TrueFalseQuestion
+ Question <|-- FillBlankQuestion
+ class QuestionViewSet {
+   +check(answer)
+ }
+ QuestionViewSet --> Question : as_subclass().is_correct() [documented]
+ class AnswerEvaluationStrategy {
+   <<interface planned>>
+   +evaluate(question,answer)
+ }
+ class MCAnswerStrategy {
+   <<planned>>
+ }
+ class TFAnswerStrategy {
+   <<planned>>
+ }
+ class TextAnswerStrategy {
+   <<planned>>
+ }
+ AnswerEvaluationStrategy <|.. MCAnswerStrategy
+ AnswerEvaluationStrategy <|.. TFAnswerStrategy
+ AnswerEvaluationStrategy <|.. TextAnswerStrategy
+ class QuizPublicationService {
+   <<planned facade>>
+   +publish(data)
+ }
+ class QuizViewSet
+ class Category
+ class Quiz
+ QuizViewSet ..> QuizPublicationService : planned delegation
+ QuizPublicationService ..> Category : resolve
+ QuizPublicationService ..> Quiz : persist
+ QuizPublicationService ..> QuestionFactory : create questions
