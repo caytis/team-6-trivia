@@ -1,0 +1,67 @@
+{
+  "start": "2026-11-01T14:10:04.729000-07:00",
+  "planned_end": "2026-11-15T00:00:00-07:00",
+  "closed": "2026-11-15T00:01:44.268000-07:00",
+  "initial_scope": 12,
+  "initial_remaining": 12,
+  "close_scope": 24,
+  "close_done": 17,
+  "close_remaining": 7,
+  "ever_member_keys": [
+    "TRIVIA-32",
+    "TRIVIA-33",
+    "TRIVIA-39",
+    "TRIVIA-40",
+    "TRIVIA-41",
+    "TRIVIA-42",
+    "TRIVIA-43",
+    "TRIVIA-44",
+    "TRIVIA-46",
+    "TRIVIA-47",
+    "TRIVIA-48",
+    "TRIVIA-49",
+    "TRIVIA-50",
+    "TRIVIA-51",
+    "TRIVIA-52",
+    "TRIVIA-53",
+    "TRIVIA-54",
+    "TRIVIA-55",
+    "TRIVIA-56",
+    "TRIVIA-57",
+    "TRIVIA-58",
+    "TRIVIA-59",
+    "TRIVIA-60",
+    "TRIVIA-61"
+  ],
+  "post_close_done": [
+    {
+      "issue": "TRIVIA-58",
+      "recorded_done": "2026-11-15T11:18:09.775000-07:00"
+    },
+    {
+      "issue": "TRIVIA-42",
+      "recorded_done": "2026-11-15T12:41:17.710000-07:00"
+    },
+    {
+      "issue": "TRIVIA-50",
+      "recorded_done": "2026-11-15T20:02:38.595000-07:00"
+    },
+    {
+      "issue": "TRIVIA-32",
+      "recorded_done": "2026-11-15T20:16:16.904000-07:00"
+    },
+    {
+      "issue": "TRIVIA-53",
+      "recorded_done": "2026-11-15T20:16:20.524000-07:00"
+    },
+    {
+      "issue": "TRIVIA-55",
+      "recorded_done": "2026-11-15T20:16:24.756000-07:00"
+    },
+    {
+      "issue": "TRIVIA-44",
+      "recorded_done": "2026-11-15T20:16:26.837000-07:00"
+    }
+  ],
+  "exported_issues": 60
+}

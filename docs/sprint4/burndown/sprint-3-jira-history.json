@@ -1,0 +1,4134 @@
+{
+  "extractedAt": "2026-11-30",
+  "timezone": "America/Denver",
+  "cloud": "https://uvu-team-6-trivia.atlassian.net",
+  "boardId": 1,
+  "sprint": {
+    "id": 4,
+    "name": "TRIVIA Sprint 3",
+    "startDate": "2026-11-01T21:10:04.729Z",
+    "endDate": "2026-11-15T07:00:00.000Z",
+    "completeDate": "2026-11-15T07:01:44.268Z"
+  },
+  "query": "project = TRIVIA AND created <= \"2026-11-16\" ORDER BY key ASC",
+  "pageComplete": true,
+  "issues": [
+    {
+      "key": "TRIVIA-1",
+      "summary": "Task 1",
+      "created": "2026-10-08T19:21:48.071-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 2,
+              "name": "SCRUM Sprint 0",
+              "state": "closed",
+              "boardId": 1,
+              "startDate": "2026-10-09T01:21:50.279Z",
+              "endDate": "2026-10-23T01:21:50.279Z",
+              "completeDate": "2026-10-25T13:49:32.808Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 3,
+      "history": [
+        {
+          "created": "2026-10-08T19:21:48.677-0600",
+          "id": "10001",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10000",
+              "toString": "To Do"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-08T19:21:50.422-0600",
+          "id": "10008",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "2",
+              "toString": "SCRUM Sprint 0"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-12T21:16:00.181-0600",
+          "id": "10031",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-2",
+      "summary": "Task 2",
+      "created": "2026-10-08T19:21:48.844-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 2,
+              "name": "SCRUM Sprint 0",
+              "state": "closed",
+              "boardId": 1,
+              "startDate": "2026-10-09T01:21:50.279Z",
+              "endDate": "2026-10-23T01:21:50.279Z",
+              "completeDate": "2026-10-25T13:49:32.808Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 3,
+      "history": [
+        {
+          "created": "2026-10-08T19:21:49.164-0600",
+          "id": "10003",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-08T19:21:50.547-0600",
+          "id": "10009",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "2",
+              "toString": "SCRUM Sprint 0"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-12T21:16:04.623-0600",
+          "id": "10032",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-3",
+      "summary": "Task 3",
+      "created": "2026-10-08T19:21:49.336-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 2,
+              "name": "SCRUM Sprint 0",
+              "state": "closed",
+              "boardId": 1,
+              "startDate": "2026-10-09T01:21:50.279Z",
+              "endDate": "2026-10-23T01:21:50.279Z",
+              "completeDate": "2026-10-25T13:49:32.808Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 3,
+      "history": [
+        {
+          "created": "2026-10-08T19:21:49.613-0600",
+          "id": "10005",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-12T21:16:08.159-0600",
+          "id": "10033",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-12T21:16:13.619-0600",
+          "id": "10034",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "2",
+              "toString": "SCRUM Sprint 0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-5",
+      "summary": "Record Sprint 2 leadership and instructor corrections in the backlog",
+      "created": "2026-10-12T21:09:50.293-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 2
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 8,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:19.299-0600",
+          "id": "10036",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:04.394-0600",
+          "id": "10175",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-20T17:30:39.404-0600",
+          "id": "10252",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T17:07:55.439-0600",
+          "id": "10292",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-6",
+      "summary": "Refactor selected existing code and document preserved behavior",
+      "created": "2026-10-12T21:10:09.073-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 11,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:19.565-0600",
+          "id": "10038",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:16.208-0600",
+          "id": "10183",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T05:47:31.128-0600",
+          "id": "10278",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T05:53:05.135-0600",
+          "id": "10283",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-7",
+      "summary": "Consolidate test cases into a spreadsheet with test type and stage",
+      "created": "2026-10-12T21:10:10.860-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 10,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:19.741-0600",
+          "id": "10040",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:06.311-0600",
+          "id": "10176",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-20T17:48:13.179-0600",
+          "id": "10253",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T17:08:00.315-0600",
+          "id": "10293",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-8",
+      "summary": "Add equivalence partitioning tests for applicable inputs",
+      "created": "2026-10-12T21:10:12.409-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 7,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:19.919-0600",
+          "id": "10042",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:31.178-0600",
+          "id": "10193",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T22:57:17.315-0600",
+          "id": "10300",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-9",
+      "summary": "Add boundary value tests for implemented ranges",
+      "created": "2026-10-12T21:10:14.057-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 8,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:20.096-0600",
+          "id": "10045",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:32.596-0600",
+          "id": "10194",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T05:47:32.845-0600",
+          "id": "10279",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T05:53:13.421-0600",
+          "id": "10284",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-10",
+      "summary": "Add state transition tests where the quiz flow supports them",
+      "created": "2026-10-12T21:10:15.758-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 7,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:20.273-0600",
+          "id": "10047",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:34.096-0600",
+          "id": "10195",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T15:01:12.676-0600",
+          "id": "10291",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-11",
+      "summary": "Track defects in refactored and non-refactored code by sprint",
+      "created": "2026-10-12T21:10:17.343-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 8,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:20.438-0600",
+          "id": "10049",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:07.712-0600",
+          "id": "10177",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T05:47:12.953-0600",
+          "id": "10275",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T05:52:57.803-0600",
+          "id": "10280",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-12",
+      "summary": "Complete and report Sprint 2 unit and integration testing",
+      "created": "2026-10-12T21:10:19.073-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 16,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:20.670-0600",
+          "id": "10051",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:35.478-0600",
+          "id": "10196",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T13:12:20.810-0600",
+          "id": "10285",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T17:08:07.123-0600",
+          "id": "10294",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-13",
+      "summary": "Begin a screenshot-based user manual and link it from the README",
+      "created": "2026-10-12T21:10:20.583-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 9,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:20.842-0600",
+          "id": "10053",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:38.199-0600",
+          "id": "10198",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T13:42:06.552-0600",
+          "id": "10286",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T17:08:12.895-0600",
+          "id": "10295",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-14",
+      "summary": "Prepare a cumulative Milestone 2 submission with correction evidence",
+      "created": "2026-10-12T21:10:22.273-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 7,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:21.006-0600",
+          "id": "10054",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:42.271-0600",
+          "id": "10201",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-21T17:41:18.256-0600",
+          "id": "10272",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-15",
+      "summary": "Apply consistent section numbering and update the table of contents",
+      "created": "2026-10-12T21:10:23.938-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 2
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 7,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:19.299-0600",
+          "id": "10035",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:40.931-0600",
+          "id": "10200",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T17:16:40.290-0600",
+          "id": "10296",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-16",
+      "summary": "Specify functional requirement inputs and observable behavior",
+      "created": "2026-10-12T21:10:25.560-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 8,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:19.571-0600",
+          "id": "10039",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:24:59.637-0600",
+          "id": "10172",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-21T17:40:37.132-0600",
+          "id": "10270",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-17",
+      "summary": "Split compound SRS requirements into independently testable statements",
+      "created": "2026-10-12T21:10:27.038-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 2
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 7,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:19.741-0600",
+          "id": "10041",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:01.358-0600",
+          "id": "10173",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-21T17:40:47.182-0600",
+          "id": "10271",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-18",
+      "summary": "Redefine ambiguous non-functional requirements with measurable test conditions",
+      "created": "2026-10-12T21:10:28.514-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 6,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:19.922-0600",
+          "id": "10043",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:02.923-0600",
+          "id": "10174",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T06:53:43.189-0600",
+          "id": "10288",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-19",
+      "summary": "Decompose oversized project classes and align the class diagram with code",
+      "created": "2026-10-12T21:10:30.160-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 8
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 9,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:20.091-0600",
+          "id": "10044",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:09.272-0600",
+          "id": "10178",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "8"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T05:47:18.988-0600",
+          "id": "10276",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T05:53:00.216-0600",
+          "id": "10281",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-20",
+      "summary": "Show how architecture decisions achieve non-functional requirements",
+      "created": "2026-10-12T21:10:31.689-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 6,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:20.267-0600",
+          "id": "10046",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:11.953-0600",
+          "id": "10180",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T15:01:10.232-0600",
+          "id": "10290",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-21",
+      "summary": "Incorporate future architecture considerations into the main diagram",
+      "created": "2026-10-12T21:10:33.177-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 2
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 6,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:20.434-0600",
+          "id": "10048",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:13.333-0600",
+          "id": "10181",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-20T17:55:15.413-0600",
+          "id": "10254",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-22",
+      "summary": "Demonstrate at least one design pattern in Sprint 2 and plan three overall",
+      "created": "2026-10-12T21:10:34.711-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 6,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:20.666-0600",
+          "id": "10050",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:10.630-0600",
+          "id": "10179",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T05:47:26.620-0600",
+          "id": "10277",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-24T05:53:02.277-0600",
+          "id": "10282",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-23",
+      "summary": "Add and execute an early architecture prototype test strategy",
+      "created": "2026-10-12T21:10:36.250-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 5,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:20.839-0600",
+          "id": "10052",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:14.880-0600",
+          "id": "10182",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-20T19:01:08.467-0600",
+          "id": "10255",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-24",
+      "summary": "Present QA metrics in compact tables and charts with single spacing",
+      "created": "2026-10-12T21:10:38.054-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 2
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 5,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:21.007-0600",
+          "id": "10055",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:36.815-0600",
+          "id": "10197",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T22:57:13.398-0600",
+          "id": "10299",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-25",
+      "summary": "Remove sprint-specific user stories from the project description",
+      "created": "2026-10-12T21:10:39.656-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 1
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 5,
+      "history": [
+        {
+          "created": "2026-10-12T21:24:19.298-0600",
+          "id": "10037",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:39.596-0600",
+          "id": "10199",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "1"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T06:53:21.701-0600",
+          "id": "10287",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-26",
+      "summary": "Sprint 1 Feedback Fixes",
+      "created": "2026-10-12T22:15:37.143-0600",
+      "currentStatus": "To Do",
+      "currentFields": {
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 1,
+      "history": [
+        {
+          "created": "2026-10-14T18:30:54.071-0600",
+          "id": "10058",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-28",
+      "summary": "Restore a compatible Django model, migration, admin, CLI, and test baseline",
+      "created": "2026-10-17T20:11:21.846-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 8
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 12,
+      "history": [
+        {
+          "created": "2026-10-17T20:11:22.932-0600",
+          "id": "10081",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:24:57.916-0600",
+          "id": "10171",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "8"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T22:56:55.506-0600",
+          "id": "10297",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-29",
+      "summary": "Build the shared Django web UI shell and reusable quiz form components",
+      "created": "2026-10-17T20:11:24.334-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 10,
+      "history": [
+        {
+          "created": "2026-10-17T20:11:25.120-0600",
+          "id": "10083",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:17.794-0600",
+          "id": "10184",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-20T10:19:34.351-0600",
+          "id": "10247",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-30",
+      "summary": "Implement anonymous quiz-attempt state and reliable answer persistence",
+      "created": "2026-10-17T20:11:26.618-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 8
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 12,
+      "history": [
+        {
+          "created": "2026-10-17T20:11:27.492-0600",
+          "id": "10085",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:19.331-0600",
+          "id": "10185",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "8"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T22:57:08.362-0600",
+          "id": "10298",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-31",
+      "summary": "Create quizzes with multiple-choice and free-response questions through a web UI",
+      "created": "2026-10-17T20:11:28.873-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 13
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 11,
+      "history": [
+        {
+          "created": "2026-10-17T20:11:29.611-0600",
+          "id": "10087",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:20.778-0600",
+          "id": "10186",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "13"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-21T17:55:11.641-0600",
+          "id": "10273",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-32",
+      "summary": "Assign quiz categories and browse published quizzes by category",
+      "created": "2026-10-17T20:11:31.010-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 16,
+      "history": [
+        {
+          "created": "2026-10-17T20:11:31.737-0600",
+          "id": "10089",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:22.232-0600",
+          "id": "10187",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-19T18:03:15.508-0600",
+          "id": "10221",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "3",
+              "fromString": "TRIVIA Sprint 2",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-28T18:08:53.118-0600",
+          "id": "10309",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "4",
+              "fromString": "TRIVIA Sprint 3",
+              "to": "",
+              "toString": ""
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:54:51.951-0700",
+          "id": "10438",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-15T20:16:16.904-0700",
+          "id": "10552",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-33",
+      "summary": "Publish quizzes to a public listing and provide shareable quiz links",
+      "created": "2026-10-17T20:11:33.991-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 20,
+      "history": [
+        {
+          "created": "2026-10-17T20:11:34.849-0600",
+          "id": "10091",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:23.731-0600",
+          "id": "10188",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-21T17:55:41.453-0600",
+          "id": "10274",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "3",
+              "fromString": "TRIVIA Sprint 2",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-28T18:08:56.120-0600",
+          "id": "10311",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "4",
+              "fromString": "TRIVIA Sprint 3",
+              "to": "",
+              "toString": ""
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:54:52.202-0700",
+          "id": "10439",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-13T15:02:37.594-0700",
+          "id": "10541",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-34",
+      "summary": "Play a published quiz as a guest through the browser",
+      "created": "2026-10-17T20:11:36.068-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 8,
+      "history": [
+        {
+          "created": "2026-10-17T20:11:36.894-0600",
+          "id": "10093",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:25.339-0600",
+          "id": "10189",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-20T10:39:16.932-0600",
+          "id": "10249",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-35",
+      "summary": "Show immediate correct-answer feedback after each guest submission",
+      "created": "2026-10-17T20:11:38.238-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 7,
+      "history": [
+        {
+          "created": "2026-10-17T20:11:38.999-0600",
+          "id": "10095",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:26.748-0600",
+          "id": "10190",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-20T10:39:17.452-0600",
+          "id": "10250",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-36",
+      "summary": "Display the final quiz score and a per-question answer summary",
+      "created": "2026-10-17T20:11:40.556-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 7,
+      "history": [
+        {
+          "created": "2026-10-17T20:11:41.474-0600",
+          "id": "10097",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:28.180-0600",
+          "id": "10191",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-20T10:39:17.783-0600",
+          "id": "10251",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-37",
+      "summary": "Add a countdown timer and question progress bar to browser gameplay",
+      "created": "2026-10-17T20:11:43.145-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 8
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 3,
+              "name": "TRIVIA Sprint 2",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-10-13T04:12:56.866Z",
+              "endDate": "2026-10-25T06:00:00.000Z",
+              "completeDate": "2026-10-25T06:01:59.788Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 7,
+      "history": [
+        {
+          "created": "2026-10-17T20:11:43.830-0600",
+          "id": "10099",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "3",
+              "toString": "TRIVIA Sprint 2"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-17T20:25:29.609-0600",
+          "id": "10192",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "8"
+            }
+          ]
+        },
+        {
+          "created": "2026-10-25T12:21:55.270-0600",
+          "id": "10289",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-38",
+      "summary": "Sprint 3 candidates for quiz publishing and saved player results",
+      "created": "2026-10-28T18:07:12.738-0600",
+      "currentStatus": "To Do",
+      "totalChangelogEntries": 0,
+      "history": []
+    },
+    {
+      "key": "TRIVIA-39",
+      "summary": "Create accounts and sign in securely through the web UI",
+      "created": "2026-10-28T18:07:51.252-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 8
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 9,
+      "history": [
+        {
+          "created": "2026-11-02T17:51:43.367-0700",
+          "id": "10426",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "8"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:54:52.389-0700",
+          "id": "10440",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-14T16:25:44.646-0700",
+          "id": "10546",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-40",
+      "summary": "Save completed quiz results to the signed-in player's account",
+      "created": "2026-10-28T18:07:53.016-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 8
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 11,
+      "history": [
+        {
+          "created": "2026-11-02T17:53:18.099-0700",
+          "id": "10433",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "8"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:54:52.551-0700",
+          "id": "10441",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-14T01:56:42.117-0700",
+          "id": "10544",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-41",
+      "summary": "View personal quiz history and saved answer summaries",
+      "created": "2026-10-28T18:07:54.793-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 8,
+      "history": [
+        {
+          "created": "2026-11-02T17:53:19.594-0700",
+          "id": "10434",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:59:28.683-0700",
+          "id": "10448",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-14T16:25:47.285-0700",
+          "id": "10547",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-42",
+      "summary": "Compare a completed quiz score with the quiz's average score",
+      "created": "2026-10-28T18:07:56.662-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 7,
+      "history": [
+        {
+          "created": "2026-11-02T17:53:20.837-0700",
+          "id": "10435",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:59:29.000-0700",
+          "id": "10449",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-15T12:41:17.710-0700",
+          "id": "10550",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-43",
+      "summary": "View a per-quiz leaderboard based on each player's best score",
+      "created": "2026-10-28T18:07:58.340-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 6,
+      "history": [
+        {
+          "created": "2026-11-02T17:53:23.548-0700",
+          "id": "10437",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:59:29.417-0700",
+          "id": "10451",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-14T01:56:29.937-0700",
+          "id": "10542",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-44",
+      "summary": "Verify the selected Sprint 3 workflows with integrated system tests and submission evidence",
+      "created": "2026-10-28T18:08:00.238-0600",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 8
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 12,
+      "history": [
+        {
+          "created": "2026-11-02T17:53:22.180-0700",
+          "id": "10436",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "8"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:59:29.234-0700",
+          "id": "10450",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-15T20:16:26.837-0700",
+          "id": "10555",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-45",
+      "summary": "Address professor feedback from Sprint 2",
+      "created": "2026-11-01T13:22:27.514-0700",
+      "currentStatus": "To Do",
+      "totalChangelogEntries": 0,
+      "history": []
+    },
+    {
+      "key": "TRIVIA-46",
+      "summary": "Include the missing Sprint 2 contribution form in the cumulative submission",
+      "created": "2026-11-01T13:29:28.627-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 1
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 6,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:22.600-0700",
+          "id": "10361",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T18:00:34.126-0700",
+          "id": "10474",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "1"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-13T14:40:02.799-0700",
+          "id": "10539",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-47",
+      "summary": "Balance backlog responsibilities and include consistent Jira evidence in the submission",
+      "created": "2026-11-01T13:29:30.383-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 1
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 6,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:21.111-0700",
+          "id": "10360",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:50:26.472-0700",
+          "id": "10418",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "1"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-12T18:46:32.245-0700",
+          "id": "10534",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-48",
+      "summary": "Order SRS requirement identifiers consistently and place IDs before requirement text",
+      "created": "2026-11-01T13:29:31.916-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 1
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 7,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:19.780-0700",
+          "id": "10359",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:50:38.697-0700",
+          "id": "10419",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "1"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-13T14:02:09.284-0700",
+          "id": "10535",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-49",
+      "summary": "Consolidate browser support into one testable compatibility requirement",
+      "created": "2026-11-01T13:29:33.481-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 1
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 9,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:18.456-0700",
+          "id": "10358",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:50:43.023-0700",
+          "id": "10420",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "1"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-13T14:15:22.444-0700",
+          "id": "10536",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-50",
+      "summary": "Rewrite SRS-Q-006 with observable and testable usability criteria",
+      "created": "2026-11-01T13:29:35.008-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 1
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 9,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:17.192-0700",
+          "id": "10357",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T17:50:49.992-0700",
+          "id": "10421",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "1"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-15T20:02:38.595-0700",
+          "id": "10551",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-51",
+      "summary": "Prepare a screen-visible demonstration that shows the Sprint 2 feedback corrections",
+      "created": "2026-11-01T13:29:36.547-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 16,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:15.933-0700",
+          "id": "10356",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T18:00:35.643-0700",
+          "id": "10475",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-13T14:40:43.169-0700",
+          "id": "10540",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-52",
+      "summary": "Trace nonfunctional requirements to architectural decisions and update the main diagram",
+      "created": "2026-11-01T13:29:38.233-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 10,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:14.525-0700",
+          "id": "10355",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T18:00:25.471-0700",
+          "id": "10468",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-14T01:56:47.377-0700",
+          "id": "10545",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-53",
+      "summary": "Document three distinct design patterns and show their roles in the class diagram",
+      "created": "2026-11-01T13:29:40.181-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 8,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:13.276-0700",
+          "id": "10354",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T18:00:27.056-0700",
+          "id": "10469",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-15T20:16:20.524-0700",
+          "id": "10553",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-54",
+      "summary": "Define and document reproducible nonfunctional testing strategies",
+      "created": "2026-11-01T13:29:41.752-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 10,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:11.857-0700",
+          "id": "10353",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T18:00:31.423-0700",
+          "id": "10472",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "5"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-14T01:56:38.098-0700",
+          "id": "10543",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-55",
+      "summary": "Add explicit test design techniques and rationale to the New Test Cases entries",
+      "created": "2026-11-01T13:29:43.350-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 8,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:10.571-0700",
+          "id": "10352",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T18:00:30.197-0700",
+          "id": "10471",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-15T20:16:24.756-0700",
+          "id": "10554",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-56",
+      "summary": "Standardize all test case tables and reconcile them with the test-case register",
+      "created": "2026-11-01T13:29:45.106-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 8,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:09.210-0700",
+          "id": "10351",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T18:00:28.872-0700",
+          "id": "10470",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-13T14:25:33.497-0700",
+          "id": "10537",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-57",
+      "summary": "Compare QA metrics across sprints and analyze their relationship to defects",
+      "created": "2026-11-01T13:29:46.999-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 3
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 7,
+      "history": [
+        {
+          "created": "2026-11-01T13:57:07.880-0700",
+          "id": "10350",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-02T18:00:32.888-0700",
+          "id": "10473",
+          "items": [
+            {
+              "field": "Story point estimate",
+              "fieldId": "customfield_10016",
+              "toString": "3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-13T14:36:40.967-0700",
+          "id": "10538",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-58",
+      "summary": "Host the trivia application at a persistent public HTTPS address",
+      "created": "2026-11-02T17:51:34.884-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 8
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 6,
+      "history": [
+        {
+          "created": "2026-11-02T17:59:29.605-0700",
+          "id": "10452",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-09T16:59:59.103-0700",
+          "id": "10533",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10001",
+              "toString": "In Progress"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-15T11:18:09.775-0700",
+          "id": "10549",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10001",
+              "fromString": "In Progress",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-59",
+      "summary": "Run automated build and test checks for pull requests and main",
+      "created": "2026-11-02T17:51:37.065-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 5,
+      "history": [
+        {
+          "created": "2026-11-02T17:59:29.778-0700",
+          "id": "10453",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-07T21:50:42.540-0700",
+          "id": "10530",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-60",
+      "summary": "Deploy passing main builds through a gated release pipeline",
+      "created": "2026-11-02T17:51:39.049-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 6,
+      "history": [
+        {
+          "created": "2026-11-02T17:59:29.969-0700",
+          "id": "10454",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-07T21:50:48.510-0700",
+          "id": "10531",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-61",
+      "summary": "View and edit a signed-in user's basic profile",
+      "created": "2026-11-02T17:51:41.113-0700",
+      "currentStatus": "Done",
+      "currentFields": {
+        "Story point estimate": {
+          "id": "customfield_10016",
+          "value": 5
+        },
+        "Sprint": {
+          "id": "customfield_10020",
+          "value": [
+            {
+              "id": 4,
+              "name": "TRIVIA Sprint 3",
+              "state": "closed",
+              "boardId": 1,
+              "goal": "",
+              "startDate": "2026-11-01T21:10:04.729Z",
+              "endDate": "2026-11-15T07:00:00.000Z",
+              "completeDate": "2026-11-15T07:01:44.268Z"
+            }
+          ]
+        }
+      },
+      "totalChangelogEntries": 5,
+      "history": [
+        {
+          "created": "2026-11-02T17:59:30.162-0700",
+          "id": "10455",
+          "items": [
+            {
+              "field": "Sprint",
+              "fieldId": "customfield_10020",
+              "from": "",
+              "fromString": "",
+              "to": "4",
+              "toString": "TRIVIA Sprint 3"
+            }
+          ]
+        },
+        {
+          "created": "2026-11-14T16:25:49.496-0700",
+          "id": "10548",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "TRIVIA-62",
+      "summary": "Bug: quiz results ignore wrong-answer deductions and disagree with saved score",
+      "created": "2026-11-07T13:14:28.149-0700",
+      "currentStatus": "Done",
+      "totalChangelogEntries": 1,
+      "history": [
+        {
+          "created": "2026-11-07T21:50:57.816-0700",
+          "id": "10532",
+          "items": [
+            {
+              "field": "status",
+              "fieldId": "status",
+              "from": "10000",
+              "fromString": "To Do",
+              "to": "10003",
+              "toString": "Done"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
