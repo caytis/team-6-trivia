@@ -29,6 +29,8 @@ Create trivia quizzes, share them, and play in your browser. Quizzes support mul
 
 The hosted environment uses HTTPS with Caddy, Gunicorn/Django and internal MySQL 8.4. See the [deployment runbook](docs/deployment/README.md). Hosting is recorded as scheduled through December 13, 2026 at 07:00 UTC (midnight in Denver); availability after that date is not promised. Browser-engine test coverage and dated verification records are described in the [testing guide](docs/sprint2/ui-testing.md); this does not certify every installed browser or mobile device.
 
+On November 30, 2026, the documented Docker route was checked from an extracted source archive with a fresh MySQL volume: first launch, the three-question example, accounts/history/profile and restart persistence passed. Hosted guest play also passed. See the [dated verification record](docs/user-manual/sprint4-readme-validation.md) for the exact revision, scope and remaining independent teammate check.
+
 ## Start a local copy with Docker
 
 ### 1 Get the source and start Docker
@@ -92,6 +94,8 @@ docker compose logs --tail 60 web db
 ## Optional manual Python and MySQL setup
 
 Use Docker above if you do not already have a local MySQL server and the native tools needed to install mysqlclient. This alternative does not run against the Compose database, because that database does not expose port 3306 to the host by default.
+
+The Docker route is the freshly verified startup route for this revision. The optional commands below have been checked against the source configuration but have not received a separate clean Windows Python/MySQL walkthrough.
 
 The following commands use **Windows PowerShell**, from the repository root. Install Python 3.12 and MySQL 8.4 locally, start the MySQL service, and make `py` and `mysql` available in your terminal. On macOS/Linux, substitute `python3.12 -m venv .venv`, `.venv/bin/python` and the shell-specific environment syntax.
 

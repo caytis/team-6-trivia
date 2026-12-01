@@ -8,7 +8,7 @@ Use the [root README user manual](../../README.md) for the running environment, 
 
 Open [Team 6 Trivia](https://t6trivia.northcentralus.cloudapp.azure.com) in your browser. You do not need Docker or a local server. Choose **Browse** or **Create** and continue with section 2. Guests can create and play quizzes; accounts are optional for the signed-in features described at the end of this guide.
 
-Jordan reported that public access, home, creation, play, results and styling worked on [November 14, 2026](../deployment/evidence/2026-11-14.md). This dated report is separate from the pending Sprint 4 README validation. Hosting is scheduled through December 13, 2026, 07:00 UTC (midnight in Denver).
+Jordan reported that public access, home, creation, play, results and styling worked on [November 14, 2026](../deployment/evidence/2026-11-14.md). A separate [November 30 agent walkthrough](sprint4-readme-validation.md) verified hosted guest search/play/results/replay and a fresh local Docker/MySQL launch; independent teammate sign-off remains pending. Hosting is scheduled through December 13, 2026, 07:00 UTC (midnight in Denver).
 
 For hosted-site problems, retry and report the page/action and error to the team. Operators use the [deployment runbook](../deployment/README.md); visitors do not need to run terminal commands. Do not use the development admin credentials on the public site.
 
