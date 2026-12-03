@@ -1,0 +1,14 @@
+azurerm_role_assignment.backup_writer: Destruction complete after 3s
+azurerm_storage_container.backups: Destruction complete after 1s
+azurerm_storage_account.backups: Destruction complete after 2s
+azurerm_network_security_rule.web: Destruction complete after 11s
+azurerm_network_security_rule.ssh: Destruction complete after 22s
+azurerm_linux_virtual_machine.app: Destruction complete after 32s
+azurerm_network_interface_security_group_association.app: Destruction complete after 3s
+azurerm_network_security_group.app: Destruction complete after 11s
+azurerm_network_interface.app: Destruction complete after 12s
+azurerm_subnet.app: Destruction complete after 11s
+azurerm_public_ip.app: Destruction complete after 12s
+azurerm_virtual_network.app: Destruction complete after 11s
+azurerm_resource_group.app: Destruction complete after 21s
+Apply complete! Resources: 0 added, 0 changed, 13 destroyed.

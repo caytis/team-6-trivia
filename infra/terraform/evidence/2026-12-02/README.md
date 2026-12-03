@@ -80,24 +80,23 @@ above because the narrow portal view truncates some labels.
 
 ![Hosted application homepage](application.jpg)
 
-## Remaining deployment evidence boundary
+## Fresh Azure deployment and cleanup
 
-This review verified a fresh public source clone, a local production image, mocked
-Terraform plans, and a real no-change plan against the existing deployment. It did
-not apply infrastructure to a new empty Azure environment. A real isolated apply,
-cloud-init check, and first release would provide the strongest reviewer-deployment
-proof and a new Terraform apply screenshot.
+The [isolated deployment results](isolated-deployment-results.md) now record the
+approved real apply, cloud-init, public-source application build, HTTPS health,
+cloud persistence, managed-identity backup, quiz API/browser walkthrough, and complete
+Terraform teardown. The test resource group and matching billable resources were
+verified absent after cleanup. The original site remained healthy.
+
+The [original proposal](isolated-deployment-proposal.md) and its action summary preserve
+the planned scope. It was approved and executed; it is not a pending action.
 
 Docker manifest inspection with an empty credential configuration (including its
-bearer-token exchange) was denied: [check method](registry-access.txt),
-[raw result](registry-anonymous-manifest.txt). Repository visibility alone does not
-change package visibility. A reviewer needs authorized package pull access or a
-verified alternative image distribution path. No registry token or production
-configuration is included in this evidence.
+bearer-token exchange) was denied: [method](registry-access.txt),
+[raw result](registry-anonymous-manifest.txt). The verified public-source first-install
+route avoids that package dependency for an independent reviewer. Normal automated
+release/rollback still uses the configured GHCR access and immutable image digests.
 
-State, saved plans, raw private planning output, credentials, and database backups
-are deliberately excluded. These screenshots and text results are durable repository
-files; they do not depend on short-lived Actions artifacts.
-
-The [isolated deployment proposal](isolated-deployment-proposal.md) records the prepared
-13-resource plan and its cost/cleanup scope. It remains pending approval and apply.
+State, saved plans, private planning output, credentials, and database backups are
+excluded. The screenshots/text results are durable repository files independent of
+short-lived Actions artifacts. Text output has trailing whitespace normalized.

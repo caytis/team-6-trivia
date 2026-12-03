@@ -1,6 +1,8 @@
 # Isolated Azure deployment proposal
 
-Status: planned, not applied. No new resources have been created by this plan.
+Status: approved and executed, then fully cleaned up. See the
+[actual deployment and cleanup results](isolated-deployment-results.md).
+The following records the original plan scope.
 
 - Subscription: the existing UVU trivia project subscription.
 - Region: North Central US.
@@ -21,8 +23,8 @@ The normal reviewer instructions above use a separate remote state bootstrap.
 
 The proposed test would check Terraform apply, cloud-init, configured identities,
 and an isolated first application release, then clean up only its test resources.
-A two-hour window and a $2 spending ceiling have been proposed for user approval.
-Do not apply before approval. The first-release image access must be resolved without
+The user approved a two-hour window and a $2 spending ceiling before apply.
+Do not reuse this historical saved plan; create and review a new plan for any future test. The first-release image access must be resolved without
 copying production credentials into public evidence.
 
 Microsoft retail rates checked December 2, 2026: Linux B2as v2 is $0.0752/hour,

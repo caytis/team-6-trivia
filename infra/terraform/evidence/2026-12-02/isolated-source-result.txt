@@ -1,0 +1,57 @@
+Enable succeeded:
+[stdout]
+status: done
+Public-source image build: passed
+HTTPS, API, static files, database health and commit: passed
+Cloud persistence through app replacement: passed
+Database backup stored locally and off-VM; never upload database backups to Actions artifacts.
+Managed-identity upload to private backup container: passed
+app-1  | [2026-12-03 05:11:44 +0000] [1] [INFO] Starting gunicorn 26.2.0
+app-1  | [2026-12-03 05:11:44 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+app-1  | [2026-12-03 05:11:44 +0000] [1] [INFO] Using worker: sync
+app-1  | [2026-12-03 05:11:44 +0000] [7] [INFO] Booting worker with pid: 7
+app-1  | [2026-12-03 05:11:44 +0000] [8] [INFO] Booting worker with pid: 8
+ISOLATED_SOURCE_DEPLOYMENT_OK
+
+[stderr]
+ Container trivia-production-db-1 Running
+ Container trivia-production-db-1 Waiting
+ Container trivia-production-db-1 Healthy
+ Container trivia-production-app-run-88a0cc78c51d Creating
+ Container trivia-production-app-run-88a0cc78c51d Created
+ Container trivia-production-db-1 Running
+ Volume trivia-production_caddy_config Creating
+ Volume trivia-production_caddy_data Creating
+ Container trivia-production-app-1 Creating
+ Volume trivia-production_caddy_data Created
+ Volume trivia-production_caddy_config Created
+ Container trivia-production-app-1 Created
+ Container trivia-production-caddy-1 Creating
+ Container trivia-production-caddy-1 Created
+ Container trivia-production-db-1 Waiting
+ Container trivia-production-db-1 Healthy
+ Container trivia-production-app-1 Starting
+ Container trivia-production-app-1 Started
+ Container trivia-production-app-1 Waiting
+ Container trivia-production-app-1 Healthy
+ Container trivia-production-caddy-1 Starting
+ Container trivia-production-caddy-1 Started
+ Container trivia-production-db-1 Waiting
+ Container trivia-production-app-1 Waiting
+ Container trivia-production-caddy-1 Waiting
+ Container trivia-production-app-1 Healthy
+ Container trivia-production-db-1 Healthy
+ Container trivia-production-caddy-1 Healthy
+curl: (35) OpenSSL/3.0.13: error:0A000438:SSL routines::tlsv1 alert internal error
+ Container trivia-production-db-1 Running
+ Container trivia-production-app-1 Recreate
+ Container trivia-production-app-1 Recreated
+ Container trivia-production-db-1 Waiting
+ Container trivia-production-db-1 Healthy
+ Container trivia-production-app-1 Starting
+ Container trivia-production-app-1 Started
+ Container trivia-production-app-1 Waiting
+ Container trivia-production-db-1 Waiting
+ Container trivia-production-db-1 Healthy
+ Container trivia-production-app-1 Healthy
+Alive[################################################################]  100.0000%Finished[#############################################################]  100.0000%

@@ -395,6 +395,58 @@ commit/date/results. The original package currently denies anonymous manifest ac
 resolve authorized pull access before attempting this path. Making the source public
 alone does not remove that prerequisite.
 
+### Reviewer source-build first installation (no private image access)
+
+For a **new empty reviewer VM**, the application can instead be built from public
+source. This path was verified in the isolated Azure test. It requires no original
+team GHCR token and does not change the original repository's deployment variables.
+The source build was verified on `Standard_B2as_v2` with 8 GiB RAM; the example
+`Standard_B1ms` size has not been verified for this build. After Terraform provisioning
+and cloud-init completion, enter an operator root shell
+with `sudo -i`, then run the following. Use the recorded application commit or another
+reviewed/tested commit. Do not run this first-install path on an existing application
+VM or database; normal upgrades use the release/backup procedures above.
+
+```bash
+set -euo pipefail
+test -f /var/lib/trivia/bootstrap-complete
+test ! -e /var/lib/trivia/current
+if docker volume inspect trivia-production_mysql_data >/dev/null 2>&1; then
+  echo 'Existing application data found; use the release/recovery runbook.' >&2
+  exit 2
+fi
+review_commit=5d0e00381d1604b4fa5be033eba456f9607ebf5e
+review_source="$(mktemp -d /var/tmp/trivia-review.XXXXXX)"
+curl --fail --silent --show-error --location \
+  "https://github.com/caytis/team-6-trivia/archive/$review_commit.tar.gz" \
+  | tar --no-same-owner --no-same-permissions -xz --strip-components=1 -C "$review_source"
+docker build -f "$review_source/deploy/Dockerfile" \
+  --build-arg "APP_COMMIT=$review_commit" -t "trivia-review:$review_commit" "$review_source"
+sudo -iu trivia-deploy env REVIEW_COMMIT="$review_commit" bash <<'BASH'
+set -euo pipefail
+source /opt/trivia/deploy/lib.sh
+load_config
+export APP_IMAGE="trivia-review:$REVIEW_COMMIT"
+dc config --quiet
+dc up -d --wait --wait-timeout 180 db
+dc run --rm --no-deps app python manage.py migrate --noinput < /dev/null
+dc up -d --wait --wait-timeout 180 app caddy
+check_release "$REVIEW_COMMIT"
+BASH
+```
+
+The Docker commands that can read standard input must receive `< /dev/null` when
+used inside a shell heredoc, so they cannot consume later commands. HTTPS certificate
+issuance can take time; the existing release check retries transient startup errors.
+A successful check verifies HTTPS home/API/static files and database-aware health
+with the expected commit. Use the deployed hostname for a sample quiz walkthrough.
+
+This is a manual initial validation path using a locally tagged image. It does not
+publish an image, initialize `current`/`previous` immutable-release metadata, or prove
+independent automated CD. The GHCR-specific rollback/restore helpers require their
+normal immutable image setup; do not treat the local tag as a recovery digest. The
+original project's automated pipeline remains separately demonstrated in the evidence.
+
 ### If using a separate public repository
 
 A new repository needs more than copied workflows. CI publishes images under
@@ -507,8 +559,8 @@ release metadata before retrying. Follow the
 ## Evidence and submission checklist
 
 See the [December 2 verification record](evidence/2026-12-02/README.md) for current
-test results, screenshots, contribution statement, live logs/health, and real
-Terraform no-change plan. The original repository is now public; a separate copy
+test results, screenshots, contribution statement, live logs/health, real Terraform
+no-change plan, and successful isolated provisioning/application deployment/cleanup. The original repository is now public; a separate copy
 and repository migration are not needed for this submission.
 
 Earlier November deployment and rollback records remain linked in the
@@ -520,16 +572,16 @@ Before submitting the public repository URL in Canvas by **December 9, 2026,
 
 - [x] Confirm the original submission repository is public and includes source/configuration files.
 - [x] Record Jordan's confirmed cloud contributions and retain team attribution/license.
-- [ ] Verify fresh-clone deployment with independent credentials, names, and state;
-      record commit, date, commands, results, and required manual setup. Clean source-clone,
-      local image tests, and existing real no-change plan are complete; isolated Azure apply remains pending.
+- [x] Verify a clean source clone and real isolated Azure deployment with new names/state,
+      operator credentials, public-source first installation, and documented results/limitations.
 - [x] Repository migration is not needed: the original repository is public and its CI/CD works.
 - [x] Capture Azure VM/identity, CI/CD, health, and application screenshots with durable test output.
-- [ ] Add a real fresh-environment Terraform apply result/screenshot; current evidence includes
-      a successful no-change plan, not a new apply.
+- [x] Record actual Terraform apply/teardown output and fresh Azure infrastructure, health,
+      and completed-quiz screenshots in the isolated deployment results.
 - [x] Capture live health/startup logs and isolated outage/restore troubleshooting evidence.
 - [x] Store selected screenshots/results as repository files instead of relying on expiring artifacts.
-- [ ] Ensure submitted code, deployment, diagram, and evidence correspond to the same revision.
+- [x] Record application/runtime revision `5d0e003` across CI/CD and both deployments;
+      the pipeline branch adds documentation, evidence, and the verified Terraform LF rule.
 - [x] Jordan confirmed grading finishes before the December 13, 2026 at 07:00 UTC shutdown;
       the host inspection confirms the expected timer. Continue operating the site until then.
 
@@ -541,3 +593,8 @@ References: [Terraform AzureRM backend](https://developer.hashicorp.com/terrafor
 [AzureRM resources](https://registry.terraform.io/providers/hashicorp/azurerm/4.81.0/docs),
 [Docker Ubuntu installation](https://docs.docker.com/engine/install/ubuntu/),
 [Azure CLI Linux installation](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli-linux?pivots=apt).
+
+
+The [isolated Azure results](evidence/2026-12-02/isolated-deployment-results.md) include
+new infrastructure and application execution proof. Temporary resources were removed;
+the original hosted application continues operating for grading.
