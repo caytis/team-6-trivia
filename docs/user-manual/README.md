@@ -174,3 +174,12 @@ Select **Create account** in the top bar, enter a username, email, and a passwor
 ## History and profile (new)
 
 When signed in, the top bar also shows **My quizzes**, **History** and **Profile**. **History** lists your finished quizzes, newest first, with points and percent; select one to see each question, your answer, the correct answer and the points. Quizzes you leave unfinished are not listed, and a quiz that was later edited or deleted still shows what you saw when you played it. **Profile** shows your username and email (fixed) and lets you change your display name, which only you see. See `docs/history-and-profile.md`. (Screenshots of the two new pages are still to be added.)
+
+## Change or recover your password
+
+1. To change a password you know, sign in and open **Profile**. Enter your current password, the new password, and the same new password again. Select **Change password**. The current browser stays signed in.
+2. If you forgot your password, open **Sign in**, select **Forgot password?**, and enter your saved account email. The page confirms the request. Check your inbox and spam folder.
+3. Open the email's link within one hour, enter and confirm a new password, and select **Reset password**. Use **Sign in** to return with the new password. Request a new link if yours is invalid or expired.
+4. Choose 8–128 characters and avoid common passwords, all digits, and passwords similar to your username or email. If the service cannot check the link, reopen it from your email and retry.
+
+See the [profile guide](../history-and-profile.md) and [hosted delivery setup](../deployment/README.md#password-recovery-email).

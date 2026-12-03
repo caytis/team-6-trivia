@@ -38,8 +38,16 @@ UI: `history.html` (`?attempt=ID&page=N`). Loading, error and "Try again" states
 
 UI: `profile.html`. Readable field errors, preserved input, a "Saved." confirmation, and a double-submit guard.
 
+## Password change and recovery
+
+Open **Profile** to view your username and saved email. In **Change password**, enter your current password, a new password, and the new password again. Submit and wait for **Password changed**. This browser stays signed in. Other sessions for the account must sign in again.
+
+If you forgot your password, use **Forgot password?** on the sign-in page and enter the email saved on the account. Open the emailed link within one hour, enter and confirm a new password, then sign in again. If the link expired or has been used, request a new one. Recovery ends existing sessions for that account. After a network error while opening the reset page, reopen the original email link to retry.
+
+Both workflows require 8–128 characters, including spaces if entered. Django rejects common, all-digit, and account-similar passwords. See the [account API and session rules](accounts.md) and [hosted mail setup](deployment/README.md#password-recovery-email).
+
 ## Out of scope
-Avatars, password change, email change, public profiles, deleting history, quiz comparison.
+Avatars, email change, public profiles, deleting history, quiz comparison.
 
 ## Tests
 Django: `python src/backend/manage.py test trivia.test_history trivia.test_profile` (36 tests; full suite 197). Playwright: `tests/ui/history-profile.spec.js`, IDs `TC-HIS-UI-001`..`007` and `TC-PRO-UI-001`..`006` (described in `tests/ui/cases.json`).

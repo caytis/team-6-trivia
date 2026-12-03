@@ -623,3 +623,15 @@ class QaImport(models.Model):
 
     def __str__(self):
         return f"{self.get_kind_display()} {self.source_name} ({'ok' if self.ok else 'error'})"
+
+
+class PasswordRecoveryLimit(models.Model):
+    id = models.BigAutoField(primary_key=True)
+    key = models.CharField(max_length=64)
+    window = models.PositiveBigIntegerField(db_index=True)
+    count = models.PositiveSmallIntegerField(default=0)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["key", "window"], name="recovery_key_window_unique"),
+        ]

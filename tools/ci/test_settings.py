@@ -29,6 +29,9 @@ class ProductionSettingsTests(unittest.TestCase):
         env = {**os.environ, 'DJANGO_SECRET_KEY': 'test-only-' * 8,
                'DJANGO_ALLOWED_HOSTS': 'trivia.example.com',
                'DJANGO_CSRF_TRUSTED_ORIGINS': 'https://trivia.example.com',
+               'PASSWORD_RESET_ORIGIN': 'https://trivia.example.com',
+               'SMTP_HOST': 'smtp.example.com', 'SMTP_USERNAME': 'test',
+               'SMTP_PASSWORD': 'test-only', 'SMTP_FROM_EMAIL': 'test@example.com',
                'DB_NAME': 'trivia', 'DB_USER': 'trivia',
                'DB_PASSWORD': 'not-a-production-secret', 'DB_HOST': 'db'}
         if remove:
@@ -42,7 +45,8 @@ class ProductionSettingsTests(unittest.TestCase):
 
     def test_production_rejects_missing_configuration(self):
         for variable in ['DJANGO_SECRET_KEY', 'DJANGO_ALLOWED_HOSTS',
-                         'DJANGO_CSRF_TRUSTED_ORIGINS', 'DB_PASSWORD', 'DB_HOST']:
+                         'DJANGO_CSRF_TRUSTED_ORIGINS', 'DB_PASSWORD', 'DB_HOST',
+                         'PASSWORD_RESET_ORIGIN', 'SMTP_HOST', 'SMTP_USERNAME', 'SMTP_PASSWORD', 'SMTP_FROM_EMAIL']:
             with self.subTest(variable=variable):
                 result = self.run_settings(remove=variable)
                 self.assertNotEqual(result.returncode, 0)
@@ -55,6 +59,8 @@ class ProductionSettingsTests(unittest.TestCase):
 
     def test_rejects_wildcard_malformed_hosts_and_non_origin_urls(self):
         for name, value in [
+            ('PASSWORD_RESET_ORIGIN', 'http://trivia.example.com'),
+            ('PASSWORD_RESET_ORIGIN', 'https://other.example.com'),
             ('DJANGO_ALLOWED_HOSTS', '.example.com'),
             ('DJANGO_ALLOWED_HOSTS', 'bad host.example.com'),
             ('DJANGO_ALLOWED_HOSTS', 'example.com:443'),

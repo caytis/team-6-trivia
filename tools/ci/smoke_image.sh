@@ -11,6 +11,8 @@ export APP_IMAGE="$image" SITE_HOST='http://localhost:8080'
 export DJANGO_ALLOWED_HOSTS=localhost DJANGO_CSRF_TRUSTED_ORIGINS=https://localhost
 export DJANGO_SECRET_KEY='ci-only-not-for-deployment-0123456789abcdef0123456789abcdef0123456789'
 export MYSQL_ROOT_PASSWORD=ci-root-only DB_NAME=smoke DB_USER=smoke DB_PASSWORD=ci-db-only
+export PASSWORD_RESET_ORIGIN=https://localhost SMTP_HOST=mail.invalid SMTP_USERNAME=smoke
+export SMTP_PASSWORD=ci-only-unused SMTP_FROM_EMAIL=smoke@example.invalid
 touch "$scratch/environment"
 dc() {
   docker compose --project-name "$project" --env-file "$scratch/environment" \
