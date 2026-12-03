@@ -27,7 +27,7 @@ Limitations: this export cannot reveal deleted/inaccessible issues, unrecorded c
 - `sprint-3-history-audit.csv`: chronological membership/status audit for issues ever observed in Sprint 3, including events outside its window.
 - `sprint-3-post-close-completions.csv`: seven recorded completions after closure.
 - `summary.json`: calculated totals and timestamps.
-- `sprint-3-burndown.png`: chart included in section 2.9 of the cumulative Sprint 4 submission.
+- `sprint-3-burndown.png`: chart included in section 2.4 of the cumulative Sprint 4 submission.
 
 From the repository root, using Python 3.9+ with Pillow and IANA timezone data available:
 
