@@ -39,6 +39,7 @@ Stable IDs `TC-S2-UI-001` through `TC-S2-UI-024` appear in test titles and the *
 | File | Coverage |
 |---|---|
 | `tests/ui/catalog.spec.js` | Home-to-quiz navigation, combined search/category filtering, category deep links, empty/error states, HTML escaping, mobile viewport smoke check |
+| `tests/ui/catalog-filters.spec.js` | Sprint 4: combined difficulty/search/category filters, reset, whole-catalog pagination, mixed-difficulty labels, loading/retry, keyboard use, literal special characters and stale-response protection; [specification and evidence](../catalog.md) |
 | `tests/ui/builder.spec.js` | Creation of all three types/new category, reload/API persistence, required fields, option/accepted-answer limits, reorder/remove, blank markers, zero points, server/network errors and retry |
 | `tests/ui/play.spec.js` | Guest play, disabled submission, progress, correct/incorrect feedback, typed-answer normalization, scoring/review, replay reset, failed answer retry, missing/unknown/empty quiz, loading/error transition |
 

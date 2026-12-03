@@ -6,7 +6,9 @@ A trivia website built with Django and MySQL.
 
 The frontend supports quiz creation and play through Django REST Framework APIs, with multiple-choice, true/false, and fill-in-the-blank questions. Guests can browse and play without installing software. Optional accounts provide history and profile pages; see [accounts](accounts.md) and [history/profile](history-and-profile.md). Jordan reported a successful public home/create/play/results/styling walkthrough on [November 14, 2026](deployment/evidence/2026-11-14.md).
 
-See the [illustrated user manual](user-manual/README.md) for numbered startup, browsing, quiz-building, gameplay and results instructions with screenshots. The [teammate walkthrough record](user-manual/teammate-walkthrough.md) is pending independent validation for TRIVIA-13.
+Start with the [root README user manual](../README.md) for the running environment, complete startup commands and current user workflows. The [illustrated walkthrough](user-manual/README.md) supplements those instructions with dated screenshots. Final Sprint 4 validation is tracked in the [README verification record](user-manual/sprint4-readme-validation.md); the earlier teammate record remains historical.
+
+The [Sprint 4 catalog specification](catalog.md) documents combined search/category/difficulty filtering, mixed-difficulty semantics, pagination, API compatibility, demo steps and test evidence. The [Sprint 4 cumulative test register](sprint4/test-case-register.xlsx) retains Sprint 3 history and adds the catalog cases and executions.
 
 ## CI/CD and hosting setup
 
@@ -27,50 +29,9 @@ See the [Sprint 2 correction records](sprint2/README.md), [refactoring log](spri
 
 ---
 
-## 🐳 Quick Start (Docker — Recommended)
+## Run the product
 
-> **Requirements:** [Docker Desktop](https://www.docker.com/products/docker-desktop/) must be installed and running. That's it — no Python, no MySQL, nothing else needed.
-
-From the **root of the repository**, run:
-
-```bash
-docker compose up --build
-```
-
-Docker will automatically:
-1. Pull and start a MySQL 8.4 database
-2. Build the Django application image
-3. Wait for the database to be fully ready
-4. Run all database migrations
-5. Create an admin superuser
-6. Start the web server
-
-Once you see `Starting Django development server...` in the logs, the app is ready:
-
-| | URL |
-|---|---|
-| **App** | http://localhost:8000/ |
-| **Admin Panel** | http://localhost:8000/admin/ |
-
-**Admin login credentials:**
-
-| Username | Password |
-|----------|----------|
-| `admin`  | `admin`  |
-
-### Stopping the app
-
-```bash
-docker compose down
-```
-
-To also delete the database volume (full reset):
-
-```bash
-docker compose down -v
-```
-
----
+Follow the [root README user manual](../README.md#start-a-local-copy-with-docker). It is the authoritative setup guide for Docker and optional manual Python/MySQL execution. No separate frontend server or npm installation is needed to use the product.
 
 ## 🛠️ Development Workflow
 
@@ -168,9 +129,9 @@ See the [historical Sprint 1 QA plan](sprint1_testing_plan.md) for original case
 
 ---
 
-## Creating and Playing Quizzes Locally
+## Quiz workflows and API reference
 
-After starting the app, open http://localhost:8000/create.html to build a quiz and http://localhost:8000/browse.html to find a quiz to play. The builder supports an existing or new category and multiple-choice, true/false, and fill-in-the-blank questions.
+Use the [root user manual](../README.md#create-and-play-your-first-quiz) for current quiz creation, timer, public/unlisted sharing, gameplay, accounts, history and profile instructions. Screenshots in the [illustrated guide](user-manual/README.md) retain their original dates.
 
 The frontend uses these API actions:
 
@@ -192,95 +153,6 @@ The `play_quiz` management command uses the restored compatibility models and sh
 
 ---
 
-## Manual Setup (without Docker)
+## Manual setup without Docker
 
-<details>
-<summary>Click to expand manual setup instructions</summary>
-
-### Requirements
-- Python compatible with the installed Django version (local verification used Python 3.14.5)
-- MySQL 8.0
-- Git
-
-### 1. Clone the Repository
-```bash
-git clone <repository-url>
-cd team-6-trivia
-```
-
-### 2. Install MySQL 8.0
-
-1. Download the **MySQL Installer for Windows** from https://dev.mysql.com/downloads/installer/
-   - Choose the larger `mysql-installer-community` file (~300 MB)
-2. Run the installer and select **"Server only"** as the setup type
-3. Leave the default port as **3306**
-4. Set a root password when prompted
-
-#### Add MySQL to your PATH (Windows)
-
-1. Press **Win + S** → search "Environment Variables" → "Edit the system environment variables"
-2. Under "System variables" find **Path** → **Edit** → **New**
-3. Add: `C:\Program Files\MySQL\MySQL Server 8.0\bin`
-4. Click OK, then close and reopen your terminal
-
-Verify: `mysql --version`
-
-### 3. Set Up the MySQL Database
-
-**Windows (PowerShell):**
-```powershell
-Get-Content database\database_setup.sql | mysql -u root -p
-```
-
-**macOS / Linux:**
-```bash
-mysql -u root -p < database/database_setup.sql
-```
-
-This creates the `trivia_game` database and a `trivia_user` account (password: `Team6!`).
-
-### 4. Set Up the Backend
-
-```bash
-cd src/backend
-python -m venv DjangoEnv
-
-# Windows
-.\DjangoEnv\Scripts\activate
-# macOS / Linux
-source DjangoEnv/bin/activate
-
-pip install -r requirements.txt
-```
-
-### 5. Run Migrations & Create Admin
-
-```bash
-python manage.py migrate
-python manage.py createsuperuser
-```
-
-### 6. Run the Server
-
-```bash
-python manage.py runserver
-```
-
-- App: http://127.0.0.1:8000/
-- Admin: http://127.0.0.1:8000/admin/
-
-### Troubleshooting
-
-**`mysql` command not found** — Add MySQL bin to PATH (see Step 2), or use the full path:
-```powershell
-& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p
-```
-
-**`Can't connect to MySQL server` (Error 10061)** — Start the MySQL service:
-```powershell
-net start MySQL80
-```
-
-**`No module named 'mysqlclient'`** — Make sure your virtual environment is activated before running `pip install`.
-
-</details>
+See the [current Python and MySQL instructions](../README.md#optional-manual-python-and-mysql-setup). They use MySQL 8.4 and explicit process environment variables; the default settings do not automatically load a `.env` file.

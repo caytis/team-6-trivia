@@ -1,14 +1,14 @@
 # Team 6 Trivia user manual
 
-Hosting and current-behavior text updated 2026-11-15; original illustrated walkthrough captured for Sprint 2 on 2026-10-24. Yellow numbered highlights identify the controls described in the numbered steps. Screenshots show real pages with sample data from that earlier version, not UI mockups or new production captures. Your quiz titles, IDs and category list may differ; current scoring and account behavior are described in the text.
+Current-behavior text updated 2026-11-30; original illustrated walkthrough captured for Sprint 2 on 2026-10-24. Yellow numbered highlights identify the controls described in the numbered steps. Screenshots show real pages with sample data from that earlier version, not UI mockups or new production captures. Your quiz titles, IDs and category list may differ; current scoring and account behavior are described in the text.
 
-**Teammate walkthrough is pending.** Follow the guide and complete [the validation checklist](teammate-walkthrough.md) before closing [TRIVIA-13](https://uvu-team-6-trivia.atlassian.net/browse/TRIVIA-13).
+Use the [root README user manual](../../README.md) for the running environment, complete startup steps and current workflows. This illustrated guide supplements it; older screenshots may omit newer controls. The [Sprint 4 verification record](sprint4-readme-validation.md) tracks the remaining fresh-environment and final-release walkthrough. The [earlier teammate checklist](teammate-walkthrough.md) is retained as historical evidence, not a completed new walkthrough.
 
 ## Use the hosted site
 
 Open [Team 6 Trivia](https://t6trivia.northcentralus.cloudapp.azure.com) in your browser. You do not need Docker or a local server. Choose **Browse** or **Create** and continue with section 2. Guests can create and play quizzes; accounts are optional for the signed-in features described at the end of this guide.
 
-Jordan reported that public access, home, creation, play, results and styling worked on [November 14, 2026](../deployment/evidence/2026-11-14.md). This report is separate from the TRIVIA-13 illustrated-manual validation checklist above. Hosting is scheduled through December 13, 2026, 07:00 UTC (midnight in Denver).
+Jordan reported that public access, home, creation, play, results and styling worked on [November 14, 2026](../deployment/evidence/2026-11-14.md). A separate [November 30 agent walkthrough](sprint4-readme-validation.md) verified hosted guest search/play/results/replay and a fresh local Docker/MySQL launch; independent teammate sign-off remains pending. Hosting is scheduled through December 13, 2026, 07:00 UTC (midnight in Denver).
 
 For hosted-site problems, retry and report the page/action and error to the team. Operators use the [deployment runbook](../deployment/README.md); visitors do not need to run terminal commands. Do not use the development admin credentials on the public site.
 
@@ -30,7 +30,7 @@ The development environment is Django/Python with Django REST Framework and MySQ
 
 To stop the application, press Ctrl+C in the foreground Compose terminal, then run `docker compose down` if containers remain. Normal stopping preserves the named MySQL data volume. Do not remove that volume as part of this walkthrough.
 
-See the [project README](../README.md) for manual Python/MySQL setup, admin commands and troubleshooting. UI-test setup (`npm ci`, Playwright and `.venv-ui`) is separate from normal application startup; it is not required to use the Docker app.
+See the [root README](../../README.md) for manual Python/MySQL setup, admin commands and troubleshooting. UI-test setup (`npm ci`, Playwright and `.venv-ui`) is separate from normal application startup; it is not required to use the Docker app.
 
 ## 2. Find a quiz
 
@@ -43,10 +43,10 @@ See the [project README](../README.md) for manual Python/MySQL setup, admin comm
 ![Browse page with search, category and a quiz card highlighted](images/02-browse.png)
 
 1. Type part of a quiz title or description into **Search quizzes…** (highlight 1). **Expected:** the visible list and result count update. Search ignores capitalization and surrounding spaces.
-2. Choose a category (highlight 2). **Expected:** only quizzes matching both the search and category remain. Clear search and select **All categories** to reset the filters. Only categories with quizzes are listed here.
+2. Choose a **Category** and/or **Difficulty**. **Expected:** only public quizzes matching all selected filters remain. Difficulty matches at least one question; cards labeled **Mixed difficulty** list all included levels. The older screenshot predates the difficulty control. Categories include all saved categories; one with no public quizzes returns no matches.
 3. Choose a quiz card (highlight 3). **Expected:** its title, category, question count and possible points appear on the introduction page.
 
-If no quizzes exist yet, use **Create**. If filters return no matches, clear or change them. If the page says it cannot load quizzes, verify that the backend is still running and reload.
+Choose **All categories** or **All difficulties** to clear one filter, or **Clear all filters** to reset search and both filters. Use **Next page** and **Previous page** when more than 24 quizzes match. Filtering covers the full catalog and returns to page 1 after a change. If no quizzes exist yet, use **Create**. If filters return no matches, use the reset control. If quizzes cannot load, check your connection/backend and choose **Retry**. See the [catalog specification and API](../catalog.md).
 
 ## 3. Enter quiz details
 
@@ -88,7 +88,7 @@ The builder starts with one Multiple Choice question. Buttons below the question
 
 Use **Move up**, **Move down** and **Remove** in a question's header to organize the list. Review the correct answer and question order before saving. Choose **Publish Quiz** below the list. **Expected:** the saved quiz introduction opens with 3 questions and 3 points possible for this example. The builder's configured point values are question attributes; saved attempts score 1 for a correct answer and 0 for a wrong or timed-out answer. If the save fails, read the error, correct the form or restore the server connection, and retry.
 
-The **Publish Quiz** button creates a playable quiz in the application you are using. It does not offer separate private/public visibility settings. On the hosted site, you can share the quiz link using the public hostname. A `localhost` link only works on the computer running that local copy; local and hosted databases contain different quizzes.
+Before publishing, choose **Public** for Browse visibility, or sign in and choose **Unlisted** for link-only discovery. Unlisted is not account-restricted: anyone with the link can open it. **Publish Quiz** opens the introduction with **Share this quiz** and **Copy link**. Signed-in owners can use **My quizzes** to reopen their quizzes, change visibility and reset an unlisted link (invalidating the old link). Guests can publish publicly but should sign in before creating to retain owner management. A `localhost` link works only on that computer; local and hosted databases are separate. See [publish and share instructions](../../README.md#publish-and-share-quizzes).
 
 ## 5. Play a quiz as a guest
 
@@ -100,7 +100,7 @@ The **Publish Quiz** button creates a playable quiz in the application you are u
 
 ![A quiz question with progress, choices and Submit Answer highlighted](images/08-answer-question.png)
 
-1. Read the question number and progress indicator (highlight 1). **Expected:** progress advances as you move through questions. This indicator is not a countdown timer.
+1. Read the question number and progress indicator (highlight 1). **Expected:** progress advances as you move through questions. The progress indicator is independent of the optional whole-quiz countdown. In the builder, **Add a time limit** enables Minutes/Seconds or a preset. Once started, the countdown continues across questions; expiry ends the quiz and unanswered questions count as zero. The older screenshot shows an untimed example.
 2. Choose an option (highlight 2), or type an answer for a fill-in-the-blank question. **Expected:** **Submit Answer** becomes enabled after a nonblank answer is supplied.
 3. Choose **Submit Answer** (highlight 3). **Expected:** the server checks the answer, the controls lock after success, and feedback appears. For the sample's first question, select `Paris` to earn 1 point.
 
@@ -134,7 +134,7 @@ If checking an answer fails, the page asks you to try again and re-enables the c
 | Admin management needed | Open `/admin/`; the current Compose development setup configures `admin` / `admin`. This is local development access, separate from guest play |
 | Terminal game | Local development: `docker compose exec web python manage.py play_quiz`. The former import/schema blocker has been repaired; no new manual CLI walkthrough is claimed here |
 | Accounts, saved history and profile | See the current sections below; screenshots for these newer pages are still pending |
-| Multiplayer and separate publication visibility | Not established as completed workflows by this guide; stored deadline support alone does not demonstrate countdown accuracy |
+| Multiplayer and planned Sprint 4 extensions | Multiplayer, leaderboard UI, profile statistics, history-entry replay, difficulty filtering and password recovery/change are not available in this source revision; consult the root README for implemented timer/sharing behavior |
 
 Keep terminal startup/admin instructions in the project README. Do not enter an unreported workaround as a successful step: record failures/corrections in the teammate checklist. Confirmed product bugs should be logged in Jira without fixing them as part of the manual work.
 
@@ -149,7 +149,7 @@ $env:UI_TEST_PYTHON = (Resolve-Path .venv-ui/Scripts/python.exe).Path
 npx playwright test --config tools/manual/playwright.config.js
 ```
 
-Agent verification of screenshots/links is separate from the required teammate walkthrough. See [validation checklist](teammate-walkthrough.md) for the pending independent check.
+Agent verification and automated regression are separate from independent customer validation. Use the [Sprint 4 verification record](sprint4-readme-validation.md) for the current release; the earlier checklist retains its historical status.
 
 ## Hosting status (updated 2026-11-15)
 

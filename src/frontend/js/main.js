@@ -59,6 +59,8 @@ const VISIBILITY_LABELS = {
 // Card linking to a quiz's own page (quiz.html?id=...).
 function renderQuizCard(quiz) {
     const description = quiz.description || "No description yet.";
+    const levels = (quiz.difficulties || []).map(value => ({ EASY: "Easy", MEDIUM: "Medium", HARD: "Hard" })[value]).filter(Boolean);
+    const difficulty = levels.length > 1 ? `Mixed difficulty: ${levels.join(", ")}` : levels[0] || "No difficulty set";
 
     return `
         <a href="quiz.html?id=${encodeURIComponent(quiz.id)}"
@@ -67,6 +69,7 @@ function renderQuizCard(quiz) {
                 ${escapeHtml(quiz.category_name)}
             </span>
             <h3 class="text-xl font-bold mb-2">${escapeHtml(quiz.title)}</h3>
+            <p class="text-sm text-[var(--color-text-muted)] mb-2">${escapeHtml(difficulty)}</p>
             <p class="text-[var(--color-text-muted)] mb-6 flex-1">${escapeHtml(description)}</p>
             <div class="flex justify-between items-center text-sm">
                 <span class="text-[var(--color-text-muted)]">

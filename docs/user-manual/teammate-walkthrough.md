@@ -1,6 +1,6 @@
 # TRIVIA-13 teammate walkthrough record
 
-**Status: Not run — awaiting a teammate.** Do not mark TRIVIA-13 Done until a teammate completes this record and needed corrections are addressed or logged as defects.
+**Historical record: not run in this file.** The entries below retain the October 2026 draft expectations and are not evidence of a new release walkthrough. Use the [Sprint 4 README verification record](sprint4-readme-validation.md) and [current root manual](../../README.md) for current setup, scoring and features. This record does not override the later Jira status of TRIVIA-13; do not backfill its blank results as passes.
 
 | Field | Teammate entry |
 |---|---|

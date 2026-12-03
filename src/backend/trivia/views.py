@@ -4,6 +4,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.exceptions import NotAuthenticated, PermissionDenied, ValidationError
 from rest_framework.permissions import BasePermission
+from rest_framework.pagination import PageNumberPagination
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -12,6 +13,7 @@ from datetime import timedelta
 from .auth_views import current_profile, session_profile
 from .attempt_service import complete_attempt, quiz_score_stats, public_correct_answer, submit_response
 from .models import (
+    Difficulty,
     Visibility,
     User,
     Category,
@@ -89,8 +91,32 @@ class CategoryViewSet(viewsets.ModelViewSet):
 
 
 class QuizViewSet(viewsets.ModelViewSet):
-    queryset = Quiz.objects.select_related("category", "owner").order_by("-created_at")
+    queryset = Quiz.objects.select_related("category", "owner").prefetch_related("questions").order_by("-created_at")
     serializer_class = QuizSerializer
+
+    @action(detail=False, methods=["get"])
+    def catalog(self, request):
+        """Public catalog: filters apply to the entire queryset before pagination."""
+        quizzes = self.queryset.filter(visibility=Visibility.PUBLIC)
+        search = request.query_params.get("search", "").strip()
+        category = request.query_params.get("category", "").strip()
+        difficulty = request.query_params.get("difficulty", "").strip()
+        if search:
+            quizzes = quizzes.filter(Q(title__icontains=search) | Q(description__icontains=search))
+        if category:
+            if len(category) > 10 or not category.isascii() or not category.isdecimal() or not 0 < int(category) <= 2147483647:
+                raise ValidationError({"category": "Choose a positive category ID."})
+            quizzes = quizzes.filter(category_id=int(category))
+        if difficulty:
+            if difficulty not in Difficulty.values:
+                raise ValidationError({"difficulty": "Choose EASY, MEDIUM or HARD."})
+            quizzes = quizzes.filter(questions__difficulty=difficulty).distinct()
+        # ID breaks timestamp ties so page boundaries are deterministic.
+        quizzes = quizzes.order_by("-created_at", "-id")
+        paginator = PageNumberPagination()
+        paginator.page_size = 24
+        page = paginator.paginate_queryset(quizzes, request, view=self)
+        return paginator.get_paginated_response(self.get_serializer(page, many=True).data)
 
     def get_serializer_context(self):
         return {**super().get_serializer_context(), "profile": current_profile(self.request)}

@@ -38,20 +38,42 @@
             </p>
         </div>
 
-        <div class="flex flex-col md:flex-row gap-4 mb-4">
-            <input id="search" type="search" placeholder="Search quizzes..."
-                   class="flex-1 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-primary)]">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div>
+            <label for="search" class="block mb-2">Search quizzes</label>
+            <input id="search" type="search" placeholder="Search quizzes..." disabled
+                   class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl px-4 py-3 placeholder:text-[var(--color-text-muted)] focus:outline-none focus:border-[var(--color-primary)]">
 
-            <select id="category"
-                    class="md:w-64 bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--color-primary)]">
+            </div>
+            <div>
+            <label for="category" class="block mb-2">Category</label>
+            <select id="category" disabled
+                    class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl px-4 py-3 focus:outline-none focus:border-[var(--color-primary)]">
                 <option value="">All categories</option>
             </select>
+            </div>
+            <div>
+            <label for="difficulty" class="block mb-2">Difficulty</label>
+            <select id="difficulty" disabled aria-describedby="difficulty-help" class="w-full bg-[var(--color-surface)] border border-[var(--color-border)] rounded-xl px-4 py-3">
+                <option value="">All difficulties</option>
+                <option value="EASY">Easy</option>
+                <option value="MEDIUM">Medium</option>
+                <option value="HARD">Hard</option>
+            </select>
+            </div>
         </div>
+        <p id="difficulty-help" class="text-sm text-[var(--color-text-muted)] mb-4">Matches quizzes with at least one question at this difficulty. Mixed quizzes may include other difficulties.</p>
+        <button id="clear-filters" type="button" disabled class="border rounded-xl px-4 py-2 mb-4 disabled:opacity-50">Clear all filters</button>
 
-        <p id="result-count" class="text-sm text-[var(--color-text-muted)] mb-6"></p>
+        <p id="result-count" role="status" class="text-sm text-[var(--color-text-muted)] mb-6"></p>
 
         <div id="quiz-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <p class="col-span-full text-center py-12 text-[var(--color-text-muted)]">Loading quizzes...</p>
+        </div>
+        <div class="flex gap-4 items-center mt-6" aria-label="Quiz pages">
+            <button id="previous-page" type="button" disabled class="border rounded-xl px-4 py-2 disabled:opacity-50">Previous page</button>
+            <span id="page-number"></span>
+            <button id="next-page" type="button" disabled class="border rounded-xl px-4 py-2 disabled:opacity-50">Next page</button>
         </div>
     </main>
 
