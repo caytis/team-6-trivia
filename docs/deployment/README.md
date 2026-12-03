@@ -338,3 +338,18 @@ Local workflow lint uses actionlint 1.7.12 plus ShellCheck 0.11.0. A file-scoped
 exception in `.github/actionlint.yaml` handles only its unrecognized `queue`
 key: [GitHub officially supports `queue: max`](https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency).
 This exception does not change any CI result, branch gate or deployment condition.
+
+## Password recovery email
+
+Apply migration 0011 through the normal release. Coordinate the environment update with the hosting operator before merging because main deploys automatically. Before deploying this version, add the following to the protected `/etc/trivia/production.env` on the host.
+
+| Variable | Value |
+|---|---|
+| `PASSWORD_RESET_ORIGIN` | Public HTTPS origin without a trailing slash, such as `https://t6trivia.northcentralus.cloudapp.azure.com`. It must appear in `DJANGO_CSRF_TRUSTED_ORIGINS` and its hostname must appear in `DJANGO_ALLOWED_HOSTS`. |
+| `SMTP_HOST` | SMTP submission hostname. The application uses port 587 with STARTTLS and a five-second socket timeout. |
+| `SMTP_USERNAME`, `SMTP_PASSWORD` | SMTP credentials managed in the host's protected environment. Use a provider credential scoped to sending mail. |
+| `SMTP_FROM_EMAIL` | From address approved by the provider for the verified sending domain. |
+
+Provision a sending domain and SMTP account, verify the sender and required DNS records with the provider, and allow outbound TCP 587 from the app. Keep Caddy as the sole public entry point because it sets the client IP used by throttling. Keep reset page POST bodies out of request logging and disable provider link tracking or rewriting for reset messages so the fragment reaches the browser intact. See [Django SMTP settings](https://docs.djangoproject.com/en/5.2/topics/email/).
+
+For hosted acceptance, register a disposable account tied to a team-controlled mailbox and request a reset on the public HTTPS host. Verify that exactly one message arrives, its URL uses the public HTTPS host, the reset succeeds once, and an old-password sign-in fails. Record the date, host, release SHA, redacted mailbox identity, provider message ID if available, and expected/actual outcomes. Do not record the full URL, password, or message body. The isolated mailbox in automated tests verifies app behavior. Hosted SMTP delivery remains pending.

@@ -88,3 +88,21 @@ LOGGING = {
     'handlers': {'console': {'class': 'logging.StreamHandler'}},
     'root': {'handlers': ['console'], 'level': 'WARNING'},
 }
+
+PASSWORD_RESET_ORIGIN = required('PASSWORD_RESET_ORIGIN')
+if not explicit_origin(PASSWORD_RESET_ORIGIN) or PASSWORD_RESET_ORIGIN not in CSRF_TRUSTED_ORIGINS:
+    raise ImproperlyConfigured('PASSWORD_RESET_ORIGIN must be a trusted HTTPS origin')
+reset_host = urlsplit(PASSWORD_RESET_ORIGIN).hostname
+if ':' in reset_host:
+    reset_host = f'[{reset_host}]'
+if reset_host.lower() not in {host.lower() for host in ALLOWED_HOSTS}:
+    raise ImproperlyConfigured('PASSWORD_RESET_ORIGIN host must be in DJANGO_ALLOWED_HOSTS')
+PASSWORD_RECOVERY_IP_HEADER = 'HTTP_X_TRIVIA_CLIENT_IP'
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = required('SMTP_HOST')
+EMAIL_HOST_USER = required('SMTP_USERNAME')
+EMAIL_HOST_PASSWORD = required('SMTP_PASSWORD')
+DEFAULT_FROM_EMAIL = required('SMTP_FROM_EMAIL')
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_TIMEOUT = 5

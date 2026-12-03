@@ -13,7 +13,9 @@
 	}
 	@backend path /api /api/* /admin /admin/* /healthz /healthz/*
 	handle @backend {
-		reverse_proxy app:8000
+		reverse_proxy app:8000 {
+			header_up X-Trivia-Client-IP {remote_host}
+		}
 	}
 	handle_path /static/* {
 		root * /static

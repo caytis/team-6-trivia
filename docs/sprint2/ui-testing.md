@@ -64,3 +64,5 @@ The existing backend-suite import failure is BUG-S2-001 / [TRIVIA-28](https://uv
 - Choosing Playwright changes no SRS acceptance criterion. Historical reports and original project documents remain historical sources.
 
 References: [Playwright web-server configuration](https://playwright.dev/docs/test-webserver), [auto-retrying assertions](https://playwright.dev/docs/test-assertions), [failure annotations](https://playwright.dev/docs/test-annotations).
+
+Password workflow coverage uses `tests/ui/passwords.spec.js` and the disposable harness's in-memory mailbox. Run `UI_TEST_PYTHON="$PWD/.venv/bin/python" npm run test:ui -- passwords.spec.js --project=chromium --project=firefox --project=webkit`. See the [dated verification](../sprint3/password-verification-2026-12-03.md).

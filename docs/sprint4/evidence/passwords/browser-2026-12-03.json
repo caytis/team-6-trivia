@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-03",
+  "timezone": "America/Denver",
+  "platform": "macOS arm64",
+  "backend": "Django 5.2.18 with disposable SQLite and in-memory email",
+  "baseline_commit": "3252c91",
+  "full_suite": {
+    "stats": {
+      "startTime": "2026-12-03T20:07:59.420Z",
+      "duration": 323656.367,
+      "expected": 225,
+      "skipped": 0,
+      "unexpected": 3,
+      "flaky": 0
+    },
+    "executions": [
+      {
+        "case": "TC-CAT-UI-004",
+        "browser": "chromium 156.0.8078.4",
+        "status": "failed",
+        "duration_ms": 5473,
+        "started_utc": "2026-12-03T20:08:32.405Z"
+      },
+      {
+        "case": "TC-CAT-UI-004",
+        "browser": "firefox 157.0",
+        "status": "failed",
+        "duration_ms": 5595,
+        "started_utc": "2026-12-03T20:10:14.298Z"
+      },
+      {
+        "case": "TC-CAT-UI-004",
+        "browser": "webkit 27.2",
+        "status": "failed",
+        "duration_ms": 5658,
+        "started_utc": "2026-12-03T20:12:05.436Z"
+      },
+      {
+        "case": "TC-PW-UI-001",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 555,
+        "started_utc": "2026-12-03T20:09:31.494Z"
+      },
+      {
+        "case": "TC-PW-UI-002",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 1441,
+        "started_utc": "2026-12-03T20:09:32.146Z"
+      },
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 1249,
+        "started_utc": "2026-12-03T20:09:33.591Z"
+      },
+      {
+        "case": "TC-PW-UI-004",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 2370,
+        "started_utc": "2026-12-03T20:09:34.845Z"
+      },
+      {
+        "case": "TC-PW-UI-005",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 131,
+        "started_utc": "2026-12-03T20:09:37.219Z"
+      },
+      {
+        "case": "TC-PW-UI-001",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 1826,
+        "started_utc": "2026-12-03T20:11:22.942Z"
+      },
+      {
+        "case": "TC-PW-UI-002",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 2107,
+        "started_utc": "2026-12-03T20:11:25.151Z"
+      },
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 610,
+        "started_utc": "2026-12-03T20:11:27.262Z"
+      },
+      {
+        "case": "TC-PW-UI-004",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 1260,
+        "started_utc": "2026-12-03T20:11:27.876Z"
+      },
+      {
+        "case": "TC-PW-UI-005",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 194,
+        "started_utc": "2026-12-03T20:11:29.139Z"
+      },
+      {
+        "case": "TC-PW-UI-001",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 926,
+        "started_utc": "2026-12-03T20:13:16.558Z"
+      },
+      {
+        "case": "TC-PW-UI-002",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 2258,
+        "started_utc": "2026-12-03T20:13:17.631Z"
+      },
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 1352,
+        "started_utc": "2026-12-03T20:13:19.894Z"
+      },
+      {
+        "case": "TC-PW-UI-004",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 1482,
+        "started_utc": "2026-12-03T20:13:21.250Z"
+      },
+      {
+        "case": "TC-PW-UI-005",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 312,
+        "started_utc": "2026-12-03T20:13:22.737Z"
+      }
+    ]
+  },
+  "catalog_baseline": {
+    "stats": {
+      "startTime": "2026-12-03T20:11:47.787Z",
+      "duration": 20968.234,
+      "expected": 0,
+      "skipped": 0,
+      "unexpected": 3,
+      "flaky": 0
+    },
+    "executions": [
+      {
+        "case": "TC-CAT-UI-004",
+        "browser": "chromium 156.0.8078.4",
+        "status": "failed",
+        "duration_ms": 6215,
+        "started_utc": "2026-12-03T20:11:48.881Z"
+      },
+      {
+        "case": "TC-CAT-UI-004",
+        "browser": "firefox 157.0",
+        "status": "failed",
+        "duration_ms": 6485,
+        "started_utc": "2026-12-03T20:11:55.505Z"
+      },
+      {
+        "case": "TC-CAT-UI-004",
+        "browser": "webkit 27.2",
+        "status": "failed",
+        "duration_ms": 5783,
+        "started_utc": "2026-12-03T20:12:02.790Z"
+      }
+    ]
+  },
+  "final_password_retest": {
+    "stats": {
+      "startTime": "2026-12-03T20:13:46.139Z",
+      "duration": 23470.299000000003,
+      "expected": 15,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "executions": [
+      {
+        "case": "TC-PW-UI-001",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 1478,
+        "started_utc": "2026-12-03T20:13:47.233Z"
+      },
+      {
+        "case": "TC-PW-UI-002",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 2228,
+        "started_utc": "2026-12-03T20:13:48.924Z"
+      },
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 1236,
+        "started_utc": "2026-12-03T20:13:51.157Z"
+      },
+      {
+        "case": "TC-PW-UI-004",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 1908,
+        "started_utc": "2026-12-03T20:13:52.398Z"
+      },
+      {
+        "case": "TC-PW-UI-005",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 135,
+        "started_utc": "2026-12-03T20:13:54.311Z"
+      },
+      {
+        "case": "TC-PW-UI-001",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 1875,
+        "started_utc": "2026-12-03T20:13:54.647Z"
+      },
+      {
+        "case": "TC-PW-UI-002",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 1616,
+        "started_utc": "2026-12-03T20:13:56.967Z"
+      },
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 1200,
+        "started_utc": "2026-12-03T20:13:58.587Z"
+      },
+      {
+        "case": "TC-PW-UI-004",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 2441,
+        "started_utc": "2026-12-03T20:13:59.791Z"
+      },
+      {
+        "case": "TC-PW-UI-005",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 214,
+        "started_utc": "2026-12-03T20:14:02.236Z"
+      },
+      {
+        "case": "TC-PW-UI-001",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 1706,
+        "started_utc": "2026-12-03T20:14:02.765Z"
+      },
+      {
+        "case": "TC-PW-UI-002",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 2244,
+        "started_utc": "2026-12-03T20:14:04.627Z"
+      },
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 809,
+        "started_utc": "2026-12-03T20:14:06.876Z"
+      },
+      {
+        "case": "TC-PW-UI-004",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 1545,
+        "started_utc": "2026-12-03T20:14:07.689Z"
+      },
+      {
+        "case": "TC-PW-UI-005",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 338,
+        "started_utc": "2026-12-03T20:14:09.239Z"
+      }
+    ]
+  }
+}

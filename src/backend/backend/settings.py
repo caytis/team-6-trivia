@@ -147,11 +147,10 @@ STATIC_URL = 'static/'
 FRONTEND_DIR = Path(os.environ.get('FRONTEND_DIR', BASE_DIR.parent / 'frontend'))
 
 
-# Email
-# https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
-
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# Local recovery writes to a private mailbox directory instead of server logs.
+PASSWORD_RESET_TIMEOUT = 3600
+PASSWORD_RESET_ORIGIN = os.environ.get("PASSWORD_RESET_ORIGIN", "http://localhost:8000")
+PASSWORD_RECOVERY_IP_HEADER = "REMOTE_ADDR"
+EMAIL_BACKEND = "django.core.mail.backends.filebased.EmailBackend"
+EMAIL_FILE_PATH = os.environ.get("EMAIL_FILE_PATH", BASE_DIR / ".reset-mail")
+DEFAULT_FROM_EMAIL = "accounts@localhost"

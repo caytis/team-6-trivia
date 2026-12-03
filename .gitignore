@@ -178,3 +178,6 @@ test-results/
 *.tfvars.json
 backend.hcl
 crash.log
+
+# Local password recovery mailbox
+.reset-mail/

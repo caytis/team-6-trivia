@@ -1,0 +1,384 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 233 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, rest_framework, staticfiles
+  Apply all migrations: admin, auth, contenttypes, sessions, trivia
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+  Applying trivia.0001_initial... OK
+  Applying trivia.0002_fill_in_the_blank_question... OK
+  Applying trivia.0003_quiz_time_limit... OK
+  Applying trivia.0004_restore_quiz_attempt_contract... OK
+  Applying trivia.0005_anonymous_attempt_state... OK
+  Applying trivia.0006_user_auth_link... OK
+  Applying trivia.0007_quiz_sharing... OK
+  Applying trivia.0008_wrong_answers_score_zero... OK
+  Applying trivia.0009_history_and_profile... OK
+  Applying trivia.0010_qa_dashboard_import... OK
+  Applying trivia.0011_passwordrecoverylimit...test_guest_cannot_read_users_or_results (trivia.test_accounts.AuthorizationTests.test_guest_cannot_read_users_or_results) ... ok
+test_user_cannot_read_other_users_results (trivia.test_accounts.AuthorizationTests.test_user_cannot_read_other_users_results) ... ok
+test_user_sees_only_self (trivia.test_accounts.AuthorizationTests.test_user_sees_only_self) ... ok
+test_existing_users_get_auth_accounts_and_keep_ids (trivia.test_accounts.BackfillMigrationTests.test_existing_users_get_auth_accounts_and_keep_ids) ... ok
+test_auth_posts_require_csrf_token (trivia.test_accounts.CsrfTests.test_auth_posts_require_csrf_token) ... ok
+test_cookie_authenticated_api_write_requires_csrf (trivia.test_accounts.CsrfTests.test_cookie_authenticated_api_write_requires_csrf) ... ok
+test_csrf_token_allows_register_and_logout (trivia.test_accounts.CsrfTests.test_csrf_token_allows_register_and_logout) ... ok
+test_get_does_not_change_state (trivia.test_accounts.CsrfTests.test_get_does_not_change_state) ... ok
+test_guest_can_browse_catalog_and_pages (trivia.test_accounts.GuestStillWorksTests.test_guest_can_browse_catalog_and_pages) ... ok
+test_deactivated_while_signed_in_loses_access (trivia.test_accounts.LoginTests.test_deactivated_while_signed_in_loses_access) ... ok
+test_failed_login_is_generic (trivia.test_accounts.LoginTests.test_failed_login_is_generic) ... ok
+test_inactive_auth_user_cannot_sign_in (trivia.test_accounts.LoginTests.test_inactive_auth_user_cannot_sign_in) ... ok
+test_inactive_profile_cannot_sign_in (trivia.test_accounts.LoginTests.test_inactive_profile_cannot_sign_in) ... ok
+test_login_by_username_or_email (trivia.test_accounts.LoginTests.test_login_by_username_or_email) ... ok
+test_non_string_credentials_do_not_crash (trivia.test_accounts.LoginTests.test_non_string_credentials_do_not_crash) ... ok
+test_session_continues_across_requests (trivia.test_accounts.LoginTests.test_session_continues_across_requests) ... ok
+test_logout_invalidates_session_server_side (trivia.test_accounts.LogoutTests.test_logout_invalidates_session_server_side) ... ok
+test_duplicate_email_ignores_case (trivia.test_accounts.RegistrationTests.test_duplicate_email_ignores_case) ... ok
+test_duplicate_username_ignores_case (trivia.test_accounts.RegistrationTests.test_duplicate_username_ignores_case) ... ok
+test_field_errors_are_readable_and_per_field (trivia.test_accounts.RegistrationTests.test_field_errors_are_readable_and_per_field) ... ok
+test_malformed_body_is_rejected (trivia.test_accounts.RegistrationTests.test_malformed_body_is_rejected) ... ok
+test_password_is_hashed_and_never_returned (trivia.test_accounts.RegistrationTests.test_password_is_hashed_and_never_returned) ... ok
+test_password_policy (trivia.test_accounts.RegistrationTests.test_password_policy) ... ok
+test_register_creates_linked_account_and_signs_in (trivia.test_accounts.RegistrationTests.test_register_creates_linked_account_and_signs_in) ... ok
+test_retry_of_same_request_does_not_create_second_account (trivia.test_accounts.RegistrationTests.test_retry_of_same_request_does_not_create_second_account) ... ok
+test_username_and_email_are_normalized (trivia.test_accounts.RegistrationTests.test_username_and_email_are_normalized) ... ok
+test_username_length_boundaries (trivia.test_accounts.RegistrationTests.test_username_length_boundaries) ... ok
+test_cleared_session_cannot_resume_old_attempt_and_restart_is_separate (trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_cleared_session_cannot_resume_old_attempt_and_restart_is_separate)
+TC-S2-ATT-014: expired/cleared session loses access without deleting records. ... ok
+test_completion_persists_unanswered_rows_and_rejects_late_submissions (trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_completion_persists_unanswered_rows_and_rejects_late_submissions)
+TC-S2-ATT-011: completion is idempotent and persists an ordered summary. ... ok
+test_free_response_normalization_and_correct_answer_reveal_after_submit (trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_free_response_normalization_and_correct_answer_reveal_after_submit)
+TC-S2-ATT-010: free response is case/whitespace-insensitive and stored normalized. ... ok
+test_idempotent_retry_does_not_duplicate_or_rescore (trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_idempotent_retry_does_not_duplicate_or_rescore)
+TC-S2-ATT-008: identical network retries return the saved response. ... ok
+test_public_quiz_payload_does_not_disclose_answer_key (trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_public_quiz_payload_does_not_disclose_answer_key)
+TC-S2-ATT-013: answer keys remain server-side until a submission is accepted. ... ok
+test_question_order_and_position_enforced (trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_question_order_and_position_enforced)
+TC-S2-ATT-007: forged/out-of-order question IDs are rejected. ... ok
+test_same_question_cannot_be_changed_on_retry (trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_same_question_cannot_be_changed_on_retry)
+TC-S2-ATT-015: a retry with a different answer cannot overwrite saved state. ... ok
+test_timeout_deadline_is_server_enforced (trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_timeout_deadline_is_server_enforced)
+TC-S2-ATT-012: a late answer records a timeout rather than being graded. ... ok
+test_two_guest_sessions_cannot_read_or_mutate_each_other (trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_two_guest_sessions_cannot_read_or_mutate_each_other)
+TC-S2-ATT-006: session ownership, not the public numeric ID, authorizes access. ... ok
+test_wrong_answer_scores_zero_and_invalid_choice_is_rejected (trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_wrong_answer_scores_zero_and_invalid_choice_is_rejected)
+TC-S2-ATT-009: scoring is server-derived; a wrong answer scores 0 (Sprint 3 rule, was -1). ... ok
+test_TC_S2_BVA_M1 (trivia.test_boundaries.ModelDatabaseBoundaryTests.test_TC_S2_BVA_M1)
+TC-S2-BVA-M1: model full_clean rejects title length 256. ... ok
+test_TC_S2_BVA_M2 (trivia.test_boundaries.ModelDatabaseBoundaryTests.test_TC_S2_BVA_M2)
+TC-S2-BVA-M2: SQLite save does not enforce varchar length 255. ... ok
+test_TC_S2_BVA_I1 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I1)
+TC-S2-BVA-I1: correct_index=-1, valid=False ... ok
+test_TC_S2_BVA_I2 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I2)
+TC-S2-BVA-I2: correct_index=0, valid=True ... ok
+test_TC_S2_BVA_I3 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I3)
+TC-S2-BVA-I3: correct_index=1, valid=True ... ok
+test_TC_S2_BVA_I4 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I4)
+TC-S2-BVA-I4: correct_index=2, valid=True ... ok
+test_TC_S2_BVA_I5 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I5)
+TC-S2-BVA-I5: correct_index=3, valid=False ... ok
+test_TC_S2_BVA_P1 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P1)
+TC-S2-BVA-P1: points=0, valid=False ... ok
+test_TC_S2_BVA_P2 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P2)
+TC-S2-BVA-P2: points=1, valid=True ... ok
+test_TC_S2_BVA_P3 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P3)
+TC-S2-BVA-P3: points=2, valid=True ... ok
+test_TC_S2_BVA_T1 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T1)
+TC-S2-BVA-T1: title=0, valid=False ... ok
+test_TC_S2_BVA_T2 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T2)
+TC-S2-BVA-T2: title=1, valid=True ... ok
+test_TC_S2_BVA_T3 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T3)
+TC-S2-BVA-T3: title=2, valid=True ... ok
+test_TC_S2_BVA_T4 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T4)
+TC-S2-BVA-T4: title=254, valid=True ... ok
+test_TC_S2_BVA_T5 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T5)
+TC-S2-BVA-T5: title=255, valid=True ... ok
+test_TC_S2_BVA_T6 (trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T6)
+TC-S2-BVA-T6: title=256, valid=False ... ok
+test_TC_CAT_API_001_trimmed_partial_case_insensitive_search_and_description (trivia.test_catalog.CatalogTests.test_TC_CAT_API_001_trimmed_partial_case_insensitive_search_and_description) ... ok
+test_TC_CAT_API_002_category_only (trivia.test_catalog.CatalogTests.test_TC_CAT_API_002_category_only) ... ok
+test_TC_CAT_API_003_difficulty_matches_any_question_and_reports_mixed (trivia.test_catalog.CatalogTests.test_TC_CAT_API_003_difficulty_matches_any_question_and_reports_mixed) ... ok
+test_TC_CAT_API_004_combined_filters_use_and (trivia.test_catalog.CatalogTests.test_TC_CAT_API_004_combined_filters_use_and) ... ok
+test_TC_CAT_API_005_blank_filters_reset_and_no_matches (trivia.test_catalog.CatalogTests.test_TC_CAT_API_005_blank_filters_reset_and_no_matches) ... ok
+test_TC_CAT_API_006_unlisted_never_in_catalog_even_for_owner (trivia.test_catalog.CatalogTests.test_TC_CAT_API_006_unlisted_never_in_catalog_even_for_owner) ... ok
+test_TC_CAT_API_007_filters_apply_to_all_pages_with_stable_tie_order (trivia.test_catalog.CatalogTests.test_TC_CAT_API_007_filters_apply_to_all_pages_with_stable_tie_order) ... ok
+test_TC_CAT_API_008_special_characters_are_literal (trivia.test_catalog.CatalogTests.test_TC_CAT_API_008_special_characters_are_literal) ... ok
+test_TC_CAT_API_009_invalid_filters_and_page_are_rejected (trivia.test_catalog.CatalogTests.test_TC_CAT_API_009_invalid_filters_and_page_are_rejected) ... ok
+test_TC_CAT_API_010_empty_quiz_has_no_difficulty_and_legacy_list_stays_array (trivia.test_catalog.CatalogTests.test_TC_CAT_API_010_empty_quiz_has_no_difficulty_and_legacy_list_stays_array) ... ok
+test_database_outage_returns_sanitized_503 (trivia.test_deployment.DeploymentHealthTests.test_database_outage_returns_sanitized_503) ... ok
+test_health_reports_running_commit_after_database_query (trivia.test_deployment.DeploymentHealthTests.test_health_reports_running_commit_after_database_query) ... ok
+test_TC_S2_EP_AS_001_correct_multiple_choice_option (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_001_correct_multiple_choice_option)
+Valid answer class: option belonging to current MC question and correct. ... ok
+test_TC_S2_EP_AS_002_wrong_multiple_choice_option (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_002_wrong_multiple_choice_option)
+Valid answer class: option belonging to current MC question but incorrect. ... ok
+test_TC_S2_EP_AS_003_nonexistent_multiple_choice_option (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_003_nonexistent_multiple_choice_option)
+Invalid answer class: option ID does not exist. ... ok
+test_TC_S2_EP_AS_004_option_from_another_question (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_004_option_from_another_question)
+Invalid answer class: option exists but belongs to a different question. ... ok
+test_TC_S2_EP_AS_005_true_false_true_value (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_005_true_false_true_value)
+Valid true/false class: case-insensitive true literal on current question. ... ok
+test_TC_S2_EP_AS_006_true_false_false_value (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_006_true_false_false_value)
+Valid true/false class: false literal, graded against the stored key. ... ok
+test_TC_S2_EP_AS_007_invalid_true_false_literal (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_007_invalid_true_false_literal)
+Invalid true/false class: non-boolean literal is rejected. ... ok
+test_TC_S2_EP_AS_008_accepted_free_response_with_case_and_space_variation (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_008_accepted_free_response_with_case_and_space_variation)
+Valid free-response class: accepted answer after normalization. ... ok
+test_TC_S2_EP_AS_009_nonmatching_nonempty_free_response_is_valid_but_wrong (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_009_nonmatching_nonempty_free_response_is_valid_but_wrong)
+Valid syntax class: nonempty free text is accepted and graded incorrect. ... ok
+test_TC_S2_EP_AS_010_empty_answer_is_invalid (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_010_empty_answer_is_invalid)
+Invalid answer class: empty/whitespace-only response is rejected. ... ok
+test_TC_S2_EP_QS_001_existing_quiz_with_questions_is_valid (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_001_existing_quiz_with_questions_is_valid)
+Valid quiz selection class: existing playable quiz ID. ... ok
+test_TC_S2_EP_QS_002_unknown_quiz_id_is_invalid (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_002_unknown_quiz_id_is_invalid)
+Invalid quiz selection class: positive ID with no matching quiz. ... ok
+test_TC_S2_EP_QS_003_non_integer_quiz_id_is_invalid (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_003_non_integer_quiz_id_is_invalid)
+Invalid quiz selection class: malformed ID. ... ok
+test_TC_S2_EP_QS_004_quiz_without_questions_is_not_playable (trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_004_quiz_without_questions_is_not_playable)
+Invalid quiz selection class: existing quiz with no questions. ... ok
+test_generic_question_add_is_forbidden (trivia.test_gameplay_contracts.AdminQuestionContractTests.test_generic_question_add_is_forbidden) ... ok
+test_quiz_inline_cannot_create_generic_questions (trivia.test_gameplay_contracts.AdminQuestionContractTests.test_quiz_inline_cannot_create_generic_questions) ... ok
+test_typed_admin_creation_assigns_the_matching_discriminator (trivia.test_gameplay_contracts.AdminQuestionContractTests.test_typed_admin_creation_assigns_the_matching_discriminator) ... ok
+test_correct_flag_fallback_grades_and_persists_correct_answer (trivia.test_gameplay_contracts.TerminalGradingContractTests.test_correct_flag_fallback_grades_and_persists_correct_answer) ... ok
+test_explicit_correct_option_takes_precedence_over_legacy_flag (trivia.test_gameplay_contracts.TerminalGradingContractTests.test_explicit_correct_option_takes_precedence_over_legacy_flag) ... ok
+test_untyped_question_is_rejected_before_creating_attempt (trivia.test_gameplay_contracts.TerminalGradingContractTests.test_untyped_question_is_rejected_before_creating_attempt) ... ok
+test_wrong_answer_feedback_uses_correct_flag_fallback (trivia.test_gameplay_contracts.TerminalGradingContractTests.test_wrong_answer_feedback_uses_correct_flag_fallback) ... ok
+test_attempt_started_as_guest_then_signed_in_stays_unlinked (trivia.test_history.HistoryAccessTests.test_attempt_started_as_guest_then_signed_in_stays_unlinked) ... ok
+test_guest_attempts_never_appear_in_anyones_history (trivia.test_history.HistoryAccessTests.test_guest_attempts_never_appear_in_anyones_history) ... ok
+test_guest_is_refused_on_list_and_detail (trivia.test_history.HistoryAccessTests.test_guest_is_refused_on_list_and_detail) ... ok
+test_history_is_read_only (trivia.test_history.HistoryAccessTests.test_history_is_read_only) ... ok
+test_new_account_has_an_empty_history (trivia.test_history.HistoryAccessTests.test_new_account_has_an_empty_history) ... ok
+test_other_users_attempt_is_not_listed_and_detail_is_404 (trivia.test_history.HistoryAccessTests.test_other_users_attempt_is_not_listed_and_detail_is_404) ... ok
+test_changing_a_question_does_not_change_the_saved_summary (trivia.test_history.HistoryDetailTests.test_changing_a_question_does_not_change_the_saved_summary) ... ok
+test_deleting_the_quiz_keeps_the_result_readable (trivia.test_history.HistoryDetailTests.test_deleting_the_quiz_keeps_the_result_readable) ... ok
+test_editing_the_quiz_keeps_the_title_the_attempt_was_played_under (trivia.test_history.HistoryDetailTests.test_editing_the_quiz_keeps_the_title_the_attempt_was_played_under) ... ok
+test_incomplete_attempt_detail_is_404 (trivia.test_history.HistoryDetailTests.test_incomplete_attempt_detail_is_404) ... ok
+test_rows_saved_before_snapshots_show_an_honest_placeholder (trivia.test_history.HistoryDetailTests.test_rows_saved_before_snapshots_show_an_honest_placeholder) ... ok
+test_summary_has_prompts_answers_correctness_points_and_total (trivia.test_history.HistoryDetailTests.test_summary_has_prompts_answers_correctness_points_and_total) ... ok
+test_bad_paging_input_is_refused (trivia.test_history.HistoryListTests.test_bad_paging_input_is_refused) ... ok
+test_completed_attempt_has_title_time_points_and_percent (trivia.test_history.HistoryListTests.test_completed_attempt_has_title_time_points_and_percent) ... ok
+test_default_page_size_is_20_with_next_and_previous (trivia.test_history.HistoryListTests.test_default_page_size_is_20_with_next_and_previous) ... ok
+test_in_progress_and_abandoned_attempts_are_not_listed (trivia.test_history.HistoryListTests.test_in_progress_and_abandoned_attempts_are_not_listed) ... ok
+test_newest_first_and_ties_are_stable (trivia.test_history.HistoryListTests.test_newest_first_and_ties_are_stable) ... ok
+test_viewing_history_does_not_change_saved_results (trivia.test_history.HistoryListTests.test_viewing_history_does_not_change_saved_results) ... ok
+test_zero_denominator_has_no_percent (trivia.test_history.HistoryListTests.test_zero_denominator_has_no_percent) ... ok
+test_deleting_a_quiz_with_attempts_no_longer_errors_for_guests (trivia.test_history.SnapshotAndBackfillTests.test_deleting_a_quiz_with_attempts_no_longer_errors_for_guests) ... ok
+test_new_responses_and_attempts_store_snapshots (trivia.test_history.SnapshotAndBackfillTests.test_new_responses_and_attempts_store_snapshots) ... ok
+test_TC_PW_BE_001_wrong_current_password_preserves_hash (trivia.test_passwords.PasswordTests.test_TC_PW_BE_001_wrong_current_password_preserves_hash) ... ok
+test_TC_PW_BE_002_guests_and_cross_account_credentials_cannot_change_target (trivia.test_passwords.PasswordTests.test_TC_PW_BE_002_guests_and_cross_account_credentials_cannot_change_target) ... ok
+test_TC_PW_BE_003_policy_mismatch_and_same_password_preserve_hash (trivia.test_passwords.PasswordTests.test_TC_PW_BE_003_policy_mismatch_and_same_password_preserve_hash) ... ok
+test_TC_PW_BE_004_change_rotates_current_session_and_invalidates_others (trivia.test_passwords.PasswordTests.test_TC_PW_BE_004_change_rotates_current_session_and_invalidates_others) ... ok
+test_TC_PW_BE_005_confirmation_matches_and_only_known_account_receives_mail (trivia.test_passwords.PasswordTests.test_TC_PW_BE_005_confirmation_matches_and_only_known_account_receives_mail) ... ok
+test_TC_PW_BE_006_invalid_expired_and_reused_links (trivia.test_passwords.PasswordTests.test_TC_PW_BE_006_invalid_expired_and_reused_links) ... ok
+test_TC_PW_BE_007_reset_policy_and_success_invalidate_sessions_without_sign_in (trivia.test_passwords.PasswordTests.test_TC_PW_BE_007_reset_policy_and_success_invalidate_sessions_without_sign_in) ... ok
+test_TC_PW_BE_008_csrf_required_on_each_write_and_link_check (trivia.test_passwords.PasswordTests.test_TC_PW_BE_008_csrf_required_on_each_write_and_link_check) ... ok
+test_TC_PW_BE_009_limits_by_email_and_ip_with_generic_confirmation (trivia.test_passwords.PasswordTests.test_TC_PW_BE_009_limits_by_email_and_ip_with_generic_confirmation) ... ok
+test_TC_PW_BE_010_inactive_accounts_and_mail_failure_do_not_disclose_details (trivia.test_passwords.PasswordTests.test_TC_PW_BE_010_inactive_accounts_and_mail_failure_do_not_disclose_details) ... ok
+test_TC_PW_BE_011_recover_unusable_legacy_linked_credential (trivia.test_passwords.PasswordTests.test_TC_PW_BE_011_recover_unusable_legacy_linked_credential) ... ok
+test_backfill_copies_title_and_snapshots_onto_old_rows (trivia.test_profile.MigrationBackfillTests.test_backfill_copies_title_and_snapshots_onto_old_rows) ... ok
+test_boundary_lengths_are_accepted (trivia.test_profile.ProfileTests.test_boundary_lengths_are_accepted) ... ok
+test_cannot_edit_or_read_another_profile_by_sending_ids_or_usernames (trivia.test_profile.ProfileTests.test_cannot_edit_or_read_another_profile_by_sending_ids_or_usernames) ... ok
+test_change_persists_across_logout_and_login (trivia.test_profile.ProfileTests.test_change_persists_across_logout_and_login) ... ok
+test_csrf_is_required_for_cookie_authenticated_updates (trivia.test_profile.ProfileTests.test_csrf_is_required_for_cookie_authenticated_updates) ... ok
+test_edit_saves_normalizes_and_is_returned_everywhere (trivia.test_profile.ProfileTests.test_edit_saves_normalizes_and_is_returned_everywhere) ... ok
+test_existing_accounts_fall_back_to_their_username (trivia.test_profile.ProfileTests.test_existing_accounts_fall_back_to_their_username) ... ok
+test_guest_gets_401_and_no_private_data (trivia.test_profile.ProfileTests.test_guest_gets_401_and_no_private_data) ... ok
+test_inactive_user_cannot_use_the_profile (trivia.test_profile.ProfileTests.test_inactive_user_cannot_use_the_profile) ... ok
+test_markup_is_stored_as_plain_text (trivia.test_profile.ProfileTests.test_markup_is_stored_as_plain_text) ... ok
+test_other_methods_are_refused (trivia.test_profile.ProfileTests.test_other_methods_are_refused) ... ok
+test_owner_sees_username_email_and_fallback_display_name (trivia.test_profile.ProfileTests.test_owner_sees_username_email_and_fallback_display_name) ... ok
+test_responses_never_include_password_data_or_other_emails (trivia.test_profile.ProfileTests.test_responses_never_include_password_data_or_other_emails) ... ok
+test_retrying_the_same_save_creates_no_duplicate_records (trivia.test_profile.ProfileTests.test_retrying_the_same_save_creates_no_duplicate_records) ... ok
+test_validation_errors_are_readable_and_nothing_is_saved (trivia.test_profile.ProfileTests.test_validation_errors_are_readable_and_nothing_is_saved) ... ok
+test_TC_S4_QA_013_only_authorized_staff_see_page_and_api (trivia.test_qa_dashboard.AccessAndPageTests.test_TC_S4_QA_013_only_authorized_staff_see_page_and_api) ... ok
+test_TC_S4_QA_014_upload_refreshes_page_and_errors_are_shown (trivia.test_qa_dashboard.AccessAndPageTests.test_TC_S4_QA_014_upload_refreshes_page_and_errors_are_shown) ... ok
+test_TC_S4_QA_015_viewer_cannot_upload_and_get_does_not_import (trivia.test_qa_dashboard.AccessAndPageTests.test_TC_S4_QA_015_viewer_cannot_upload_and_get_does_not_import) ... ok
+test_TC_S4_QA_007_runner_writes_one_outcome_per_test (trivia.test_qa_dashboard.BackendRunnerTests.test_TC_S4_QA_007_runner_writes_one_outcome_per_test) ... ok
+test_TC_S4_QA_001_known_counts_and_pass_rate_formula (trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_001_known_counts_and_pass_rate_formula) ... ok
+test_TC_S4_QA_002_zero_executed_tests_give_unavailable_not_100 (trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_002_zero_executed_tests_give_unavailable_not_100) ... ok
+test_TC_S4_QA_003_retries_and_duplicate_jobs_count_once (trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_003_retries_and_duplicate_jobs_count_once) ... ok
+test_TC_S4_QA_004_unique_cases_versus_executions (trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_004_unique_cases_versus_executions) ... ok
+test_TC_S4_QA_005_failed_ci_job_marks_run_failed_even_with_no_failed_tests (trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_005_failed_ci_job_marks_run_failed_even_with_no_failed_tests) ... ok
+test_TC_S4_QA_006_playwright_json_statuses (trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_006_playwright_json_statuses) ... ok
+test_TC_S4_QA_008_malformed_or_missing_report_is_stored_as_error (trivia.test_qa_dashboard.ImportAndSourceTests.test_TC_S4_QA_008_malformed_or_missing_report_is_stored_as_error) ... ok
+test_TC_S4_QA_009_error_upload_keeps_last_good_snapshot_visible (trivia.test_qa_dashboard.ImportAndSourceTests.test_TC_S4_QA_009_error_upload_keeps_last_good_snapshot_visible) ... ok
+test_TC_S4_QA_010_old_runs_are_stale (trivia.test_qa_dashboard.ImportAndSourceTests.test_TC_S4_QA_010_old_runs_are_stale) ... ok
+test_TC_S4_QA_011_bug_scope_open_versus_resolved (trivia.test_qa_dashboard.ImportAndSourceTests.test_TC_S4_QA_011_bug_scope_open_versus_resolved) ... ok
+test_TC_S4_QA_012_import_command (trivia.test_qa_dashboard.ImportAndSourceTests.test_TC_S4_QA_012_import_command) ... ok
+test_choice_api_does_not_expose_correctness_flag (trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_choice_api_does_not_expose_correctness_flag)
+TC-S2-ATT-005: public choice listing does not expose the correct-answer flag. ... ok
+test_guest_attempt_and_answer_are_persisted_and_graded (trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_guest_attempt_and_answer_are_persisted_and_graded)
+TC-S2-ATT-001: guest attempt and answer persist with server-side grading. ... ok
+test_one_response_per_question_per_attempt (trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_one_response_per_question_per_attempt)
+TC-S2-ATT-003: identical retries reuse the one durable response. ... ok
+test_response_rejects_question_from_another_quiz (trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_response_rejects_question_from_another_quiz)
+TC-S2-ATT-002: an attempt cannot record an answer from another quiz. ... ok
+test_terminal_gameplay_persists_legacy_and_current_records (trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_terminal_gameplay_persists_legacy_and_current_records)
+TC-S2-ATT-004: CLI records a completed attempt and compatibility session answers. ... ok
+test_TC_S3_AVG_001_average_includes_own_result_and_rounds_to_one_decimal (trivia.test_quiz_average.QuizAverageTests.test_TC_S3_AVG_001_average_includes_own_result_and_rounds_to_one_decimal) ... ok
+test_TC_S3_AVG_002_abandoned_attempts_are_not_counted (trivia.test_quiz_average.QuizAverageTests.test_TC_S3_AVG_002_abandoned_attempts_are_not_counted) ... ok
+test_TC_S3_AVG_003_first_player_sees_own_score_as_the_average (trivia.test_quiz_average.QuizAverageTests.test_TC_S3_AVG_003_first_player_sees_own_score_as_the_average) ... ok
+test_TC_S3_AVG_004_average_is_per_quiz (trivia.test_quiz_average.QuizAverageTests.test_TC_S3_AVG_004_average_is_per_quiz) ... ok
+test_TC_S3_AVG_005_completing_twice_does_not_count_the_attempt_twice (trivia.test_quiz_average.QuizAverageTests.test_TC_S3_AVG_005_completing_twice_does_not_count_the_attempt_twice) ... ok
+test_TC_S3_SH_009_owner_changes_visibility (trivia.test_sharing.OwnerManagementTests.test_TC_S3_SH_009_owner_changes_visibility) ... ok
+test_TC_S3_SH_010_reset_link_stops_old_link (trivia.test_sharing.OwnerManagementTests.test_TC_S3_SH_010_reset_link_stops_old_link) ... ok
+test_TC_S3_SH_011_only_the_owner_manages_sharing_or_edits (trivia.test_sharing.OwnerManagementTests.test_TC_S3_SH_011_only_the_owner_manages_sharing_or_edits) ... ok
+test_TC_S3_SH_012_sharing_fields_cannot_be_set_through_plain_edits (trivia.test_sharing.OwnerManagementTests.test_TC_S3_SH_012_sharing_fields_cannot_be_set_through_plain_edits) ... ok
+test_TC_S3_SH_001_signed_in_user_publishes_unlisted_quiz_and_owns_it (trivia.test_sharing.PublishTests.test_TC_S3_SH_001_signed_in_user_publishes_unlisted_quiz_and_owns_it) ... ok
+test_TC_S3_SH_002_guest_cannot_publish_unlisted (trivia.test_sharing.PublishTests.test_TC_S3_SH_002_guest_cannot_publish_unlisted) ... ok
+test_TC_S3_SH_003_guest_still_publishes_public_quiz_without_owner (trivia.test_sharing.PublishTests.test_TC_S3_SH_003_guest_still_publishes_public_quiz_without_owner) ... ok
+test_TC_S3_SH_004_unlisted_quiz_is_not_listed_or_playable_by_id (trivia.test_sharing.VisibilityTests.test_TC_S3_SH_004_unlisted_quiz_is_not_listed_or_playable_by_id) ... ok
+test_TC_S3_SH_005_share_link_plays_unlisted_quiz_for_anyone (trivia.test_sharing.VisibilityTests.test_TC_S3_SH_005_share_link_plays_unlisted_quiz_for_anyone) ... ok
+test_TC_S3_SH_006_attempt_on_unlisted_quiz_requires_the_token (trivia.test_sharing.VisibilityTests.test_TC_S3_SH_006_attempt_on_unlisted_quiz_requires_the_token) ... ok
+test_TC_S3_SH_007_unknown_share_token_is_not_found (trivia.test_sharing.VisibilityTests.test_TC_S3_SH_007_unknown_share_token_is_not_found) ... ok
+test_TC_S3_SH_008_owner_sees_own_unlisted_quiz_and_mine_list (trivia.test_sharing.VisibilityTests.test_TC_S3_SH_008_owner_sees_own_unlisted_quiz_and_mine_list) ... ok
+test_play_and_check_api_contract (trivia.test_sprint2.QuizBuilderRegressionTests.test_play_and_check_api_contract)
+TC-S2-RF-003: locally demonstrate creation, safe play payload, grading. ... ok
+test_retired_check_endpoint_rejects_grading_without_an_attempt (trivia.test_sprint2.QuizBuilderRegressionTests.test_retired_check_endpoint_rejects_grading_without_an_attempt) ... ok
+test_subtypes_fields_and_grading (trivia.test_sprint2.QuizBuilderRegressionTests.test_subtypes_fields_and_grading)
+TC-S2-RF-001: all construction branches and persisted relationships. ... ok
+test_transaction_rolls_back_partial_build (trivia.test_sprint2.QuizBuilderRegressionTests.test_transaction_rolls_back_partial_build)
+TC-S2-RF-002: child persistence failure leaves no partial quiz/category. ... ok
+test_delete_question_removes_choices (trivia.tests.CascadeDeleteIntegrationTests.test_delete_question_removes_choices)
+Deleting a Question removes its Choices but NOT the Quiz. ... ok
+test_delete_quiz_preserves_game_sessions_without_quiz (trivia.tests.CascadeDeleteIntegrationTests.test_delete_quiz_preserves_game_sessions_without_quiz)
+Deleting a Quiz retains session history through the nullable quiz FK. ... ok
+test_delete_quiz_removes_choices (trivia.tests.CascadeDeleteIntegrationTests.test_delete_quiz_removes_choices)
+Deleting a Quiz cascades through Questions to remove all Choices. ... ok
+test_delete_quiz_removes_questions (trivia.tests.CascadeDeleteIntegrationTests.test_delete_quiz_removes_questions)
+TC-S1-016: Deleting a Quiz removes all its Questions. ... ok
+test_choice_creation_correct (trivia.tests.ChoiceModelTests.test_choice_creation_correct)
+A correct Choice can be created and is_correct is True. ... ok
+test_choice_creation_wrong (trivia.tests.ChoiceModelTests.test_choice_creation_wrong)
+A wrong Choice has is_correct == False. ... ok
+test_choice_str (trivia.tests.ChoiceModelTests.test_choice_str)
+TC-S1-006 (partial): Choice.__str__ returns choice text. ... ok
+test_only_one_correct_choice_per_question (trivia.tests.ChoiceModelTests.test_only_one_correct_choice_per_question)
+TC-S1-018: Filtering for is_correct=True returns exactly one choice. ... ok
+test_question_choices_reverse_relation (trivia.tests.ChoiceModelTests.test_question_choices_reverse_relation)
+question.choices contains exactly the choices created for it. ... ok
+test_no_correct_choice_filter_returns_none (trivia.tests.EmptyQuizIntegrationTests.test_no_correct_choice_filter_returns_none)
+Filtering is_correct=True on a question with no choices returns None. ... ok
+test_question_with_no_choices (trivia.tests.EmptyQuizIntegrationTests.test_question_with_no_choices)
+A question with no choices has an empty choices queryset. ... ok
+test_quiz_with_no_questions (trivia.tests.EmptyQuizIntegrationTests.test_quiz_with_no_questions)
+TC-S1-017: A newly created quiz has zero questions. ... ok
+test_correct_answer_recorded (trivia.tests.FullQuizFlowIntegrationTests.test_correct_answer_recorded)
+TC-S1-013: Selecting the correct choice is persisted in UserAnswer. ... ok
+test_multiple_user_answers_in_one_session (trivia.tests.FullQuizFlowIntegrationTests.test_multiple_user_answers_in_one_session)
+A GameSession can hold multiple UserAnswers (one per question). ... ok
+test_score_saved_after_calculate (trivia.tests.FullQuizFlowIntegrationTests.test_score_saved_after_calculate)
+TC-S1-012 (integration): Score from calculate_score is saved on GameSession. ... ok
+test_wrong_answer_recorded (trivia.tests.FullQuizFlowIntegrationTests.test_wrong_answer_recorded)
+TC-S1-014: Selecting the wrong choice is persisted in UserAnswer. ... ok
+test_game_session_creation (trivia.tests.GameSessionModelTests.test_game_session_creation)
+GameSession is saved with player name and default score of 0. ... ok
+test_game_session_score_update (trivia.tests.GameSessionModelTests.test_game_session_score_update)
+TC-S1-012: Score can be updated and saved on a GameSession. ... ok
+test_game_session_str (trivia.tests.GameSessionModelTests.test_game_session_str)
+TC-S1-006 (partial): GameSession.__str__ includes player name and quiz title. ... ok
+test_leaderboard_ordered_by_score_descending (trivia.tests.LeaderboardIntegrationTests.test_leaderboard_ordered_by_score_descending)
+Sessions for the same quiz ordered by -score match expected ranking. ... ok
+test_leaderboard_single_player (trivia.tests.LeaderboardIntegrationTests.test_leaderboard_single_player)
+A leaderboard with one player returns that player at the top. ... ok
+test_leaderboard_with_tied_scores (trivia.tests.LeaderboardIntegrationTests.test_leaderboard_with_tied_scores)
+Players with the same score both appear in leaderboard. ... ok
+test_correct_answer_outputs_correct_feedback (trivia.tests.PlayQuizCommandTests.test_correct_answer_outputs_correct_feedback)
+TC-S1-021: Selecting the correct choice prints "Correct!" and shows a positive final score. ... ok
+test_empty_name_defaults_to_guest (trivia.tests.PlayQuizCommandTests.test_empty_name_defaults_to_guest)
+TC-S1-025: Pressing Enter with no name sets player_name to "Guest". ... ok
+test_game_session_score_persisted_after_play (trivia.tests.PlayQuizCommandTests.test_game_session_score_persisted_after_play)
+TC-S1-027: After play_quiz completes, the GameSession in the DB has the correct non-zero score. ... ok
+test_invalid_answer_letter_counts_as_wrong (trivia.tests.PlayQuizCommandTests.test_invalid_answer_letter_counts_as_wrong)
+TC-S1-023: Entering a letter not in the choice list counts as wrong and saves a UserAnswer. ... ok
+test_invalid_quiz_selection_retries_until_valid (trivia.tests.PlayQuizCommandTests.test_invalid_quiz_selection_retries_until_valid)
+TC-S1-024: Entering a bad quiz number prints an error and re-prompts; valid entry proceeds. ... ok
+test_multi_question_quiz_all_answers_saved (trivia.tests.PlayQuizCommandTests.test_multi_question_quiz_all_answers_saved)
+TC-S1-026: A quiz with 3 questions saves 3 UserAnswers and computes the correct final score. ... ok
+test_no_quizzes_shows_message_and_exits (trivia.tests.PlayQuizCommandTests.test_no_quizzes_shows_message_and_exits)
+TC-S1-019: When the DB has no quizzes, the command prints a setup message and exits without prompting. ... ok
+test_quiz_with_no_questions_exits_early (trivia.tests.PlayQuizCommandTests.test_quiz_with_no_questions_exits_early)
+TC-S1-020: Playing a quiz with no questions shows a warning and returns without creating a GameSession. ... ok
+test_wrong_answer_outputs_incorrect_feedback_with_correct_text (trivia.tests.PlayQuizCommandTests.test_wrong_answer_outputs_incorrect_feedback_with_correct_text)
+TC-S1-022: Selecting the wrong choice prints "Incorrect." and shows the correct answer's text. ... ok
+test_question_creation (trivia.tests.QuestionModelTests.test_question_creation)
+Question is saved and linked to its Quiz. ... ok
+test_question_str (trivia.tests.QuestionModelTests.test_question_str)
+TC-S1-006 (partial): Question.__str__ returns the question text. ... ok
+test_quiz_questions_reverse_relation (trivia.tests.QuestionModelTests.test_quiz_questions_reverse_relation)
+Quiz.questions is the reverse FK queryset and contains the question. ... ok
+test_quiz_creation (trivia.tests.QuizModelTests.test_quiz_creation)
+Quiz object is saved with correct field values. ... ok
+test_quiz_str (trivia.tests.QuizModelTests.test_quiz_str)
+TC-S1-006 (partial): Quiz.__str__ returns the title. ... ok
+test_quiz_timestamps_set (trivia.tests.QuizModelTests.test_quiz_timestamps_set)
+created_at and updated_at are auto-populated on save. ... ok
+test_srs_gameplay_accept_player_submitted_answer (trivia.tests.SRSRequirementsTests.test_srs_gameplay_accept_player_submitted_answer)
+SRS (3) [essential]: The system shall accept the player's submitted answer for the current question. ... ok
+test_srs_gameplay_calculate_and_display_final_score (trivia.tests.SRSRequirementsTests.test_srs_gameplay_calculate_and_display_final_score)
+SRS (3) [essential]: Calculate and display player's final score at the end of the quiz. ... ok
+test_srs_gameplay_guest_can_play_without_account (trivia.tests.SRSRequirementsTests.test_srs_gameplay_guest_can_play_without_account)
+SRS (3) [essential]: A guest shall be able to play a quiz without creating an account. ... ok
+test_srs_gameplay_reveal_correct_answer_immediately_after_submit (trivia.tests.SRSRequirementsTests.test_srs_gameplay_reveal_correct_answer_immediately_after_submit)
+SRS (3) [essential]: Reveal the correct answer immediately after player submits an answer. ... ok
+test_srs_quiz_creation_multiple_choice_at_least_two_options_one_correct (trivia.tests.SRSRequirementsTests.test_srs_quiz_creation_multiple_choice_at_least_two_options_one_correct)
+SRS (1) [essential]: Multiple choice questions with at least two answer options and exactly one correct answer. ... ok
+test_srs_quiz_creation_title_is_mandatory (trivia.tests.SRSRequirementsTests.test_srs_quiz_creation_title_is_mandatory)
+SRS (1) [essential]: Every quiz shall have a title. ... ok
+test_srs_quiz_creation_title_max_length_enforced (trivia.tests.SRSRequirementsTests.test_srs_quiz_creation_title_max_length_enforced)
+SRS (1) [essential]: Every quiz shall have a title (up to max length). ... ok
+test_srs_quiz_publishing_appears_in_playable_quizzes_list (trivia.tests.SRSRequirementsTests.test_srs_quiz_publishing_appears_in_playable_quizzes_list)
+SRS (2) [essential]: Published quizzes appear in the list of playable quizzes. ... ok
+test_srs_system_qualities_handle_50_concurrent_players (trivia.tests.SRSRequirementsTests.test_srs_system_qualities_handle_50_concurrent_players)
+SRS (4) [essential]: The system shall be able to handle 50 users playing at a time without lag. ... ok
+test_srs_system_qualities_question_transition_under_one_second (trivia.tests.SRSRequirementsTests.test_srs_system_qualities_question_transition_under_one_second)
+SRS (4) [essential]: The system shall load the next question within 1 second of previous answer submission. ... ok
+test_all_correct (trivia.tests.ScoreCalculatorTests.test_all_correct)
+TC-S1-007: All correct answers — score equals correct count. ... ok
+test_all_wrong (trivia.tests.ScoreCalculatorTests.test_all_wrong)
+TC-S1-008: All wrong answers — score is negative (correct - wrong = 0 - 5 = -5). ... ok
+test_equal_correct_and_wrong (trivia.tests.ScoreCalculatorTests.test_equal_correct_and_wrong)
+Equal correct and wrong answers — score equals 0 (correct - wrong = 3 - 3 = 0). ... ok
+test_mixed_answers (trivia.tests.ScoreCalculatorTests.test_mixed_answers)
+TC-S1-009: Mixed — score = correct - wrong. ... ok
+test_returns_player_name_unchanged (trivia.tests.ScoreCalculatorTests.test_returns_player_name_unchanged)
+TC-S1-011: calculate_score returns the exact name passed in. ... ok
+test_single_correct (trivia.tests.ScoreCalculatorTests.test_single_correct)
+Single correct answer — score is 1. ... ok
+test_single_wrong (trivia.tests.ScoreCalculatorTests.test_single_wrong)
+Single wrong answer — score is -1 (correct - wrong = 0 - 1 = -1). ... ok
+test_zero_questions (trivia.tests.ScoreCalculatorTests.test_zero_questions)
+TC-S1-010: Zero questions answered — score is 0 (no divide-by-zero). ... ok
+test_user_answer_creation_correct (trivia.tests.UserAnswerModelTests.test_user_answer_creation_correct)
+UserAnswer can be created linking session, question, and correct choice. ... ok
+test_user_answer_creation_wrong (trivia.tests.UserAnswerModelTests.test_user_answer_creation_wrong)
+UserAnswer can be created with an incorrect choice. ... ok
+test_user_answer_str (trivia.tests.UserAnswerModelTests.test_user_answer_str)
+TC-S1-006 (partial): UserAnswer.__str__ contains player name, question text, and choice. ... ok
+test_TC_S3_AVG_006_complete_works_without_an_outer_transaction (trivia.test_quiz_average.CompleteAttemptOutsideTestTransactionTests.test_TC_S3_AVG_006_complete_works_without_an_outer_transaction) ... ok
+
+----------------------------------------------------------------------
+Ran 233 tests in 14.805s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
