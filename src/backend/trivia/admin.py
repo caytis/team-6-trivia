@@ -169,3 +169,58 @@ class QuizResponseAdmin(admin.ModelAdmin):
 class UserAnswerAdmin(admin.ModelAdmin):
     list_display = ("game_session", "question", "selected_choice", "answered_at")
     list_filter = ("answered_at",)
+
+
+# ---------- Staff QA dashboard (Sprint 4) ----------
+from django.contrib import messages  # noqa: E402
+from django.core.exceptions import PermissionDenied  # noqa: E402
+from django.shortcuts import redirect  # noqa: E402
+from django.template.response import TemplateResponse  # noqa: E402
+from django.urls import path, reverse  # noqa: E402
+
+from . import qa_dashboard, qa_report  # noqa: E402
+from .models import QaImport  # noqa: E402
+
+
+@admin.register(QaImport)
+class QaDashboardAdmin(admin.ModelAdmin):
+    """Read-only QA dashboard. Viewing needs the 'view QA dashboard import' permission (superusers have it);
+    uploading a new snapshot needs 'add QA dashboard import'."""
+
+    def has_add_permission(self, request):
+        return False  # uploads go through the dashboard's form, not the generic add form
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def get_urls(self):
+        return [path("upload/", self.admin_site.admin_view(self.upload_view), name="trivia_qaimport_upload")] + super().get_urls()
+
+    def changelist_view(self, request, extra_context=None):
+        if not self.has_view_permission(request):
+            raise PermissionDenied
+        context = {**self.admin_site.each_context(request), **qa_dashboard.dashboard_data(),
+                   "title": "QA dashboard", "opts": self.model._meta,
+                   "can_upload": request.user.has_perm("trivia.add_qaimport")}
+        return TemplateResponse(request, "admin/trivia/qaimport/dashboard.html", context)
+
+    def upload_view(self, request):
+        if request.method != "POST":
+            return redirect("admin:trivia_qaimport_changelist")
+        if not request.user.has_perm("trivia.add_qaimport"):
+            raise PermissionDenied
+        uploads = [(request.FILES.get("tests"), QaImport.Kind.TESTS), (request.FILES.get("bugs"), QaImport.Kind.BUGS)]
+        if not any(f for f, _ in uploads):
+            messages.error(request, "Choose a test report (qa-report.json), a defect log (bugs.csv), or both.")
+        for upload, kind in uploads:
+            if not upload:
+                continue
+            try:
+                qa_dashboard.import_upload(upload, kind, request.user)
+                messages.success(request, f"Imported {upload.name}.")
+            except qa_report.ReportError as exc:
+                messages.error(request, f"{upload.name} was not imported: {exc}")
+        return redirect(reverse("admin:trivia_qaimport_changelist"))

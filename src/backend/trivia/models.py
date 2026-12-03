@@ -591,3 +591,35 @@ class QuizResponse(models.Model):
 
     def __str__(self):
         return f"Attempt {self.attempt_id} — Question {self.question_id}"
+
+
+class QaImport(models.Model):
+    """A manually imported snapshot for the staff QA dashboard (a CI test report or the defect log).
+
+    Failed imports are kept too, so the dashboard can show the error instead of silently
+    falling back to older data. Nothing here is live: each row is a dated snapshot.
+    """
+
+    class Kind(models.TextChoices):
+        TESTS = "TESTS", "Test report"
+        BUGS = "BUGS", "Defect log"
+
+    id = models.AutoField(primary_key=True)
+    kind = models.CharField(max_length=5, choices=Kind.choices)
+    source_name = models.CharField(max_length=255)
+    imported_at = models.DateTimeField(auto_now_add=True)
+    imported_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL, null=True, blank=True)
+    ok = models.BooleanField(default=False)
+    error = models.TextField(blank=True)
+    data = models.JSONField(null=True, blank=True)
+    run_commit = models.CharField(max_length=64, blank=True)
+    run_branch = models.CharField(max_length=255, blank=True)
+    run_started_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ("-imported_at", "-id")
+        verbose_name = "QA dashboard import"
+        verbose_name_plural = "QA dashboard"
+
+    def __str__(self):
+        return f"{self.get_kind_display()} {self.source_name} ({'ok' if self.ok else 'error'})"

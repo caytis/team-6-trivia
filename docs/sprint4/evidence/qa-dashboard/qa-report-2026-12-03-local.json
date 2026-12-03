@@ -1,0 +1,1419 @@
+{
+ "schema": "team6-qa-report/1",
+ "generated_at": "2026-12-03T19:49:29.661304+00:00",
+ "run": {
+  "source": "local",
+  "commit": "1d929e9805fced75cb20ca7f6f9633e094d658be",
+  "branch": "main",
+  "uncommitted_changes": true,
+  "run_url": "",
+  "started_at": "2026-12-03T19:44:53.766694+00:00",
+  "job_results": {
+   "backend": "success",
+   "browser": "success"
+  }
+ },
+ "suites": [
+  {
+   "name": "Django / sqlite",
+   "kind": "backend",
+   "scope": "trivia app, SQLite test database",
+   "started_at": "2026-12-03T19:44:53.766694+00:00",
+   "duration_s": 51.496,
+   "cases": [
+    {
+     "id": "trivia.test_accounts.AuthorizationTests.test_guest_cannot_read_users_or_results",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.AuthorizationTests.test_user_cannot_read_other_users_results",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.AuthorizationTests.test_user_sees_only_self",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.BackfillMigrationTests.test_existing_users_get_auth_accounts_and_keep_ids",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.CsrfTests.test_auth_posts_require_csrf_token",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.CsrfTests.test_cookie_authenticated_api_write_requires_csrf",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.CsrfTests.test_csrf_token_allows_register_and_logout",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.CsrfTests.test_get_does_not_change_state",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.GuestStillWorksTests.test_guest_can_browse_catalog_and_pages",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.LoginTests.test_deactivated_while_signed_in_loses_access",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.LoginTests.test_failed_login_is_generic",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.LoginTests.test_inactive_auth_user_cannot_sign_in",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.LoginTests.test_inactive_profile_cannot_sign_in",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.LoginTests.test_login_by_username_or_email",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.LoginTests.test_non_string_credentials_do_not_crash",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.LoginTests.test_session_continues_across_requests",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.LogoutTests.test_logout_invalidates_session_server_side",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.RegistrationTests.test_duplicate_email_ignores_case",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.RegistrationTests.test_duplicate_username_ignores_case",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.RegistrationTests.test_field_errors_are_readable_and_per_field",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.RegistrationTests.test_malformed_body_is_rejected",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.RegistrationTests.test_password_is_hashed_and_never_returned",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.RegistrationTests.test_password_policy",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.RegistrationTests.test_register_creates_linked_account_and_signs_in",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.RegistrationTests.test_retry_of_same_request_does_not_create_second_account",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.RegistrationTests.test_username_and_email_are_normalized",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_accounts.RegistrationTests.test_username_length_boundaries",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_cleared_session_cannot_resume_old_attempt_and_restart_is_separate",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_completion_persists_unanswered_rows_and_rejects_late_submissions",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_free_response_normalization_and_correct_answer_reveal_after_submit",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_idempotent_retry_does_not_duplicate_or_rescore",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_public_quiz_payload_does_not_disclose_answer_key",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_question_order_and_position_enforced",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_same_question_cannot_be_changed_on_retry",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_timeout_deadline_is_server_enforced",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_two_guest_sessions_cannot_read_or_mutate_each_other",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_anonymous_attempt_state.AnonymousAttemptStateTests.test_wrong_answer_scores_zero_and_invalid_choice_is_rejected",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ModelDatabaseBoundaryTests.test_TC_S2_BVA_M1",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ModelDatabaseBoundaryTests.test_TC_S2_BVA_M2",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I1",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I2",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I3",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I4",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_I5",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P1",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P2",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_P3",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T1",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T2",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T3",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T4",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T5",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_boundaries.ValidationBoundaryTests.test_TC_S2_BVA_T6",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_catalog.CatalogTests.test_TC_CAT_API_001_trimmed_partial_case_insensitive_search_and_description",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_catalog.CatalogTests.test_TC_CAT_API_002_category_only",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_catalog.CatalogTests.test_TC_CAT_API_003_difficulty_matches_any_question_and_reports_mixed",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_catalog.CatalogTests.test_TC_CAT_API_004_combined_filters_use_and",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_catalog.CatalogTests.test_TC_CAT_API_005_blank_filters_reset_and_no_matches",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_catalog.CatalogTests.test_TC_CAT_API_006_unlisted_never_in_catalog_even_for_owner",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_catalog.CatalogTests.test_TC_CAT_API_007_filters_apply_to_all_pages_with_stable_tie_order",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_catalog.CatalogTests.test_TC_CAT_API_008_special_characters_are_literal",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_catalog.CatalogTests.test_TC_CAT_API_009_invalid_filters_and_page_are_rejected",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_catalog.CatalogTests.test_TC_CAT_API_010_empty_quiz_has_no_difficulty_and_legacy_list_stays_array",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_deployment.DeploymentHealthTests.test_database_outage_returns_sanitized_503",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_deployment.DeploymentHealthTests.test_health_reports_running_commit_after_database_query",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_001_correct_multiple_choice_option",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_002_wrong_multiple_choice_option",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_003_nonexistent_multiple_choice_option",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_004_option_from_another_question",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_005_true_false_true_value",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_006_true_false_false_value",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_007_invalid_true_false_literal",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_008_accepted_free_response_with_case_and_space_variation",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_009_nonmatching_nonempty_free_response_is_valid_but_wrong",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_AS_010_empty_answer_is_invalid",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_001_existing_quiz_with_questions_is_valid",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_002_unknown_quiz_id_is_invalid",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_003_non_integer_quiz_id_is_invalid",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_equivalence_partitions.GuestInputEquivalencePartitionTests.test_TC_S2_EP_QS_004_quiz_without_questions_is_not_playable",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_gameplay_contracts.AdminQuestionContractTests.test_generic_question_add_is_forbidden",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_gameplay_contracts.AdminQuestionContractTests.test_quiz_inline_cannot_create_generic_questions",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_gameplay_contracts.AdminQuestionContractTests.test_typed_admin_creation_assigns_the_matching_discriminator",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_gameplay_contracts.TerminalGradingContractTests.test_correct_flag_fallback_grades_and_persists_correct_answer",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_gameplay_contracts.TerminalGradingContractTests.test_explicit_correct_option_takes_precedence_over_legacy_flag",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_gameplay_contracts.TerminalGradingContractTests.test_untyped_question_is_rejected_before_creating_attempt",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_gameplay_contracts.TerminalGradingContractTests.test_wrong_answer_feedback_uses_correct_flag_fallback",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryAccessTests.test_attempt_started_as_guest_then_signed_in_stays_unlinked",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryAccessTests.test_guest_attempts_never_appear_in_anyones_history",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryAccessTests.test_guest_is_refused_on_list_and_detail",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryAccessTests.test_history_is_read_only",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryAccessTests.test_new_account_has_an_empty_history",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryAccessTests.test_other_users_attempt_is_not_listed_and_detail_is_404",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryDetailTests.test_changing_a_question_does_not_change_the_saved_summary",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryDetailTests.test_deleting_the_quiz_keeps_the_result_readable",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryDetailTests.test_editing_the_quiz_keeps_the_title_the_attempt_was_played_under",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryDetailTests.test_incomplete_attempt_detail_is_404",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryDetailTests.test_rows_saved_before_snapshots_show_an_honest_placeholder",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryDetailTests.test_summary_has_prompts_answers_correctness_points_and_total",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryListTests.test_bad_paging_input_is_refused",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryListTests.test_completed_attempt_has_title_time_points_and_percent",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryListTests.test_default_page_size_is_20_with_next_and_previous",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryListTests.test_in_progress_and_abandoned_attempts_are_not_listed",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryListTests.test_newest_first_and_ties_are_stable",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryListTests.test_viewing_history_does_not_change_saved_results",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.HistoryListTests.test_zero_denominator_has_no_percent",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.SnapshotAndBackfillTests.test_deleting_a_quiz_with_attempts_no_longer_errors_for_guests",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_history.SnapshotAndBackfillTests.test_new_responses_and_attempts_store_snapshots",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.MigrationBackfillTests.test_backfill_copies_title_and_snapshots_onto_old_rows",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_boundary_lengths_are_accepted",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_cannot_edit_or_read_another_profile_by_sending_ids_or_usernames",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_change_persists_across_logout_and_login",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_csrf_is_required_for_cookie_authenticated_updates",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_edit_saves_normalizes_and_is_returned_everywhere",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_existing_accounts_fall_back_to_their_username",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_guest_gets_401_and_no_private_data",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_inactive_user_cannot_use_the_profile",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_markup_is_stored_as_plain_text",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_other_methods_are_refused",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_owner_sees_username_email_and_fallback_display_name",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_responses_never_include_password_data_or_other_emails",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_retrying_the_same_save_creates_no_duplicate_records",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_profile.ProfileTests.test_validation_errors_are_readable_and_nothing_is_saved",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.AccessAndPageTests.test_TC_S4_QA_013_only_authorized_staff_see_page_and_api",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.AccessAndPageTests.test_TC_S4_QA_014_upload_refreshes_page_and_errors_are_shown",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.AccessAndPageTests.test_TC_S4_QA_015_viewer_cannot_upload_and_get_does_not_import",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.BackendRunnerTests.test_TC_S4_QA_007_runner_writes_one_outcome_per_test",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_001_known_counts_and_pass_rate_formula",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_002_zero_executed_tests_give_unavailable_not_100",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_003_retries_and_duplicate_jobs_count_once",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_004_unique_cases_versus_executions",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_005_failed_ci_job_marks_run_failed_even_with_no_failed_tests",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.CountingRuleTests.test_TC_S4_QA_006_playwright_json_statuses",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.ImportAndSourceTests.test_TC_S4_QA_008_malformed_or_missing_report_is_stored_as_error",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.ImportAndSourceTests.test_TC_S4_QA_009_error_upload_keeps_last_good_snapshot_visible",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.ImportAndSourceTests.test_TC_S4_QA_010_old_runs_are_stale",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.ImportAndSourceTests.test_TC_S4_QA_011_bug_scope_open_versus_resolved",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_qa_dashboard.ImportAndSourceTests.test_TC_S4_QA_012_import_command",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_choice_api_does_not_expose_correctness_flag",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_guest_attempt_and_answer_are_persisted_and_graded",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_one_response_per_question_per_attempt",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_response_rejects_question_from_another_quiz",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_quiz_attempts.AnonymousQuizAttemptTests.test_terminal_gameplay_persists_legacy_and_current_records",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_quiz_average.CompleteAttemptOutsideTestTransactionTests.test_TC_S3_AVG_006_complete_works_without_an_outer_transaction",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_quiz_average.QuizAverageTests.test_TC_S3_AVG_001_average_includes_own_result_and_rounds_to_one_decimal",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_quiz_average.QuizAverageTests.test_TC_S3_AVG_002_abandoned_attempts_are_not_counted",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_quiz_average.QuizAverageTests.test_TC_S3_AVG_003_first_player_sees_own_score_as_the_average",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_quiz_average.QuizAverageTests.test_TC_S3_AVG_004_average_is_per_quiz",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_quiz_average.QuizAverageTests.test_TC_S3_AVG_005_completing_twice_does_not_count_the_attempt_twice",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.OwnerManagementTests.test_TC_S3_SH_009_owner_changes_visibility",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.OwnerManagementTests.test_TC_S3_SH_010_reset_link_stops_old_link",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.OwnerManagementTests.test_TC_S3_SH_011_only_the_owner_manages_sharing_or_edits",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.OwnerManagementTests.test_TC_S3_SH_012_sharing_fields_cannot_be_set_through_plain_edits",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.PublishTests.test_TC_S3_SH_001_signed_in_user_publishes_unlisted_quiz_and_owns_it",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.PublishTests.test_TC_S3_SH_002_guest_cannot_publish_unlisted",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.PublishTests.test_TC_S3_SH_003_guest_still_publishes_public_quiz_without_owner",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.VisibilityTests.test_TC_S3_SH_004_unlisted_quiz_is_not_listed_or_playable_by_id",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.VisibilityTests.test_TC_S3_SH_005_share_link_plays_unlisted_quiz_for_anyone",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.VisibilityTests.test_TC_S3_SH_006_attempt_on_unlisted_quiz_requires_the_token",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.VisibilityTests.test_TC_S3_SH_007_unknown_share_token_is_not_found",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sharing.VisibilityTests.test_TC_S3_SH_008_owner_sees_own_unlisted_quiz_and_mine_list",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sprint2.QuizBuilderRegressionTests.test_play_and_check_api_contract",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sprint2.QuizBuilderRegressionTests.test_retired_check_endpoint_rejects_grading_without_an_attempt",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sprint2.QuizBuilderRegressionTests.test_subtypes_fields_and_grading",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.test_sprint2.QuizBuilderRegressionTests.test_transaction_rolls_back_partial_build",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.CascadeDeleteIntegrationTests.test_delete_question_removes_choices",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.CascadeDeleteIntegrationTests.test_delete_quiz_preserves_game_sessions_without_quiz",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.CascadeDeleteIntegrationTests.test_delete_quiz_removes_choices",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.CascadeDeleteIntegrationTests.test_delete_quiz_removes_questions",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ChoiceModelTests.test_choice_creation_correct",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ChoiceModelTests.test_choice_creation_wrong",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ChoiceModelTests.test_choice_str",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ChoiceModelTests.test_only_one_correct_choice_per_question",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ChoiceModelTests.test_question_choices_reverse_relation",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.EmptyQuizIntegrationTests.test_no_correct_choice_filter_returns_none",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.EmptyQuizIntegrationTests.test_question_with_no_choices",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.EmptyQuizIntegrationTests.test_quiz_with_no_questions",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.FullQuizFlowIntegrationTests.test_correct_answer_recorded",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.FullQuizFlowIntegrationTests.test_multiple_user_answers_in_one_session",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.FullQuizFlowIntegrationTests.test_score_saved_after_calculate",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.FullQuizFlowIntegrationTests.test_wrong_answer_recorded",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.GameSessionModelTests.test_game_session_creation",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.GameSessionModelTests.test_game_session_score_update",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.GameSessionModelTests.test_game_session_str",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.LeaderboardIntegrationTests.test_leaderboard_ordered_by_score_descending",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.LeaderboardIntegrationTests.test_leaderboard_single_player",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.LeaderboardIntegrationTests.test_leaderboard_with_tied_scores",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.PlayQuizCommandTests.test_correct_answer_outputs_correct_feedback",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.PlayQuizCommandTests.test_empty_name_defaults_to_guest",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.PlayQuizCommandTests.test_game_session_score_persisted_after_play",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.PlayQuizCommandTests.test_invalid_answer_letter_counts_as_wrong",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.PlayQuizCommandTests.test_invalid_quiz_selection_retries_until_valid",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.PlayQuizCommandTests.test_multi_question_quiz_all_answers_saved",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.PlayQuizCommandTests.test_no_quizzes_shows_message_and_exits",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.PlayQuizCommandTests.test_quiz_with_no_questions_exits_early",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.PlayQuizCommandTests.test_wrong_answer_outputs_incorrect_feedback_with_correct_text",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.QuestionModelTests.test_question_creation",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.QuestionModelTests.test_question_str",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.QuestionModelTests.test_quiz_questions_reverse_relation",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.QuizModelTests.test_quiz_creation",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.QuizModelTests.test_quiz_str",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.QuizModelTests.test_quiz_timestamps_set",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.SRSRequirementsTests.test_srs_gameplay_accept_player_submitted_answer",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.SRSRequirementsTests.test_srs_gameplay_calculate_and_display_final_score",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.SRSRequirementsTests.test_srs_gameplay_guest_can_play_without_account",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.SRSRequirementsTests.test_srs_gameplay_reveal_correct_answer_immediately_after_submit",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.SRSRequirementsTests.test_srs_quiz_creation_multiple_choice_at_least_two_options_one_correct",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.SRSRequirementsTests.test_srs_quiz_creation_title_is_mandatory",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.SRSRequirementsTests.test_srs_quiz_creation_title_max_length_enforced",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.SRSRequirementsTests.test_srs_quiz_publishing_appears_in_playable_quizzes_list",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.SRSRequirementsTests.test_srs_system_qualities_handle_50_concurrent_players",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.SRSRequirementsTests.test_srs_system_qualities_question_transition_under_one_second",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ScoreCalculatorTests.test_all_correct",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ScoreCalculatorTests.test_all_wrong",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ScoreCalculatorTests.test_equal_correct_and_wrong",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ScoreCalculatorTests.test_mixed_answers",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ScoreCalculatorTests.test_returns_player_name_unchanged",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ScoreCalculatorTests.test_single_correct",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ScoreCalculatorTests.test_single_wrong",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.ScoreCalculatorTests.test_zero_questions",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.UserAnswerModelTests.test_user_answer_creation_correct",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.UserAnswerModelTests.test_user_answer_creation_wrong",
+     "outcome": "passed"
+    },
+    {
+     "id": "trivia.tests.UserAnswerModelTests.test_user_answer_str",
+     "outcome": "passed"
+    }
+   ]
+  },
+  {
+   "name": "Playwright / chromium",
+   "kind": "browser",
+   "scope": "Browser project chromium",
+   "cases": [
+    {
+     "id": "TC-ACC-UI-001",
+     "title": "TC-ACC-UI-001 register, see identity in nav, stay signed in on reload, log out",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-ACC-UI-002",
+     "title": "TC-ACC-UI-002 field errors are readable and keep non-secret values",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-ACC-UI-003",
+     "title": "TC-ACC-UI-003 duplicate username is refused ignoring case",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-ACC-UI-004",
+     "title": "TC-ACC-UI-004 double submit creates only one account",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-ACC-UI-005",
+     "title": "TC-ACC-UI-005 invalid credentials give one generic error and no sign-in",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-ACC-UI-006",
+     "title": "TC-ACC-UI-006 registration form works by keyboard with visible focus",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-ACC-UI-007",
+     "title": "TC-ACC-UI-007 server error shows feedback and allows retry",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-ACC-UI-008",
+     "title": "TC-ACC-UI-008 guests can still browse and the API protects account data",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-ACC-UI-009",
+     "title": "TC-ACC-UI-009 one signed-in user cannot see another user in the API",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-ACC-UI-010",
+     "title": "TC-ACC-UI-010 state-changing auth requests without a CSRF token are rejected",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-ACC-UI-011",
+     "title": "TC-ACC-UI-011 signed-in mobile navigation wraps a long username without overflow",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-AVG-UI-001",
+     "title": "TC-S3-AVG-UI-001 first finisher sees their score as the average; a later player sees how they compare",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-AVG-UI-002",
+     "title": "TC-S3-AVG-UI-002 results still show when the average cannot be loaded",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-007",
+     "title": "TC-S2-UI-007 builder publishes all three question types and a new category",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-008",
+     "title": "TC-S2-UI-008 blank builder validates required fields without posting",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-009",
+     "title": "TC-S2-UI-009 builder requires a correct nonblank multiple-choice option",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-010",
+     "title": "TC-S2-UI-010 builder preserves question contents when reordered and removed",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-011",
+     "title": "TC-S2-UI-011 builder limits multiple-choice options to two through six",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-012",
+     "title": "TC-S2-UI-012 builder rejects missing or multiple blank markers",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-013",
+     "title": "TC-S2-UI-013 server validation error preserves builder values and permits retry",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-014",
+     "title": "TC-S2-UI-014 category loading failure still allows a new category",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-022",
+     "title": "TC-S2-UI-022 builder rejects zero points and an unselected true-false answer",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-023",
+     "title": "TC-S2-UI-023 accepted-answer controls enforce one through five entries",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-024",
+     "title": "TC-S2-UI-024 failed publish preserves data and allows successful retry",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-CAT-UI-001",
+     "title": "TC-CAT-UI-001 difficulty combines with search and category and resets independently",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-CAT-UI-002",
+     "title": "TC-CAT-UI-002 filters cover all pages and changing them returns to page one",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-CAT-UI-003",
+     "title": "TC-CAT-UI-003 loading and failure can be recovered with retry",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-CAT-UI-004",
+     "title": "TC-CAT-UI-004 special search text is literal and controls work by keyboard",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-CAT-UI-005",
+     "title": "TC-CAT-UI-005 latest filter response wins when requests complete out of order",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-CAT-UI-006",
+     "title": "TC-CAT-UI-006 category initialization finishes before filters accept changes",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-001",
+     "title": "TC-S2-UI-001 home cards navigate to quiz intro without login",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-002",
+     "title": "TC-S2-UI-002 browse combines case-insensitive search and category filtering",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-003",
+     "title": "TC-S2-UI-003 category deep link preselects and filters browse",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-004",
+     "title": "TC-S2-UI-004 empty catalog has useful home and browse messages",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-005",
+     "title": "TC-S2-UI-005 catalog request failure displays recovery message",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-006",
+     "title": "TC-S2-UI-006 catalog text is escaped rather than executed as HTML",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-021",
+     "title": "TC-S2-UI-021 mobile navigation and quiz controls remain usable without horizontal overflow",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-HIS-UI-001",
+     "title": "TC-HIS-UI-001 finished quiz appears in History with a saved summary",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-HIS-UI-002",
+     "title": "TC-HIS-UI-002 guests are prompted to sign in and get no data",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-HIS-UI-003",
+     "title": "TC-HIS-UI-003 a new account sees an actionable empty state",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-HIS-UI-004",
+     "title": "TC-HIS-UI-004 history is paged 20 at a time with next and previous",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-HIS-UI-005",
+     "title": "TC-HIS-UI-005 one user cannot open another user's result",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-HIS-UI-006",
+     "title": "TC-HIS-UI-006 results stay readable after the quiz is renamed or deleted",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-HIS-UI-007",
+     "title": "TC-HIS-UI-007 a failed load shows an error and Try again works; reload changes nothing",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-PRO-UI-001",
+     "title": "TC-PRO-UI-001 profile shows own account details and guests are sent to sign in",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-PRO-UI-002",
+     "title": "TC-PRO-UI-002 saving a display name shows confirmation and persists across reload and re-login",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-PRO-UI-003",
+     "title": "TC-PRO-UI-003 invalid display names show readable errors and keep the typed value",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-PRO-UI-004",
+     "title": "TC-PRO-UI-004 server error keeps input and allows a retry that saves once",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-PRO-UI-005",
+     "title": "TC-PRO-UI-005 profile form works by keyboard with visible focus and labels",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-PRO-UI-006",
+     "title": "TC-PRO-UI-006 markup in a display name is shown as text and another user's profile stays private",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-015",
+     "title": "TC-S2-UI-015 guest plays mixed quiz with feedback, review, scoring and replay",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-016",
+     "title": "TC-S2-UI-016 answer request failure unlocks selection and can retry once",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-017",
+     "title": "TC-S2-UI-017 missing and nonexistent quiz IDs show helpful errors",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-018",
+     "title": "TC-S2-UI-018 quiz loading state transitions to a network error",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-019",
+     "title": "TC-S2-UI-019 quiz with no questions cannot start",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-UI-020",
+     "title": "TC-S2-UI-020 whitespace-only free response cannot submit",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-SC-001",
+     "title": "TC-S3-SC-001 TRIVIA-62 mixed results and review match saved signed awards",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-SC-002",
+     "title": "TC-S3-SC-002 TRIVIA-62 all correct results and review match saved signed awards",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-SC-003",
+     "title": "TC-S3-SC-003 TRIVIA-62 all wrong results and review match saved signed awards",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-SC-004",
+     "title": "TC-S3-SC-004 TRIVIA-62 mostly wrong results and review match saved signed awards",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-SC-005",
+     "title": "TC-S3-SC-005 TRIVIA-62 intro maximum uses the attainable server score",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-SC-006",
+     "title": "TC-S3-SC-006 TRIVIA-62 unanswered timeout results retain zero awards",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-SH-UI-001",
+     "title": "TC-S3-SH-UI-001 guest can publish only publicly; Unlisted is disabled with a sign-in hint",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-SH-UI-002",
+     "title": "TC-S3-SH-UI-002 unlisted quiz is shared by link, playable by a guest, and absent from Browse",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-SH-UI-003",
+     "title": "TC-S3-SH-UI-003 owner resets the link (old link stops working) and makes the quiz public",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S3-SH-UI-004",
+     "title": "TC-S3-SH-UI-004 My quizzes lists the owner's public and unlisted quizzes with share links",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-ST-001",
+     "title": "TC-S2-ST-001 answers are locked while checking and a second submit sends no second request",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-ST-002",
+     "title": "TC-S2-ST-002 the next question starts with nothing selected and Submit disabled",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-ST-003",
+     "title": "TC-S2-ST-003 reloading during play discards progress and returns to the intro",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-ST-004",
+     "title": "TC-S2-ST-004 a second Publish while saving creates only one quiz",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    },
+    {
+     "id": "TC-S2-ST-005",
+     "title": "TC-S2-ST-005 after feedback the answer is final: options stay locked and Submit is gone",
+     "outcome": "passed",
+     "retries": 0,
+     "flaky": false
+    }
+   ]
+  }
+ ]
+}

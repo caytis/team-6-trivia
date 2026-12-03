@@ -1,4 +1,5 @@
 
+from .qa_views import QaSummaryView
 from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 from . import auth_views, history_views
@@ -49,5 +50,6 @@ urlpatterns = [
     path("auth/profile/", auth_views.profile_view, name="auth-profile"),
     path("history/", history_views.history_list, name="history-list"),
     path("history/<int:pk>/", history_views.history_detail, name="history-detail"),
+    path("qa/summary/", QaSummaryView.as_view(), name="qa-summary"),
     path("", include(router.urls)),
 ]

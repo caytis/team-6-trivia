@@ -1,0 +1,123 @@
+{% extends "admin/base_site.html" %}
+{% block title %}QA dashboard | {{ site_title|default:"Django site admin" }}{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<style>
+  .qa-banner { padding: 10px 14px; margin: 0 0 12px; border-radius: 4px; border: 1px solid; }
+  .qa-error { background: #fdecec; border-color: #ba2121; color: #7a1414; }
+  .qa-warn { background: #fff6e0; border-color: #c48f00; color: #6b4e00; }
+  .qa-fail { background: #fdecec; border-color: #ba2121; color: #7a1414; font-weight: bold; }
+  .qa-ok { background: #ecf7ee; border-color: #2e7d32; color: #1b5e20; }
+  .qa-grid { display: flex; flex-wrap: wrap; gap: 16px; }
+  .qa-grid > .module { flex: 1 1 380px; }
+  table.qa { width: 100%; }
+  table.qa td.num, table.qa th.num { text-align: right; }
+  .qa-note { color: var(--body-quiet-color, #666); font-size: 12px; margin: 6px 0 14px; }
+</style>
+{% endblock %}
+{% block breadcrumbs %}<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; QA dashboard</div>{% endblock %}
+{% block content %}
+<div id="content-main">
+  <p class="qa-note">Read-only staff view of the latest imported test report and defect log. These are dated
+    snapshots imported by hand, not live data: nothing on this page runs tests or contacts Jira or GitHub.</p>
+
+  {# ---------------- Test report ---------------- #}
+  <h2>Automated tests</h2>
+  {% if tests.error %}<div class="qa-banner qa-error" role="alert"><strong>Latest upload failed:</strong> {{ tests.error }}
+    {% if tests.good_import %}The figures below are from the previous good snapshot.{% endif %}</div>{% endif %}
+  {% if tests.missing %}
+    <div class="qa-banner qa-warn">No test report has been imported yet. Upload a <code>qa-report.json</code> below.</div>
+  {% else %}
+    {% with s=tests.summary run=tests.summary.run %}
+    {% if tests.stale %}<div class="qa-banner qa-warn"><strong>Stale:</strong> this run is older than {{ stale_hours }} hours
+      (started {{ tests.good_import.run_started_at|date:"Y-m-d H:i T" }}). Import a newer report.</div>{% endif %}
+    {% if s.run_failed %}<div class="qa-banner qa-fail">This run FAILED{% if s.failed_jobs %} (CI jobs not successful: {{ s.failed_jobs|join:", " }}){% endif %}{% if s.executions.failed %}; {{ s.executions.failed }} test execution{{ s.executions.failed|pluralize }} failed{% endif %}. It is shown as the current result, not hidden behind an older passing run.</div>
+    {% else %}<div class="qa-banner qa-ok">This run passed: no failed tests and no unsuccessful CI jobs.</div>{% endif %}
+
+    <div class="qa-grid">
+      <div class="module">
+        <table class="qa"><caption>Run</caption>
+          <tr><th>Source</th><td>{{ run.source }}{% if run.uncommitted_changes %} (uncommitted local changes){% endif %}</td></tr>
+          <tr><th>Commit</th><td><code>{{ run.commit|slice:":12" }}</code></td></tr>
+          <tr><th>Branch</th><td>{{ run.branch|default:"Not recorded" }}</td></tr>
+          <tr><th>Run started</th><td>{{ tests.good_import.run_started_at|date:"Y-m-d H:i T" }}</td></tr>
+          <tr><th>Link</th><td>{% if run.run_url %}<a href="{{ run.run_url }}" rel="noopener">CI run</a>{% else %}Local run (no CI link){% endif %}</td></tr>
+          <tr><th>Imported</th><td>{{ tests.good_import.imported_at|date:"Y-m-d H:i T" }} from {{ tests.good_import.source_name }}</td></tr>
+        </table>
+      </div>
+      <div class="module">
+        <table class="qa"><caption>Totals</caption>
+          <thead><tr><th>Counted as</th><th class="num">Passed</th><th class="num">Failed</th><th class="num">Skipped</th><th class="num">Blocked</th><th class="num">Total</th><th class="num">Pass rate</th></tr></thead>
+          <tr><td>Executions (case &times; suite)</td><td class="num">{{ s.executions.passed }}</td><td class="num">{{ s.executions.failed }}</td><td class="num">{{ s.executions.skipped }}</td><td class="num">{{ s.executions.blocked }}</td><td class="num">{{ s.executions.total }}</td><td class="num">{% if s.executions.pass_rate is None %}Unavailable{% else %}{{ s.executions.pass_rate }}%{% endif %}</td></tr>
+          <tr><td>Unique test cases</td><td class="num">{{ s.unique_cases.passed }}</td><td class="num">{{ s.unique_cases.failed }}</td><td class="num">{{ s.unique_cases.skipped }}</td><td class="num">{{ s.unique_cases.blocked }}</td><td class="num">{{ s.unique_cases.total }}</td><td class="num">{% if s.unique_cases.pass_rate is None %}Unavailable{% else %}{{ s.unique_cases.pass_rate }}%{% endif %}</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="module">
+      <table class="qa"><caption>Suites in this run</caption>
+        <thead><tr><th>Suite</th><th>Scope</th><th class="num">Passed</th><th class="num">Failed</th><th class="num">Skipped</th><th class="num">Blocked</th><th class="num">Flaky (passed on retry)</th><th class="num">Pass rate</th></tr></thead>
+        {% for suite in s.suites %}
+        <tr><td>{{ suite.name }}</td><td>{{ suite.scope }}</td><td class="num">{{ suite.passed }}</td><td class="num">{{ suite.failed }}</td><td class="num">{{ suite.skipped }}</td><td class="num">{{ suite.blocked }}</td><td class="num">{{ suite.flaky }}</td><td class="num">{% if suite.pass_rate is None %}Unavailable{% else %}{{ suite.pass_rate }}%{% endif %}</td></tr>
+        {% empty %}<tr><td colspan="8">This report contains no suites.</td></tr>{% endfor %}
+      </table>
+    </div>
+    {% endwith %}
+  {% endif %}
+
+  {# ---------------- Defects ---------------- #}
+  <h2>Defects</h2>
+  {% if bugs.error %}<div class="qa-banner qa-error" role="alert"><strong>Latest defect-log upload failed:</strong> {{ bugs.error }}
+    {% if bugs.good_import %}The figures below are from the previous good snapshot.{% endif %}</div>{% endif %}
+  {% if bugs.missing %}
+    <div class="qa-banner qa-warn">No defect log has been imported yet. Upload <code>bugs.csv</code> below.</div>
+  {% else %}
+    {% with b=bugs.summary %}
+    {% if bugs.stale %}<div class="qa-banner qa-warn"><strong>Stale:</strong> imported more than {{ stale_hours }} hours ago.</div>{% endif %}
+    <p class="qa-note">Snapshot of {{ bugs.good_import.source_name }}, imported {{ bugs.good_import.imported_at|date:"Y-m-d H:i T" }}. {{ bug_scope }}</p>
+    <div class="qa-grid">
+      <div class="module">
+        <table class="qa"><caption>Totals: {{ b.total }} logged, {{ b.open }} open, {{ b.resolved }} resolved</caption>
+          <thead><tr><th>Severity</th><th class="num">Open</th><th class="num">Resolved</th></tr></thead>
+          {% for severity, n in b.by_severity.items %}<tr><td>{{ severity }}</td><td class="num">{{ n.open }}</td><td class="num">{{ n.resolved }}</td></tr>{% endfor %}
+        </table>
+      </div>
+      <div class="module">
+        <table class="qa"><caption>By discovery sprint</caption>
+          <thead><tr><th>Sprint</th><th class="num">Open</th><th class="num">Resolved</th></tr></thead>
+          {% for sprint, n in b.by_sprint.items %}<tr><td>Sprint {{ sprint }}</td><td class="num">{{ n.open }}</td><td class="num">{{ n.resolved }}</td></tr>{% endfor %}
+        </table>
+      </div>
+    </div>
+    <div class="module">
+      <table class="qa"><caption>Open defects</caption>
+        <thead><tr><th>ID</th><th>Severity</th><th>Status</th><th>Sprint</th><th>Description</th></tr></thead>
+        {% for bug in b.open_bugs %}<tr><td>{{ bug.id }}</td><td>{{ bug.severity }}</td><td>{{ bug.status }}</td><td>{{ bug.sprint }}</td><td>{{ bug.description }}</td></tr>
+        {% empty %}<tr><td colspan="5">No open defects in this snapshot.</td></tr>{% endfor %}
+      </table>
+    </div>
+    {% endwith %}
+  {% endif %}
+
+  {# ---------------- Refresh ---------------- #}
+  <h2>Refresh</h2>
+  {% if can_upload %}
+  <form method="post" action="{% url 'admin:trivia_qaimport_upload' %}" enctype="multipart/form-data" class="module aligned" style="padding: 12px;">
+    {% csrf_token %}
+    <div class="form-row"><label for="qa-tests">Test report (qa-report.json):</label> <input id="qa-tests" type="file" name="tests" accept=".json,application/json"></div>
+    <div class="form-row"><label for="qa-bugs">Defect log (bugs.csv):</label> <input id="qa-bugs" type="file" name="bugs" accept=".csv,text/csv"></div>
+    <div class="submit-row"><input type="submit" value="Import snapshot" class="default"></div>
+  </form>
+  {% else %}<p class="qa-note">You can view this dashboard but not import new snapshots.</p>{% endif %}
+  <p class="qa-note">Get <code>qa-report.json</code> from the <strong>qa-report</strong> artifact of a CI run (GitHub Actions run page), or build one
+    locally with <code>tools/qa/build_report.py</code>. See docs/sprint4/qa-dashboard.md.</p>
+
+  <h2>Definitions</h2>
+  <ul class="qa-note">
+    <li><strong>Pass rate</strong> = passed &divide; (passed + failed). Skipped and blocked are shown separately and never counted as passing. With no passed or failed tests the pass rate is <em>Unavailable</em>, not 100%.</li>
+    <li><strong>Executions</strong> count each test case once per suite (each backend database and each browser). <strong>Unique test cases</strong> count each case once: failed if it failed anywhere, else blocked, else passed.</li>
+    <li>Retries count once, using the final result; a test that passed only on retry is counted as passed and listed as flaky. A job uploaded twice is counted once.</li>
+    <li><strong>Blocked</strong> means the test could not run (for example the browser failed to start); errors in a test count as failed.</li>
+    <li><strong>Stale</strong>: the run started (tests) or the file was imported (defects) more than {{ stale_hours }} hours ago.</li>
+  </ul>
+</div>
+{% endblock %}

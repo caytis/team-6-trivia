@@ -83,7 +83,19 @@ jobs:
         run: python manage.py makemigrations --check --dry-run
       - name: Django suite (explicit discovery)
         working-directory: src/backend
+        env:
+          # Per-test outcomes for the staff QA dashboard (trivia/qa_runner.py).
+          QA_REPORT_PATH: ${{ runner.temp }}/qa-backend-${{ matrix.database }}.json
+          QA_SUITE_NAME: Django / ${{ matrix.database }}
+          QA_SUITE_SCOPE: trivia app, ${{ matrix.database }} test database
         run: python manage.py test trivia --verbosity 2 2>&1 | tee "$RUNNER_TEMP/backend-tests.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always()
+        with:
+          name: qa-backend-${{ matrix.database }}
+          path: ${{ runner.temp }}/qa-backend-${{ matrix.database }}.json
+          retention-days: 7
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:
@@ -128,6 +140,35 @@ jobs:
             test-results/
           retention-days: 7
           if-no-files-found: ignore
+
+  qa-report:
+    # One qa-report.json per run for the staff QA dashboard, built even when tests fail so a
+    # failed run is never hidden behind an older passing one. Not a required check.
+    name: QA dashboard report
+    needs: [backend, browser]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          pattern: '{qa-backend-*,playwright-*}'
+          path: ${{ runner.temp }}/qa-artifacts
+      - name: Build qa-report.json
+        env:
+          QA_JOB_RESULTS: backend=${{ needs.backend.result }},browser=${{ needs.browser.result }}
+        run: python tools/qa/build_report.py --artifacts "$RUNNER_TEMP/qa-artifacts" --out "$RUNNER_TEMP/qa-report.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: qa-report
+          path: ${{ runner.temp }}/qa-report.json
+          retention-days: 30
 
   container:
     name: Production image

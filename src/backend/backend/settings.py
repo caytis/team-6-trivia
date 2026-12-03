@@ -71,6 +71,11 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'backend.wsgi.application'
 
+# Writes per-test outcomes for the staff QA dashboard when QA_REPORT_PATH is set; otherwise Django's default.
+TEST_RUNNER = 'trivia.qa_runner.QAReportRunner'
+# A QA dashboard snapshot is marked stale after this many hours.
+QA_STALE_AFTER_HOURS = int(os.environ.get('QA_STALE_AFTER_HOURS', '72'))
+
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
