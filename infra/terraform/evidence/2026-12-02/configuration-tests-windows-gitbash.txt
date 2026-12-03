@@ -1,0 +1,41 @@
+test_ci_mysql_does_not_fall_back_to_sqlite_for_test_command (tools.ci.test_settings.DatabaseSettingsTests.test_ci_mysql_does_not_fall_back_to_sqlite_for_test_command) ... ok
+test_production_enforces_security_and_mysql (tools.ci.test_settings.ProductionSettingsTests.test_production_enforces_security_and_mysql) ... ok
+test_production_rejects_missing_configuration (tools.ci.test_settings.ProductionSettingsTests.test_production_rejects_missing_configuration) ... ok
+test_rejects_wildcard_malformed_hosts_and_non_origin_urls (tools.ci.test_settings.ProductionSettingsTests.test_rejects_wildcard_malformed_hosts_and_non_origin_urls) ... ok
+test_accepts_only_matching_commit_and_repository_digest (tools.ci.test_release_metadata.ReleaseMetadataTests.test_accepts_only_matching_commit_and_repository_digest) ... ok
+test_rejects_injected_tag_foreign_image_and_wrong_commit (tools.ci.test_release_metadata.ReleaseMetadataTests.test_rejects_injected_tag_foreign_image_and_wrong_commit) ... ok
+test_boot_after_deadline_requests_shutdown_and_keeps_retrying (tools.ci.test_expiry.ExpiryTests.test_boot_after_deadline_requests_shutdown_and_keeps_retrying) ... ok
+test_boot_check_never_shuts_down_before_deadline (tools.ci.test_expiry.ExpiryTests.test_boot_check_never_shuts_down_before_deadline) ... ok
+test_invalid_target_never_uses_network (tools.ci.test_expiry.ExpiryTests.test_invalid_target_never_uses_network) ... ok
+test_only_deallocates_requested_vm_with_managed_identity (tools.ci.test_expiry.ExpiryTests.test_only_deallocates_requested_vm_with_managed_identity) ... ok
+test_token_failure_never_calls_arm (tools.ci.test_expiry.ExpiryTests.test_token_failure_never_calls_arm) ... ok
+test_invalid_image_cannot_reach_azure (tools.ci.test_azure_release.AzureReleaseTests.test_invalid_image_cannot_reach_azure) ... ok
+test_missing_or_ambiguous_completion_fails_closed (tools.ci.test_azure_release.AzureReleaseTests.test_missing_or_ambiguous_completion_fails_closed) ... ok
+test_real_shell_failure_emits_failure_marker_and_nonzero_exit (tools.ci.test_azure_release.AzureReleaseTests.test_real_shell_failure_emits_failure_marker_and_nonzero_exit) ... ok
+test_remote_failure_is_not_hidden_by_successful_azure_agent (tools.ci.test_azure_release.AzureReleaseTests.test_remote_failure_is_not_hidden_by_successful_azure_agent) ... ok
+test_script_uses_deploy_user_and_prints_completion_after_release (tools.ci.test_azure_release.AzureReleaseTests.test_script_uses_deploy_user_and_prints_completion_after_release) ... ok
+test_success_requires_exact_completion_marker (tools.ci.test_azure_release.AzureReleaseTests.test_success_requires_exact_completion_marker) ... ok
+test_validated_release_uses_explicit_azure_target (tools.ci.test_azure_release.AzureReleaseTests.test_validated_release_uses_explicit_azure_target) ... ok
+test_application_urls_do_not_expose_reset (tools.ui_tests.test_isolation.HarnessIsolationTests.test_application_urls_do_not_expose_reset) ... ok
+test_reset_refuses_other_databases_without_touching_files (tools.ui_tests.test_isolation.HarnessIsolationTests.test_reset_refuses_other_databases_without_touching_files) ... ok
+test_reset_requires_post (tools.ui_tests.test_isolation.HarnessIsolationTests.test_reset_requires_post) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.698s
+
+OK
+
+Release started
+marker123=0
+marker123=1
+
+simulated-release-failure
+
+marker123=17
+
+marker123=17
+
+logs
+marker123=0
+
+marker123=0

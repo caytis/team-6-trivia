@@ -1,0 +1,14 @@
+azurerm_resource_group.app: Creation complete after 23s
+azurerm_network_security_group.app: Creation complete after 3s
+azurerm_public_ip.app: Creation complete after 3s
+azurerm_virtual_network.app: Creation complete after 5s
+azurerm_network_security_rule.web: Creation complete after 2s
+azurerm_network_security_rule.ssh: Creation complete after 3s
+azurerm_subnet.app: Creation complete after 6s
+azurerm_network_interface.app: Creation complete after 3s
+azurerm_network_interface_security_group_association.app: Creation complete after 2s
+azurerm_linux_virtual_machine.app: Creation complete after 50s
+azurerm_storage_account.backups: Creation complete after 1m22s
+azurerm_storage_container.backups: Creation complete after 12s
+azurerm_role_assignment.backup_writer: Creation complete after 25s
+Apply complete! Resources: 13 added, 0 changed, 0 destroyed.

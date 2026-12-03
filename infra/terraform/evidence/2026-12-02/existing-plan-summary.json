@@ -1,0 +1,122 @@
+[
+  {
+    "address": "azurerm_consumption_budget_subscription.hosting[0]",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_federated_identity_credential.github_main[0]",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_linux_virtual_machine.app",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_network_interface.app",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_network_interface_security_group_association.app",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_network_security_group.app",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_network_security_rule.ssh",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_network_security_rule.web",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_public_ip.app",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_resource_group.app",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_role_assignment.backup_writer",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_role_assignment.github_run_command[0]",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_role_assignment.self_deallocate[0]",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_role_definition.github_run_command[0]",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_role_definition.self_deallocate[0]",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_storage_account.backups",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_storage_container.backups",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_subnet.app",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_user_assigned_identity.github_deployment[0]",
+    "actions": [
+      "no-op"
+    ]
+  },
+  {
+    "address": "azurerm_virtual_network.app",
+    "actions": [
+      "no-op"
+    ]
+  }
+]

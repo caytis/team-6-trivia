@@ -55,7 +55,7 @@ credentials or `runserver` on the public VM.
 
 ## 1. Check repository access and billing
 
-The repository is private and the current collaborator has Write access, including
+The source repository is public as verified December 2, 2026. The current collaborator has Write access, including
 repository secrets/variables. The approved school setup uses GitHub OIDC and Azure
 VM Run Command, with no GitHub environment requirement. Main is currently
 unprotected; all collaborators who can change its workflows must be trusted.
@@ -178,7 +178,7 @@ interactive shell, tunnel, forward an agent, restore data or run arbitrary SSH
 commands. The app code itself still runs with deploy privileges through Docker,
 so review all changes to main. Keep operator recovery access separate.
 
-For this private repository, log Docker into GHCR on the VM as `trivia-deploy`
+For the current authenticated GHCR setup, log Docker in on the VM as `trivia-deploy`
 using a read-packages credential with access to this package. Store its Docker
 configuration mode 600; do not put the token in Git, a command argument, logs
 or chat. Confirm package access before enabling releases. GitHub's workflow

@@ -1,0 +1,42 @@
+[
+  {
+    "location": "northcentralus",
+    "name": "t6triviabackupb5352350",
+    "type": "Microsoft.Storage/storageAccounts"
+  },
+  {
+    "location": "northcentralus",
+    "name": "team6-trivia-vnet",
+    "type": "Microsoft.Network/virtualNetworks"
+  },
+  {
+    "location": "northcentralus",
+    "name": "team6-trivia-ip",
+    "type": "Microsoft.Network/publicIPAddresses"
+  },
+  {
+    "location": "northcentralus",
+    "name": "team6-trivia-nsg",
+    "type": "Microsoft.Network/networkSecurityGroups"
+  },
+  {
+    "location": "northcentralus",
+    "name": "team6-trivia-nic",
+    "type": "Microsoft.Network/networkInterfaces"
+  },
+  {
+    "location": "northcentralus",
+    "name": "team6-trivia-vm",
+    "type": "Microsoft.Compute/virtualMachines"
+  },
+  {
+    "location": "northcentralus",
+    "name": "team6-trivia-os",
+    "type": "Microsoft.Compute/disks"
+  },
+  {
+    "location": "northcentralus",
+    "name": "team6-trivia-github-deploy",
+    "type": "Microsoft.ManagedIdentity/userAssignedIdentities"
+  }
+]
