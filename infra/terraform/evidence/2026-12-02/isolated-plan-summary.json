@@ -1,0 +1,80 @@
+[
+  {
+    "address": "azurerm_linux_virtual_machine.app",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_network_interface.app",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_network_interface_security_group_association.app",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_network_security_group.app",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_network_security_rule.ssh",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_network_security_rule.web",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_public_ip.app",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_resource_group.app",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_role_assignment.backup_writer",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_storage_account.backups",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_storage_container.backups",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_subnet.app",
+    "actions": [
+      "create"
+    ]
+  },
+  {
+    "address": "azurerm_virtual_network.app",
+    "actions": [
+      "create"
+    ]
+  }
+]

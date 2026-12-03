@@ -1,0 +1,21 @@
+[
+  {
+    "assignableScopes": [
+      "/subscriptions/b5352350-3f6f-4580-8b5b-c228a662df25/resourceGroups/team6-trivia-rg"
+    ],
+    "permissions": [
+      {
+        "actions": [
+          "Microsoft.Compute/virtualMachines/read",
+          "Microsoft.Compute/virtualMachines/runCommand/action"
+        ],
+        "condition": null,
+        "conditionVersion": null,
+        "dataActions": [],
+        "notActions": [],
+        "notDataActions": []
+      }
+    ],
+    "roleName": "team6-trivia-github-run-command"
+  }
+]

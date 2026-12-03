@@ -1,0 +1,4 @@
+Check: Docker manifest inspect with an empty, separate Docker config (no stored credentials).
+Image: ghcr.io/caytis/team-6-trivia@sha256:8377156eadf108fc90ab39eded5fec7fc597448b86e298a9e1f4530fc24ea952
+Exit code: 1
+Docker performs the registry bearer-token exchange; this is not an unauthenticated first-request challenge alone.

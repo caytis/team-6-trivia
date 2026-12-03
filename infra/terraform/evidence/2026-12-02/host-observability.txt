@@ -1,0 +1,35 @@
+Enable succeeded:
+[stdout]
+status: done
+Bootstrap marker: present
+enabled
+OnCalendar=2026-12-13 07:00:00 UTC
+Persistent=true
+AccuracySec=1min
+OnBootSec=5min
+Unit=trivia-expire.service
+Running commit: 5d0e00381d1604b4fa5be033eba456f9607ebf5e
+[
+  {
+    "Service": "app",
+    "State": "running",
+    "Health": "healthy"
+  },
+  {
+    "Service": "caddy",
+    "State": "running",
+    "Health": ""
+  },
+  {
+    "Service": "db",
+    "State": "running",
+    "Health": "healthy"
+  }
+]
+app-1  | [2026-12-03 03:53:29 +0000] [1] [INFO] Starting gunicorn 26.2.0
+app-1  | [2026-12-03 03:53:29 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+app-1  | [2026-12-03 03:53:29 +0000] [1] [INFO] Using worker: sync
+app-1  | [2026-12-03 03:53:29 +0000] [7] [INFO] Booting worker with pid: 7
+app-1  | [2026-12-03 03:53:29 +0000] [8] [INFO] Booting worker with pid: 8
+
+[stderr]

@@ -1,0 +1,26 @@
+tests\cost-controls.tftest.hcl... in progress
+  run "deadline_installs_persistent_timer"... pass
+  run "disabled_by_default"... pass
+  run "reject_invalid_budget_dates"... pass
+tests\cost-controls.tftest.hcl... tearing down
+tests\cost-controls.tftest.hcl... pass
+tests\github-deployment.tftest.hcl... in progress
+  run "disabled_by_default"... pass
+  run "main_only_without_network_permissions"... pass
+  run "reject_wildcard_repository"... pass
+  run "immutable_subject_matches_actual_github_token"... pass
+  run "reject_non_numeric_identity_ids"... pass
+tests\github-deployment.tftest.hcl... tearing down
+tests\github-deployment.tftest.hcl... pass
+tests\infrastructure.tftest.hcl... in progress
+  run "public_web_restricted_ssh"... pass
+  run "reject_unrestricted_ssh"... pass
+  run "rename_preserves_original_bootstrap_hostname"... pass
+  run "reject_missing_ssh_allowlist"... pass
+  run "reject_shell_hostname"... pass
+  run "reject_invalid_storage_name"... pass
+  run "reject_shared_operator_and_deploy_key"... pass
+tests\infrastructure.tftest.hcl... tearing down
+tests\infrastructure.tftest.hcl... pass
+
+Success! 15 passed, 0 failed.

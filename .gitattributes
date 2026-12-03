@@ -11,3 +11,6 @@
 Dockerfile text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
+
+# Terraform heredocs embed Linux systemd units; preserve LF on Windows clones.
+*.tf text eol=lf

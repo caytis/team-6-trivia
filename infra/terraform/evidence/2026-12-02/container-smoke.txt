@@ -1,0 +1,109 @@
+ Network trivia-smoke-1796273569-575_default Creating
+ Network trivia-smoke-1796273569-575_default Created
+ Volume trivia-smoke-1796273569-575_mysql_data Creating
+ Volume trivia-smoke-1796273569-575_mysql_data Created
+ Container trivia-smoke-1796273569-575-db-1 Creating
+ Container trivia-smoke-1796273569-575-db-1 Created
+ Container trivia-smoke-1796273569-575-db-1 Starting
+ Container trivia-smoke-1796273569-575-db-1 Started
+ Container trivia-smoke-1796273569-575-db-1 Waiting
+ Container trivia-smoke-1796273569-575-db-1 Healthy
+ Container trivia-smoke-1796273569-575-app-run-47fb6e51fb45 Creating
+ Container trivia-smoke-1796273569-575-app-run-47fb6e51fb45 Created
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, sessions, trivia
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial... OK
+  Applying trivia.0001_initial... OK
+  Applying trivia.0002_fill_in_the_blank_question... OK
+  Applying trivia.0003_quiz_time_limit... OK
+  Applying trivia.0004_restore_quiz_attempt_contract... OK
+  Applying trivia.0005_anonymous_attempt_state... OK
+  Applying trivia.0006_user_auth_link... OK
+  Applying trivia.0007_quiz_sharing... OK
+  Applying trivia.0008_wrong_answers_score_zero... OK
+  Applying trivia.0009_history_and_profile... OK
+ Volume trivia-smoke-1796273569-575_caddy_config Creating
+ Volume trivia-smoke-1796273569-575_caddy_config Created
+ Volume trivia-smoke-1796273569-575_caddy_data Creating
+ Volume trivia-smoke-1796273569-575_caddy_data Created
+ Container trivia-smoke-1796273569-575-db-1 Running
+ Container trivia-smoke-1796273569-575-app-1 Creating
+ Container trivia-smoke-1796273569-575-app-1 Created
+ Container trivia-smoke-1796273569-575-caddy-1 Creating
+ Container trivia-smoke-1796273569-575-caddy-1 Created
+ Container trivia-smoke-1796273569-575-db-1 Waiting
+ Container trivia-smoke-1796273569-575-db-1 Healthy
+ Container trivia-smoke-1796273569-575-app-1 Starting
+ Container trivia-smoke-1796273569-575-app-1 Started
+ Container trivia-smoke-1796273569-575-app-1 Waiting
+ Container trivia-smoke-1796273569-575-app-1 Healthy
+ Container trivia-smoke-1796273569-575-caddy-1 Starting
+ Container trivia-smoke-1796273569-575-caddy-1 Started
+ Container trivia-smoke-1796273569-575-caddy-1 Waiting
+ Container trivia-smoke-1796273569-575-db-1 Waiting
+ Container trivia-smoke-1796273569-575-app-1 Waiting
+ Container trivia-smoke-1796273569-575-db-1 Healthy
+ Container trivia-smoke-1796273569-575-caddy-1 Healthy
+ Container trivia-smoke-1796273569-575-app-1 Healthy
+22 objects imported automatically (use -v 2 for details).
+
+ Container trivia-smoke-1796273569-575-db-1 Running
+ Container trivia-smoke-1796273569-575-app-1 Recreate
+ Container trivia-smoke-1796273569-575-app-1 Recreated
+ Container trivia-smoke-1796273569-575-db-1 Waiting
+ Container trivia-smoke-1796273569-575-db-1 Healthy
+ Container trivia-smoke-1796273569-575-app-1 Starting
+ Container trivia-smoke-1796273569-575-app-1 Started
+ Container trivia-smoke-1796273569-575-db-1 Waiting
+ Container trivia-smoke-1796273569-575-app-1 Waiting
+ Container trivia-smoke-1796273569-575-db-1 Healthy
+ Container trivia-smoke-1796273569-575-app-1 Healthy
+22 objects imported automatically (use -v 2 for details).
+
+22 objects imported automatically (use -v 2 for details).
+
+22 objects imported automatically (use -v 2 for details).
+
+22 objects imported automatically (use -v 2 for details).
+
+ Container trivia-smoke-1796273569-575-db-1 Stopping
+ Container trivia-smoke-1796273569-575-db-1 Stopped
+Container smoke, persistence, backup/restore and database outage checks passed.
+ Container trivia-smoke-1796273569-575-caddy-1 Stopping
+ Container trivia-smoke-1796273569-575-caddy-1 Stopped
+ Container trivia-smoke-1796273569-575-caddy-1 Removing
+ Container trivia-smoke-1796273569-575-caddy-1 Removed
+ Container trivia-smoke-1796273569-575-app-1 Stopping
+ Container trivia-smoke-1796273569-575-app-1 Stopped
+ Container trivia-smoke-1796273569-575-app-1 Removing
+ Container trivia-smoke-1796273569-575-app-1 Removed
+ Container trivia-smoke-1796273569-575-db-1 Stopping
+ Container trivia-smoke-1796273569-575-db-1 Stopped
+ Container trivia-smoke-1796273569-575-db-1 Removing
+ Container trivia-smoke-1796273569-575-db-1 Removed
+ Network trivia-smoke-1796273569-575_default Removing
+ Volume trivia-smoke-1796273569-575_caddy_data Removing
+ Volume trivia-smoke-1796273569-575_caddy_config Removing
+ Volume trivia-smoke-1796273569-575_mysql_data Removing
+ Volume trivia-smoke-1796273569-575_caddy_config Removed
+ Volume trivia-smoke-1796273569-575_caddy_data Removed
+ Volume trivia-smoke-1796273569-575_mysql_data Removed
+ Network trivia-smoke-1796273569-575_default Removed
