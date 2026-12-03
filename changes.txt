@@ -12,4 +12,4 @@
 - Verified 233 Django tests and all 15 password browser executions. The full
   browser run also reproduced a pre-existing catalog keyboard failure.
 - Verification and demo: docs/sprint3/password-verification-2026-12-03.md.
-  Production SMTP and MySQL runtime acceptance remain pending.
+  GitHub CI verified MySQL 8.4. Hosted SMTP delivery remains pending.

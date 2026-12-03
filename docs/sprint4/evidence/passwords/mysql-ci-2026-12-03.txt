@@ -1,0 +1,18 @@
+GitHub Actions, Django / mysql, MySQL 8.4, commit 6b889d06
+https://github.com/caytis/team-6-trivia/actions/runs/47198206461/job/144582165850
+Result: success. Relevant test output follows.
+
+2026-12-03T20:40:18.4633417Z OK
+2026-12-03T20:40:40.9809474Z test_TC_PW_BE_001_wrong_current_password_preserves_hash (trivia.test_passwords.PasswordTests.test_TC_PW_BE_001_wrong_current_password_preserves_hash) ... ok
+2026-12-03T20:40:41.7918923Z test_TC_PW_BE_002_guests_and_cross_account_credentials_cannot_change_target (trivia.test_passwords.PasswordTests.test_TC_PW_BE_002_guests_and_cross_account_credentials_cannot_change_target) ... ok
+2026-12-03T20:40:43.4151990Z test_TC_PW_BE_003_policy_mismatch_and_same_password_preserve_hash (trivia.test_passwords.PasswordTests.test_TC_PW_BE_003_policy_mismatch_and_same_password_preserve_hash) ... ok
+2026-12-03T20:40:44.4373663Z test_TC_PW_BE_004_change_rotates_current_session_and_invalidates_others (trivia.test_passwords.PasswordTests.test_TC_PW_BE_004_change_rotates_current_session_and_invalidates_others) ... ok
+2026-12-03T20:40:44.4526967Z test_TC_PW_BE_005_confirmation_matches_and_only_known_account_receives_mail (trivia.test_passwords.PasswordTests.test_TC_PW_BE_005_confirmation_matches_and_only_known_account_receives_mail) ... ok
+2026-12-03T20:40:44.8743998Z test_TC_PW_BE_006_invalid_expired_and_reused_links (trivia.test_passwords.PasswordTests.test_TC_PW_BE_006_invalid_expired_and_reused_links) ... ok
+2026-12-03T20:40:45.6994798Z test_TC_PW_BE_007_reset_policy_and_success_invalidate_sessions_without_sign_in (trivia.test_passwords.PasswordTests.test_TC_PW_BE_007_reset_policy_and_success_invalidate_sessions_without_sign_in) ... ok
+2026-12-03T20:40:45.7097965Z test_TC_PW_BE_008_csrf_required_on_each_write_and_link_check (trivia.test_passwords.PasswordTests.test_TC_PW_BE_008_csrf_required_on_each_write_and_link_check) ... ok
+2026-12-03T20:40:45.7848870Z test_TC_PW_BE_009_limits_by_email_and_ip_with_generic_confirmation (trivia.test_passwords.PasswordTests.test_TC_PW_BE_009_limits_by_email_and_ip_with_generic_confirmation) ... ok
+2026-12-03T20:40:45.7967161Z test_TC_PW_BE_010_inactive_accounts_and_mail_failure_do_not_disclose_details (trivia.test_passwords.PasswordTests.test_TC_PW_BE_010_inactive_accounts_and_mail_failure_do_not_disclose_details) ... ok
+2026-12-03T20:40:46.4134180Z test_TC_PW_BE_011_recover_unusable_legacy_linked_credential (trivia.test_passwords.PasswordTests.test_TC_PW_BE_011_recover_unusable_legacy_linked_credential) ... ok
+2026-12-03T20:41:02.7677497Z Ran 233 tests in 41.930s
+2026-12-03T20:41:02.8458206Z System check identified no issues (0 silenced).

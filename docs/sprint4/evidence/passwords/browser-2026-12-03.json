@@ -291,5 +291,155 @@
         "started_utc": "2026-12-03T20:14:09.239Z"
       }
     ]
+  },
+  "after_form_readiness_fix": {
+    "stats": {
+      "startTime": "2026-12-03T20:55:38.016Z",
+      "duration": 18343.411,
+      "expected": 15,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "executions": [
+      {
+        "case": "TC-PW-UI-001",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 780,
+        "started_utc": "2026-12-03T20:55:39.093Z"
+      },
+      {
+        "case": "TC-PW-UI-002",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 1465,
+        "started_utc": "2026-12-03T20:55:40.073Z"
+      },
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 629,
+        "started_utc": "2026-12-03T20:55:41.543Z"
+      },
+      {
+        "case": "TC-PW-UI-004",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 1861,
+        "started_utc": "2026-12-03T20:55:42.177Z"
+      },
+      {
+        "case": "TC-PW-UI-005",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 130,
+        "started_utc": "2026-12-03T20:55:44.042Z"
+      },
+      {
+        "case": "TC-PW-UI-001",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 1068,
+        "started_utc": "2026-12-03T20:55:44.349Z"
+      },
+      {
+        "case": "TC-PW-UI-002",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 1533,
+        "started_utc": "2026-12-03T20:55:45.819Z"
+      },
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 1206,
+        "started_utc": "2026-12-03T20:55:47.356Z"
+      },
+      {
+        "case": "TC-PW-UI-004",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 1881,
+        "started_utc": "2026-12-03T20:55:48.566Z"
+      },
+      {
+        "case": "TC-PW-UI-005",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 184,
+        "started_utc": "2026-12-03T20:55:50.451Z"
+      },
+      {
+        "case": "TC-PW-UI-001",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 1028,
+        "started_utc": "2026-12-03T20:55:50.941Z"
+      },
+      {
+        "case": "TC-PW-UI-002",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 1615,
+        "started_utc": "2026-12-03T20:55:52.150Z"
+      },
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 751,
+        "started_utc": "2026-12-03T20:55:53.770Z"
+      },
+      {
+        "case": "TC-PW-UI-004",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 1503,
+        "started_utc": "2026-12-03T20:55:54.525Z"
+      },
+      {
+        "case": "TC-PW-UI-005",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 300,
+        "started_utc": "2026-12-03T20:55:56.034Z"
+      }
+    ]
+  },
+  "delayed_script_regression": {
+    "stats": {
+      "startTime": "2026-12-03T21:06:12.212Z",
+      "duration": 6716.944,
+      "expected": 3,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    },
+    "executions": [
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "chromium 156.0.8078.4",
+        "status": "passed",
+        "duration_ms": 1362,
+        "started_utc": "2026-12-03T21:06:13.305Z"
+      },
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "firefox 157.0",
+        "status": "passed",
+        "duration_ms": 1526,
+        "started_utc": "2026-12-03T21:06:14.961Z"
+      },
+      {
+        "case": "TC-PW-UI-003",
+        "browser": "webkit 27.2",
+        "status": "passed",
+        "duration_ms": 1527,
+        "started_utc": "2026-12-03T21:06:17.196Z"
+      }
+    ]
   }
 }

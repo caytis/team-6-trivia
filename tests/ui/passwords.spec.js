@@ -65,7 +65,21 @@ test('TC-PW-UI-002 change validates empty and wrong current password, then retai
 
 test('TC-PW-UI-003 forgot password handles empty, network, and unknown email states', async ({ page }) => {
   await page.goto('/login.html');
-  await page.getByRole('link', { name: 'Forgot password?' }).click();
+  const forgotLink = page.getByRole('link', { name: 'Forgot password?' });
+  await expect(forgotLink).toHaveAttribute('href', 'forgot-password.html');
+  let releaseScript;
+  const scriptReady = new Promise(resolve => { releaseScript = resolve; });
+  await page.route('**/js/password.js', async route => {
+    await scriptReady;
+    await route.continue();
+  });
+  await page.goto('/forgot-password.html', { waitUntil: 'commit' });
+  try {
+    await expect(page.locator('#password-form')).toBeAttached();
+    await expect(page.locator('#password-form')).toBeHidden();
+  } finally {
+    releaseScript();
+  }
   const submit = page.getByRole('button', { name: 'Send reset link' });
   const address = page.getByLabel('Account email');
   await submit.click();

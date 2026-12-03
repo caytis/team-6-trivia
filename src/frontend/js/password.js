@@ -80,5 +80,7 @@
     if (action === "reset") {
         window.addEventListener("hashchange", initialize);
         initialize();
+    } else {
+        form.hidden = false;
     }
 })();
