@@ -8,6 +8,8 @@ The frontend supports quiz creation and play through Django REST Framework APIs,
 
 Start with the [root README user manual](../README.md) for the running environment, complete startup commands and current user workflows. The [illustrated walkthrough](user-manual/README.md) supplements those instructions with dated screenshots. Final Sprint 4 validation is tracked in the [README verification record](user-manual/sprint4-readme-validation.md); the earlier teammate record remains historical.
 
+The [Sprint 4 catalog specification](catalog.md) documents combined search/category/difficulty filtering, mixed-difficulty semantics, pagination, API compatibility, demo steps and test evidence. The [Sprint 4 cumulative test register](sprint4/test-case-register.xlsx) retains Sprint 3 history and adds the catalog cases and executions.
+
 ## CI/CD and hosting setup
 
 Pull requests targeting `main` and pushes to `main` run CI. A passing push to `main` publishes the tested image to GHCR and triggers CD when `DEPLOY_ENABLED=true`; deployment also checks that the commit is still the latest `main`. This includes direct pushes and PR merges. PR checks alone do not deploy.

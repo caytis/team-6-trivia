@@ -43,6 +43,11 @@ class QuizSerializer(serializers.ModelSerializer):
     question_count = serializers.IntegerField(source="questions.count", read_only=True)
     owner_username = serializers.CharField(source="owner.username", read_only=True, default=None)
     is_owner = serializers.SerializerMethodField()
+    difficulties = serializers.SerializerMethodField()
+
+    def get_difficulties(self, quiz):
+        present = {question.difficulty for question in quiz.questions.all()}
+        return [value for value in Difficulty.values if value in present]
 
     class Meta:
         model = Quiz

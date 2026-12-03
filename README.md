@@ -152,7 +152,7 @@ Use the same steps on the hosted site or your local copy. For a new local databa
 7. Expected: results show the final score and recorded answers, including correct answers for missed questions. Current scoring gives **1 per correct answer**, **0 for wrong or unanswered/timed-out questions**; the three-question maximum is **3**, regardless of the builder's point attributes. Choosing all three correct produces **3 / 3**. Results also show the quiz average when available.
 8. Choose **Play Again** on the results page for a fresh attempt, or **Browse More Quizzes** to return to the catalog. Replay from results is different from a replay button on each saved History entry.
 
-For other quizzes, choose **Browse**, search by title/description and select a category. The two controls combine; clear the search and choose **All categories** to reset. An empty result can mean no quizzes match or none have been created. Difficulty can be set on questions in the builder; this revision has no difficulty filter in Browse.
+For other quizzes, choose **Browse**, search by title/description and select a category and/or difficulty. All controls combine: a quiz must match every selected filter. Search ignores capitalization and surrounding spaces. Difficulty matches a quiz with at least one question at that level; **Mixed difficulty** cards list every level included, so other questions may be easier or harder. Choose **All categories** or **All difficulties** to clear that filter, or **Clear all filters** to reset everything. Use **Next page** and **Previous page** for catalogs over 24 results; filters search the whole catalog. No matches displays a reset prompt; a load error offers **Retry**. See the [catalog contract and demo](docs/catalog.md).
 
 The builder can optionally enable a countdown using **Minutes**, **Seconds** or a preset. It is a limit for the **whole quiz**, not a fresh timer for each question. The countdown runs after starting; when time expires the attempt finishes and unanswered questions count as zero. The progress bar shows question progress, independently of elapsed time.
 
@@ -174,7 +174,7 @@ The [illustrated walkthrough](docs/user-manual/README.md) shows the core control
 - Signed-in owners can use **My Quizzes → Open and manage sharing** to change **Who can see this quiz?** or **Reset link** for an unlisted quiz. Resetting invalidates the previous unlisted link; send recipients the replacement.
 - A `localhost` link works only on the computer running that copy. Share the hosted site's generated link for access by other people. Local accounts, quizzes and results do not sync to the hosted database.
 
-This revision does not provide the planned leaderboard page, profile statistics, replay action on each History entry, password recovery/change UI, difficulty catalog filter, staff QA dashboard or multiplayer workflows. Use the controls present in your submitted version; future features need updated instructions when delivered.
+This revision does not provide the planned leaderboard page, profile statistics, replay action on each History entry, password recovery/change UI, staff QA dashboard or multiplayer workflows. Use the controls present in your submitted version; future features need updated instructions when delivered.
 
 ## Troubleshooting
 

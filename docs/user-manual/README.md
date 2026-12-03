@@ -43,10 +43,10 @@ See the [root README](../../README.md) for manual Python/MySQL setup, admin comm
 ![Browse page with search, category and a quiz card highlighted](images/02-browse.png)
 
 1. Type part of a quiz title or description into **Search quizzes…** (highlight 1). **Expected:** the visible list and result count update. Search ignores capitalization and surrounding spaces.
-2. Choose a category (highlight 2). **Expected:** only quizzes matching both the search and category remain. Clear search and select **All categories** to reset the filters. Only categories with quizzes are listed here.
+2. Choose a **Category** and/or **Difficulty**. **Expected:** only public quizzes matching all selected filters remain. Difficulty matches at least one question; cards labeled **Mixed difficulty** list all included levels. The older screenshot predates the difficulty control. Categories include all saved categories; one with no public quizzes returns no matches.
 3. Choose a quiz card (highlight 3). **Expected:** its title, category, question count and possible points appear on the introduction page.
 
-If no quizzes exist yet, use **Create**. If filters return no matches, clear or change them. If the page says it cannot load quizzes, verify that the backend is still running and reload.
+Choose **All categories** or **All difficulties** to clear one filter, or **Clear all filters** to reset search and both filters. Use **Next page** and **Previous page** when more than 24 quizzes match. Filtering covers the full catalog and returns to page 1 after a change. If no quizzes exist yet, use **Create**. If filters return no matches, use the reset control. If quizzes cannot load, check your connection/backend and choose **Retry**. See the [catalog specification and API](../catalog.md).
 
 ## 3. Enter quiz details
 

@@ -42,6 +42,7 @@ async function apiRequest(path, options = {}) {
 
 const api = {
     getQuizzes: () => apiRequest("/quizzes/"),
+    getQuizCatalog: (filters) => apiRequest(`/quizzes/catalog/?${new URLSearchParams(filters)}`),
     getCategories: () => apiRequest("/categories/"),
     // Quiz details + its questions/options (answers are not included).
     getQuizForPlay: (quizId) => apiRequest(`/quizzes/${quizId}/play/`),

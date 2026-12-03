@@ -19,7 +19,7 @@ test('TC-S2-UI-002 browse combines case-insensitive search and category filterin
   await expect(page.locator('#result-count')).toHaveText('Showing 1 quiz');
   await expect(page.locator('#quiz-grid')).toContainText(catalog.other.title);
   await page.locator('#search').fill('no-such-quiz');
-  await expect(page.locator('#quiz-grid')).toHaveText('No quizzes match your search.');
+  await expect(page.locator('#quiz-grid')).toContainText('No quizzes match your search and filters.');
   await page.locator('#search').fill('');
   await page.locator('#category').selectOption('');
   await expect(page.locator('#quiz-grid a')).toHaveCount(2);
@@ -34,6 +34,7 @@ test('TC-S2-UI-003 category deep link preselects and filters browse', async ({ p
 
 test('TC-S2-UI-004 empty catalog has useful home and browse messages', async ({ page, catalog }) => {
   await page.route('**/api/quizzes/', route => route.fulfill({ json: [] }));
+  await page.route('**/api/quizzes/catalog/**', route => route.fulfill({ json: { count: 0, next: null, previous: null, results: [] } }));
   await page.goto('/');
   await expect(page.locator('#featured-quizzes')).toContainText('No quizzes yet.');
   await page.goto('/browse.html');
@@ -43,6 +44,7 @@ test('TC-S2-UI-004 empty catalog has useful home and browse messages', async ({ 
 
 test('TC-S2-UI-005 catalog request failure displays recovery message', async ({ page, catalog }) => {
   await page.route('**/api/quizzes/', route => route.fulfill({ status: 503, json: {} }));
+  await page.route('**/api/quizzes/catalog/**', route => route.fulfill({ status: 503, json: {} }));
   for (const [path, container] of [['/', '#featured-quizzes'], ['/browse.html', '#quiz-grid']]) {
     await page.goto(path);
     await expect(page.locator(container)).toContainText("Couldn't load quizzes.");
