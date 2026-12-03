@@ -409,6 +409,7 @@ VM or database; normal upgrades use the release/backup procedures above.
 
 ```bash
 set -euo pipefail
+umask 022 # Preserve runtime-readable source modes inside the image.
 test -f /var/lib/trivia/bootstrap-complete
 test ! -e /var/lib/trivia/current
 if docker volume inspect trivia-production_mysql_data >/dev/null 2>&1; then
