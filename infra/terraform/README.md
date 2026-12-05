@@ -564,6 +564,38 @@ test results, screenshots, contribution statement, live logs/health, real Terraf
 no-change plan, and successful isolated provisioning/application deployment/cleanup. The original repository is now public; a separate copy
 and repository migration are not needed for this submission.
 
+### Implementation screenshots
+
+These screenshots were captured during the **December 2, 2026 verification**. They
+show the recorded deployment and test results, rather than a live view of the latest
+revision. Full execution details are in the [verification record](evidence/2026-12-02/README.md).
+
+#### CI/CD execution
+
+| Successful CI checks | Successful production deployment |
+| --- | --- |
+| ![GitHub Actions CI run 28 passed Terraform, database, browser, and production-image checks](evidence/2026-12-02/ci-28.jpg) | ![GitHub Actions production deployment run 13 succeeded](evidence/2026-12-02/cd-13.jpg) |
+
+#### Azure hosting and identity
+
+| Running application VM | Dedicated deployment identity |
+| --- | --- |
+| ![Azure overview showing the team application VM running](evidence/2026-12-02/azure-vm.jpg) | ![Azure IAM showing the filtered deployment managed identity and its custom role](evidence/2026-12-02/azure-deployment-identity.jpg) |
+
+The IAM portal view truncates some labels; the [role definition](evidence/2026-12-02/deployment-role.json)
+and [assignment scope](evidence/2026-12-02/identity-scopes.json) provide the full permission details.
+
+#### Fresh deployment verification
+
+| New resources provisioned by Terraform | Completed quiz on the new deployment |
+| --- | --- |
+| ![Azure resource group containing the isolated Terraform test infrastructure](evidence/2026-12-02/isolated-azure-resources.jpg) | ![A synthetic quiz completed with a score of 1 out of 1 on the isolated Azure deployment](evidence/2026-12-02/isolated-quiz-results.jpg) |
+
+The isolated environment was deleted after testing. See its [apply transcript](evidence/2026-12-02/isolated-apply.txt),
+[health screenshot](evidence/2026-12-02/isolated-health.jpg), and
+[deployment and cleanup results](evidence/2026-12-02/isolated-deployment-results.md).
+The original hosted application is separate from that disposable test environment.
+
 Earlier November deployment and rollback records remain linked in the
 [historical runbook](../../docs/deployment/README.md#acceptance-evidence-and-remaining-closeout).
 Use the December 2 record for the current observed runtime revision and results.
