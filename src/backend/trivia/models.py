@@ -155,6 +155,9 @@ class Quiz(models.Model):
     owner = models.ForeignKey(
         "User", on_delete=models.SET_NULL, null=True, blank=True, related_name="owned_quizzes"
     )
+    # Capability of the browser session that created a guest quiz (owner is null). Only that session
+    # may change or delete the quiz. Empty for quizzes made before this field existed.
+    creator_token = models.CharField(max_length=64, blank=True, default="", editable=False)
     visibility = models.CharField(max_length=10, choices=Visibility.choices, default=Visibility.PUBLIC)
     share_token = models.CharField(max_length=32, unique=True, default=new_share_token, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
