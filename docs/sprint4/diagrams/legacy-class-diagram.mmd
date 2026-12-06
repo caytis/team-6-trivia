@@ -1,0 +1,105 @@
+classDiagram
+direction TB
+class AuthUser {
+  <<Django framework>>
+}
+class GameSession {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey host
+  +ForeignKey quiz
+  +CharField player_name
+  +IntegerField score
+  +CharField game_mode
+  +CharField status
+  +IntegerField current_question_index
+  +IntegerField max_players
+  +DateTimeField created_at
+  +DateTimeField started_at
+  +DateTimeField ended_at
+  +start()
+  +end()
+  +add_player()
+  +remove_player()
+  +get_current_question()
+  +get_leaderboard()
+  +__str__()
+}
+GameSession "0..*" --> "0..1" User : host / SET_NULL
+GameSession "0..*" --> "0..1" Quiz : quiz / SET_NULL
+class Player {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey session
+  +ForeignKey user
+  +IntegerField score
+  +BooleanField is_ready
+  +DateTimeField joined_at
+  +add_score()
+  +set_ready()
+  +leave_session()
+  +__str__()
+}
+Player "0..*" --> "1" GameSession : session / CASCADE
+Player "0..*" --> "1" User : user / CASCADE
+class Answer {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey question
+  +ForeignKey player
+  +TextField answer_text
+  +BooleanField is_correct
+  +DateTimeField answered_at
+  +check_answer()
+  +__str__()
+}
+Answer "0..*" --> "1" Question : question / CASCADE
+Answer "0..*" --> "1" Player : player / CASCADE
+class Leaderboard {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey session
+  +CharField type
+  +DateTimeField created_at
+  +get_top_players()
+  +update()
+  +__str__()
+}
+Leaderboard "0..*" --> "0..1" GameSession : session / CASCADE
+class LeaderboardEntry {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey leaderboard
+  +ForeignKey user
+  +IntegerField score
+  +IntegerField rank
+  +update_score()
+  +update_rank()
+  +__str__()
+}
+LeaderboardEntry "0..*" --> "1" Leaderboard : leaderboard / CASCADE
+LeaderboardEntry "0..*" --> "1" User : user / CASCADE
+class GameResult {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey session
+  +ForeignKey user
+  +IntegerField score
+  +DateTimeField completed_at
+  +save_result()
+  +__str__()
+}
+GameResult "0..*" --> "1" GameSession : session / CASCADE
+GameResult "0..*" --> "1" User : user / CASCADE
+class UserAnswer {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey game_session
+  +ForeignKey question
+  +ForeignKey selected_choice
+  +DateTimeField answered_at
+  +__str__()
+}
+UserAnswer "0..*" --> "1" GameSession : game_session / CASCADE
+UserAnswer "0..*" --> "1" Question : question / CASCADE
+UserAnswer "0..*" --> "0..1" Choice : selected_choice / SET_NULL

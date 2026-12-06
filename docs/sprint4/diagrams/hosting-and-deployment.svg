@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1230" viewBox="0 0 1320 1230" role="img"><title>Azure hosting and gated release architecture</title><defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#4b6479"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="28" y="38" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#183247">Azure hosting and gated release architecture</text>
+<text x="28" y="65" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Source review 2026-12-05 | 4196be805003 | Implementation inventory, not runtime certification</text>
+<rect x="30" y="100" width="360" height="170" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="129" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Visitor browser</text>
+<path d="M30 142H390" stroke="#52738d"/>
+<text x="44" y="165" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">HTTPS to public site</text>
+<text x="44" y="190" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Frontend and API same origin</text>
+<rect x="450" y="100" width="840" height="170" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="464" y="129" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Single Azure VM | Docker Compose</text>
+<path d="M450 142H1290" stroke="#52738d"/>
+<text x="464" y="165" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Caddy publishes 80/443; app and db stay internal.</text>
+<text x="464" y="190" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Gunicorn: 2 workers; Django/DRF; MySQL 8.4.</text>
+<path d="M390,185 L450,185" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="393" y="167" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#183247">HTTPS</text>
+<rect x="450" y="325" width="400" height="225" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="464" y="354" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Caddy / app / database</text>
+<path d="M450 367H850" stroke="#52738d"/>
+<text x="464" y="390" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Caddy: frontend and /static</text>
+<text x="464" y="414" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">/api /admin /healthz -&gt; app:8000</text>
+<text x="464" y="438" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Django ORM -&gt; db:3306</text>
+<text x="464" y="462" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">MySQL and TLS volumes persist</text>
+<rect x="890" y="325" width="400" height="225" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="904" y="354" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">VM release and recovery</text>
+<path d="M890 367H1290" stroke="#52738d"/>
+<text x="904" y="390" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">VM agent executes release script</text>
+<text x="904" y="414" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Backup locally and to private Blob</text>
+<text x="904" y="438" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Migrate -&gt; replace app -&gt; health</text>
+<text x="904" y="462" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Rollback image; restore DB separately</text>
+<rect x="30" y="325" width="360" height="225" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="354" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">GitHub-hosted CI</text>
+<path d="M30 367H390" stroke="#52738d"/>
+<text x="44" y="390" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">PRs to main; pushes to main</text>
+<text x="44" y="414" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">SQLite / MySQL / Playwright</text>
+<text x="44" y="438" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Terraform / configuration checks</text>
+<text x="44" y="462" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Production-image smoke checks</text>
+<path d="M210,550 L210,605" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="230" y="583" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#183247">Passing main push only</text>
+<rect x="30" y="605" width="360" height="170" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="634" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">GHCR and release metadata</text>
+<path d="M30 647H390" stroke="#52738d"/>
+<text x="44" y="670" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Exact tested image digest</text>
+<text x="44" y="694" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Release commit bound to image</text>
+<path d="M390,690 L450,690" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="393" y="670" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#183247">release</text>
+<rect x="450" y="605" width="840" height="225" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="464" y="634" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Automatic deployment gate</text>
+<path d="M450 647H1290" stroke="#52738d"/>
+<text x="464" y="670" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Successful same-repository main-push CI; DEPLOY_ENABLED=true.</text>
+<text x="464" y="695" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Latest-main checks before and after the serialized deployment queue.</text>
+<text x="464" y="720" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">GitHub OIDC -&gt; Azure VM Run Command -&gt; reviewed release script.</text>
+<text x="464" y="745" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">PR checks do not deploy; no operator SSH secret is used by CD.</text>
+<path d="M1090,605 L1090,550" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="1100" y="580" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#183247">Run Command</text>
+<rect x="30" y="885" width="1260" height="220" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="914" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Persistence and recovery limits</text>
+<path d="M30 927H1290" stroke="#52738d"/>
+<text x="44" y="950" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">MySQL data and Caddy certificates persist across image replacement.</text>
+<text x="44" y="975" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Pre-migration database backup is uploaded to private Azure Blob storage using Azure identity.</text>
+<text x="44" y="1000" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Image rollback does not undo schema migrations. Database restore explicitly replaces data and stops app/Caddy.</text>
+<text x="44" y="1025" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">One VM is not high availability; no new capacity, security, recovery-time or recovery-point target is certified here.</text>
+<text x="28" y="1190" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Configuration review only. Hosted release identity, runtime behavior and cloud resource health were not revalidated in this documentation task.</text>
+</svg>

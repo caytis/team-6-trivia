@@ -1,0 +1,15 @@
+flowchart TB
+ Pages[Browse Create Quiz Accounts History Profile My quizzes]
+ Pages --> Quiz[Quiz catalog / creation / visibility and share APIs]
+ Pages --> Attempts[Attempt / response / result / completion APIs]
+ Pages --> Identity[Django auth / own profile and history]
+ Staff[Authorized staff] --> QA[QA import dashboard and summary]
+ Quiz --> Factory[Serializer / QuestionFactory]
+ Attempts --> Service[attempt_service / grading / deadline / score]
+ Factory --> ORM[Django ORM]
+ Service --> ORM
+ Identity --> ORM
+ QA --> ORM
+ ORM --> MySQL[(MySQL 8.4 production)]
+ Future[Friends / ghost / rooms / live scores / further UI work]
+ Pages -. future only .-> Future

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1170" viewBox="0 0 1320 1170" role="img"><title>Implemented use cases and actors</title><defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#4b6479"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="28" y="38" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#183247">Implemented use cases and actors</text>
+<text x="28" y="65" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Source review 2026-12-05 | 4196be805003 | Implementation inventory, not runtime certification</text>
+<rect x="30" y="105" width="400" height="65" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="134" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Guest or player</text>
+<path d="M30 147H430" stroke="#52738d"/>
+<path d="M230 170H38V933" fill="none" stroke="#52738d" stroke-width="1.8"/>
+<path d="M38 233H58" stroke="#52738d" stroke-width="1.8"/><ellipse cx="252" cy="233" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="252" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Discover: search, category,</text>
+<text x="252" y="252" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">difficulty</text>
+<path d="M38 333H58" stroke="#52738d" stroke-width="1.8"/><ellipse cx="252" cy="333" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="252" y="328" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Create questions and</text>
+<text x="252" y="352" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">category</text>
+<path d="M38 433H58" stroke="#52738d" stroke-width="1.8"/><ellipse cx="252" cy="433" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="252" y="440" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Publish a public quiz</text>
+<path d="M38 533H58" stroke="#52738d" stroke-width="1.8"/><ellipse cx="252" cy="533" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="252" y="540" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Open quiz or shared link</text>
+<path d="M38 633H58" stroke="#52738d" stroke-width="1.8"/><ellipse cx="252" cy="633" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="252" y="640" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Play: timer and progress</text>
+<path d="M38 733H58" stroke="#52738d" stroke-width="1.8"/><ellipse cx="252" cy="733" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="252" y="740" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Submit; view answer feedback</text>
+<path d="M38 833H58" stroke="#52738d" stroke-width="1.8"/><ellipse cx="252" cy="833" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="252" y="828" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Review score, answers,</text>
+<text x="252" y="852" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">average</text>
+<path d="M38 933H58" stroke="#52738d" stroke-width="1.8"/><ellipse cx="252" cy="933" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="252" y="928" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Play Again from current</text>
+<text x="252" y="952" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">results</text>
+<rect x="460" y="105" width="400" height="65" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="474" y="134" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Signed-in owner</text>
+<path d="M460 147H860" stroke="#52738d"/>
+<path d="M660 170H468V833" fill="none" stroke="#52738d" stroke-width="1.8"/>
+<path d="M468 233H488" stroke="#52738d" stroke-width="1.8"/><ellipse cx="682" cy="233" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="682" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Register, sign in and sign</text>
+<text x="682" y="252" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">out</text>
+<path d="M468 333H488" stroke="#52738d" stroke-width="1.8"/><ellipse cx="682" cy="333" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="682" y="340" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">View own completed history</text>
+<path d="M468 433H488" stroke="#52738d" stroke-width="1.8"/><ellipse cx="682" cy="433" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="682" y="428" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Review saved answer</text>
+<text x="682" y="452" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">snapshots</text>
+<path d="M468 533H488" stroke="#52738d" stroke-width="1.8"/><ellipse cx="682" cy="533" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="682" y="540" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Edit profile display name</text>
+<path d="M468 633H488" stroke="#52738d" stroke-width="1.8"/><ellipse cx="682" cy="633" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="682" y="640" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">List own quizzes</text>
+<path d="M468 733H488" stroke="#52738d" stroke-width="1.8"/><ellipse cx="682" cy="733" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="682" y="728" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Publish unlisted; change</text>
+<text x="682" y="752" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">visibility</text>
+<path d="M468 833H488" stroke="#52738d" stroke-width="1.8"/><ellipse cx="682" cy="833" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="682" y="840" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Reset a quiz share link</text>
+<rect x="890" y="105" width="400" height="65" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="904" y="134" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Authorized QA staff</text>
+<path d="M890 147H1290" stroke="#52738d"/>
+<path d="M1090 170H898V333" fill="none" stroke="#52738d" stroke-width="1.8"/>
+<path d="M898 233H918" stroke="#52738d" stroke-width="1.8"/><ellipse cx="1112" cy="233" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="1112" y="228" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">View QA dashboard and</text>
+<text x="1112" y="252" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">summary</text>
+<path d="M898 333H918" stroke="#52738d" stroke-width="1.8"/><ellipse cx="1112" cy="333" rx="190" ry="39" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="1112" y="328" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">Import test and defect</text>
+<text x="1112" y="352" text-anchor="middle" font-family="Arial,sans-serif" font-size="21" fill="#183247">snapshots</text>
+<rect x="890" y="475" width="400" height="410" rx="8" fill="#fff8e8" stroke="#a17b32" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="904" y="504" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Absent as complete UI here</text>
+<path d="M890 517H1290" stroke="#a17b32"/>
+<text x="904" y="540" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#183247">Password reset/change</text>
+<text x="904" y="568" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#183247">Profile statistics</text>
+<text x="904" y="596" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#183247">Dedicated leaderboard</text>
+<text x="904" y="624" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#183247">History-entry retake</text>
+<text x="904" y="652" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#183247">Friends and ghost comparison</text>
+<text x="904" y="680" font-family="Arial, sans-serif" font-size="22" font-weight="400" fill="#183247">Live group rooms / scores</text>
+<text x="28" y="1108" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Actor associations describe implemented source workflows. QA import requires additional permission beyond viewing.</text>
+<text x="28" y="1130" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Not a deployment or acceptance claim. Registration/sign-in precede owner-only access; guests can create public quizzes.</text>
+</svg>

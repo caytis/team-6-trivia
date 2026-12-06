@@ -1,0 +1,10 @@
+flowchart LR
+ Guest[Guest or signed-in player] --> Browse[Public search / category / difficulty]
+ Guest --> Create[Create / categorize / publish public quiz]
+ Guest --> Play[Start attempt / timer / progress / submit]
+ Play --> Result[Feedback / score / review / quiz average]
+ Result --> Again[Play Again from current results]
+ Owner[Signed-in owner] --> Account[Register / login / logout / display name]
+ Owner --> History[Own completed history / saved review]
+ Owner --> Sharing[My quizzes / public or unlisted / reset link]
+ Staff[Authorized staff] --> QA[View QA snapshots / import with permission]

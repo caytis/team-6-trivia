@@ -1,0 +1,20 @@
+%% Source reviewed 2026-12-05, revision 4196be80500312da27571f426f1254e812ff11a1
+flowchart TB
+  Browser[Browser] -->|HTTPS| Caddy
+  subgraph Azure[Azure VM - North Central US]
+    Caddy[Caddy: TLS, frontend and collected static assets]
+    App[Gunicorn / Django / DRF]
+    DB[(Internal MySQL 8.4)]
+    Volumes[(Persistent MySQL and certificate volumes)]
+    Agent[Azure VM agent / reviewed release script]
+    Caddy -->|API / admin / health| App
+    App -->|Django ORM| DB
+    DB --> Volumes
+    Caddy --> Volumes
+    Agent -->|Backup, migrate, replace, health-check| App
+  end
+  GitHub[PR or push to main] --> CI[GitHub-hosted CI runners]
+  CI -->|Passing main push only| GHCR[GHCR: exact tested image digest]
+  GHCR --> CD[CD: enabled and latest-main checks]
+  CD -->|OIDC authentication and Azure Run Command| Agent
+  Agent -->|Pre-migration backup upload| Blob[(Private Azure Blob backups)]

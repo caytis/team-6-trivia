@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1090" viewBox="0 0 1320 1090" role="img"><title>Current three-tier request and data flow</title><defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#4b6479"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="28" y="38" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#183247">Current three-tier request and data flow</text>
+<text x="28" y="65" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Source review 2026-12-05 | 4196be805003 | Implementation inventory, not runtime certification</text>
+<rect x="30" y="100" width="1260" height="185" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="129" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Presentation tier | HTML CSS JavaScript</text>
+<path d="M30 142H1290" stroke="#52738d"/>
+<text x="44" y="165" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Home / Browse / Create / Quiz / Login / Register / My quizzes / History / Profile</text>
+<text x="44" y="190" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Browser renders question progress, whole-quiz countdown, saved server feedback and results.</text>
+<text x="44" y="215" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Browser requests API state; local display values are not authoritative grading or persisted history.</text>
+<path d="M660,285 L660,340" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="680" y="317" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#183247">HTTP JSON and session cookies; CSRF on protected writes</text>
+<rect x="30" y="340" width="1260" height="370" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="369" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Application tier | Caddy to Gunicorn Django and DRF</text>
+<path d="M30 382H1290" stroke="#52738d"/>
+<text x="44" y="405" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#183247">Caddy serves frontend and static files; /api, /admin and /healthz go to Gunicorn/Django.</text>
+<text x="44" y="431" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#183247">QuizViewSet: public catalog, public/unlisted access, owner sharing and quiz builder.</text>
+<text x="44" y="457" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#183247">QuizBuilderSerializer owns atomic creation; QuestionFactory constructs concrete question models.</text>
+<text x="44" y="483" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#183247">QuizAttemptViewSet / QuizResponseViewSet call attempt_service for owner-bound grading and completion.</text>
+<text x="44" y="509" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#183247">attempt_service validates order/deadline, locks rows, persists responses and derives scores.</text>
+<text x="44" y="535" font-family="Arial, sans-serif" font-size="20" font-weight="400" fill="#183247">Django auth, profile and history views enforce account ownership; staff QA reads imported snapshots.</text>
+<path d="M660,710 L660,770" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="680" y="746" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#183247">Django ORM / SQL</text>
+<rect x="30" y="770" width="1260" height="200" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="799" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Data tier | MySQL 8.4 in production</text>
+<path d="M30 812H1290" stroke="#52738d"/>
+<text x="44" y="835" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Quizzes, categories, question subtypes/options; auth/profile; QuizAttempt and QuizResponse snapshots; QaImport.</text>
+<text x="44" y="860" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Database constraints and transactions support one response per attempt/question and durable completion.</text>
+<text x="44" y="885" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">SQLite is an isolated local/browser test database; CI also tests disposable MySQL. It is not another production store.</text>
+<text x="28" y="1050" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Layered application with shared relational persistence. Django ORM is the data-access boundary; no custom GoF Repository class is claimed.</text>
+</svg>

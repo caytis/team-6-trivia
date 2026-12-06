@@ -1,0 +1,185 @@
+erDiagram
+  User {
+    int id PK
+    string username UK
+    string email UK
+    string password_hash
+    string display_name
+    datetime created_at
+    boolean is_active
+    int auth_user_id FK
+  }
+  AuthUser |o--o| User : auth_user
+  Category {
+    int id PK
+    string name
+    text description
+  }
+  Quiz {
+    int id PK
+    int category_id FK
+    string title
+    text description
+    int time_limit_seconds
+    int owner_id FK
+    string visibility
+    string share_token UK
+    datetime created_at
+    datetime updated_at
+  }
+  Category |o--o{ Quiz : category
+  User |o--o{ Quiz : owner
+  Question {
+    int id PK
+    int quiz_id FK
+    text text
+    string question_type
+    string difficulty
+    int points
+    string media_url
+  }
+  Quiz ||--o{ Question : quiz
+  MultipleChoiceQuestion {
+    int question_ptr_id PK,FK
+    int correct_option_id FK
+  }
+  Question ||--o| MultipleChoiceQuestion : question_ptr
+  Choice |o--o{ MultipleChoiceQuestion : correct_option
+  TrueFalseQuestion {
+    int question_ptr_id PK,FK
+    boolean correct_answer
+  }
+  Question ||--o| TrueFalseQuestion : question_ptr
+  FillInTheBlankQuestion {
+    int question_ptr_id PK,FK
+    text accepted_answers
+  }
+  Question ||--o| FillInTheBlankQuestion : question_ptr
+  Choice {
+    int id PK
+    int question_id FK
+    string text
+    boolean is_correct
+  }
+  Question ||--o{ Choice : question
+  GameSession {
+    int id PK
+    int host_id FK
+    int quiz_id FK
+    string player_name
+    int score
+    string game_mode
+    string status
+    int current_question_index
+    int max_players
+    datetime created_at
+    datetime started_at
+    datetime ended_at
+  }
+  User |o--o{ GameSession : host
+  Quiz |o--o{ GameSession : quiz
+  Player {
+    int id PK
+    int session_id FK
+    int user_id FK
+    int score
+    boolean is_ready
+    datetime joined_at
+  }
+  GameSession ||--o{ Player : session
+  User ||--o{ Player : user
+  Answer {
+    int id PK
+    int question_id FK
+    int player_id FK
+    text answer_text
+    boolean is_correct
+    datetime answered_at
+  }
+  Question ||--o{ Answer : question
+  Player ||--o{ Answer : player
+  Leaderboard {
+    int id PK
+    int session_id FK
+    string type
+    datetime created_at
+  }
+  GameSession |o--o{ Leaderboard : session
+  LeaderboardEntry {
+    int id PK
+    int leaderboard_id FK
+    int user_id FK
+    int score
+    int rank
+  }
+  Leaderboard ||--o{ LeaderboardEntry : leaderboard
+  User ||--o{ LeaderboardEntry : user
+  GameResult {
+    int id PK
+    int session_id FK
+    int user_id FK
+    int score
+    datetime completed_at
+  }
+  GameSession ||--o{ GameResult : session
+  User ||--o{ GameResult : user
+  UserAnswer {
+    int id PK
+    int game_session_id FK
+    int question_id FK
+    int selected_choice_id FK
+    datetime answered_at
+  }
+  GameSession ||--o{ UserAnswer : game_session
+  Question ||--o{ UserAnswer : question
+  Choice |o--o{ UserAnswer : selected_choice
+  QuizAttempt {
+    int id PK
+    int quiz_id FK
+    int user_id FK
+    string quiz_title
+    string player_name
+    int score
+    datetime started_at
+    datetime completed_at
+    string owner_token
+    json question_order
+    int current_position
+    datetime question_started_at
+    datetime question_deadline
+    datetime attempt_deadline
+  }
+  Quiz |o--o{ QuizAttempt : quiz
+  User |o--o{ QuizAttempt : user
+  QuizResponse {
+    int id PK
+    int attempt_id FK
+    int question_id FK
+    text question_text
+    string question_type
+    text correct_answer_text
+    text answer_text
+    int selected_choice_id FK
+    boolean is_correct
+    int points_awarded
+    boolean timed_out
+    string status
+    datetime answered_at
+  }
+  QuizAttempt ||--o{ QuizResponse : attempt
+  Question |o--o{ QuizResponse : question
+  Choice |o--o{ QuizResponse : selected_choice
+  QaImport {
+    int id PK
+    string kind
+    string source_name
+    datetime imported_at
+    int imported_by_id FK
+    boolean ok
+    text error
+    json data
+    string run_commit
+    string run_branch
+    datetime run_started_at
+  }
+  AuthUser |o--o{ QaImport : imported_by

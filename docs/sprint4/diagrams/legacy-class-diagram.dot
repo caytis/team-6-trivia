@@ -1,0 +1,31 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.65", ranksep="0.95", splines=polyline, fontname="Arial", fontsize=23, labelloc=t, label="Current class relationships\n2026-12-05 | 4196be805003 | source structure, not runtime certification"];
+node [shape=plain, fontname="Arial", fontsize=15];
+edge [fontname="Arial", fontsize=12, color="#526f85", fontcolor="#29475e", arrowsize=0.8];
+"GameSession" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef0f3"><TR><TD BGCOLOR="#d9e7f0"><B>GameSession</B></TD></TR><TR><TD ALIGN="LEFT">Fields: id, host, quiz, player_name, score, game_mode,</TD></TR><TR><TD ALIGN="LEFT">status, current_question_index, max_players,</TD></TR><TR><TD ALIGN="LEFT">created_at, started_at, ended_at</TD></TR><TR><TD ALIGN="LEFT">--- Methods ---</TD></TR><TR><TD ALIGN="LEFT">start(), end(), add_player(), remove_player(),</TD></TR><TR><TD ALIGN="LEFT">get_current_question(), get_leaderboard(), __str__()</TD></TR></TABLE>>];
+"GameSession" -> "User" [label="host", headlabel="0..1", taillabel="0..*", labeldistance=2.2];
+"GameSession" -> "Quiz" [label="quiz", headlabel="0..1", taillabel="0..*", labeldistance=2.2];
+"Player" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef0f3"><TR><TD BGCOLOR="#d9e7f0"><B>Player</B></TD></TR><TR><TD ALIGN="LEFT">Fields: id, session, user, score, is_ready, joined_at</TD></TR><TR><TD ALIGN="LEFT">--- Methods ---</TD></TR><TR><TD ALIGN="LEFT">add_score(), set_ready(), leave_session(), __str__()</TD></TR></TABLE>>];
+"Player" -> "GameSession" [label="session", headlabel="1", taillabel="0..*", labeldistance=2.2];
+"Player" -> "User" [label="user", headlabel="1", taillabel="0..*", labeldistance=2.2];
+"Answer" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef0f3"><TR><TD BGCOLOR="#d9e7f0"><B>Answer</B></TD></TR><TR><TD ALIGN="LEFT">Fields: id, question, player, answer_text, is_correct,</TD></TR><TR><TD ALIGN="LEFT">answered_at</TD></TR><TR><TD ALIGN="LEFT">--- Methods ---</TD></TR><TR><TD ALIGN="LEFT">check_answer(), __str__()</TD></TR></TABLE>>];
+"Answer" -> "Question" [label="question", headlabel="1", taillabel="0..*", labeldistance=2.2];
+"Answer" -> "Player" [label="player", headlabel="1", taillabel="0..*", labeldistance=2.2];
+"Leaderboard" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef0f3"><TR><TD BGCOLOR="#d9e7f0"><B>Leaderboard</B></TD></TR><TR><TD ALIGN="LEFT">Fields: id, session, type, created_at</TD></TR><TR><TD ALIGN="LEFT">--- Methods ---</TD></TR><TR><TD ALIGN="LEFT">get_top_players(), update(), __str__()</TD></TR></TABLE>>];
+"Leaderboard" -> "GameSession" [label="session", headlabel="0..1", taillabel="0..*", labeldistance=2.2];
+"LeaderboardEntry" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef0f3"><TR><TD BGCOLOR="#d9e7f0"><B>LeaderboardEntry</B></TD></TR><TR><TD ALIGN="LEFT">Fields: id, leaderboard, user, score, rank</TD></TR><TR><TD ALIGN="LEFT">--- Methods ---</TD></TR><TR><TD ALIGN="LEFT">update_score(), update_rank(), __str__()</TD></TR></TABLE>>];
+"LeaderboardEntry" -> "Leaderboard" [label="leaderboard", headlabel="1", taillabel="0..*", labeldistance=2.2];
+"LeaderboardEntry" -> "User" [label="user", headlabel="1", taillabel="0..*", labeldistance=2.2];
+"GameResult" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef0f3"><TR><TD BGCOLOR="#d9e7f0"><B>GameResult</B></TD></TR><TR><TD ALIGN="LEFT">Fields: id, session, user, score, completed_at</TD></TR><TR><TD ALIGN="LEFT">--- Methods ---</TD></TR><TR><TD ALIGN="LEFT">save_result(), __str__()</TD></TR></TABLE>>];
+"GameResult" -> "GameSession" [label="session", headlabel="1", taillabel="0..*", labeldistance=2.2];
+"GameResult" -> "User" [label="user", headlabel="1", taillabel="0..*", labeldistance=2.2];
+"UserAnswer" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef0f3"><TR><TD BGCOLOR="#d9e7f0"><B>UserAnswer</B></TD></TR><TR><TD ALIGN="LEFT">Fields: id, game_session, question, selected_choice,</TD></TR><TR><TD ALIGN="LEFT">answered_at</TD></TR><TR><TD ALIGN="LEFT">--- Methods ---</TD></TR><TR><TD ALIGN="LEFT">__str__()</TD></TR></TABLE>>];
+"UserAnswer" -> "GameSession" [label="game_session", headlabel="1", taillabel="0..*", labeldistance=2.2];
+"UserAnswer" -> "Question" [label="question", headlabel="1", taillabel="0..*", labeldistance=2.2];
+"UserAnswer" -> "Choice" [label="selected_choice", headlabel="0..1", taillabel="0..*", labeldistance=2.2];
+"Choice" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>Choice</B></TD></TR><TR><TD ALIGN="LEFT">See active model diagram</TD></TR></TABLE>>];
+"Question" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>Question</B></TD></TR><TR><TD ALIGN="LEFT">See active model diagram</TD></TR></TABLE>>];
+"Quiz" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>Quiz</B></TD></TR><TR><TD ALIGN="LEFT">See active model diagram</TD></TR></TABLE>>];
+"AuthUser" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>AuthUser</B></TD></TR><TR><TD ALIGN="LEFT">Django-owned auth identity</TD></TR></TABLE>>];
+"User" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>User</B></TD></TR><TR><TD ALIGN="LEFT">See active model diagram</TD></TR></TABLE>>];
+}
