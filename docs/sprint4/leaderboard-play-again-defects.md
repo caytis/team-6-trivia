@@ -1,4 +1,4 @@
-# Defects found during Sprint 4 (not fixed; one Jira Bug each)
+# Defects found during Sprint 4 (one Jira Bug each; Bug 5 is fixed in PR #29)
 
 Jira tickets could not be created from the sandbox. Paste each block into a new Bug.
 
@@ -23,3 +23,4 @@ Jira tickets could not be created from the sandbox. Paste each block into a new 
 - Expected: pass. Actual: fails at line 87; the grid shows "Symbols %_ & <b>Space</b>" instead of "No quizzes match", and the catalog request keeps `category=` and `difficulty=` empty.
 - Likely cause (unconfirmed): the case uses ArrowDown + Enter on a `<select>`, which does not change the value on macOS.
 - Also fails with the Sprint 4 changes stashed. It passed in Chromium on Linux on 2026-12-04.
+- **Fixed in PR #29** (2026-12-06): the case now uses `selectOption`; 18 of 18 catalog cases passed in Chromium, Firefox and WebKit on macOS.
