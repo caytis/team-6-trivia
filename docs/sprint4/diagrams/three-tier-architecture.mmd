@@ -1,0 +1,18 @@
+flowchart TB
+ Browser[HTML CSS JavaScript pages / timer / progress / feedback]
+ Edge[Caddy frontend and static files]
+ API[Gunicorn Django DRF / auth / admin]
+ Build[QuizBuilderSerializer atomic create / QuestionFactory]
+ Attempt[attempt_service owner order deadline grade complete]
+ Account[Auth / profile / own history]
+ QA[Staff QA snapshot import and summary]
+ ORM[Django ORM]
+ DB[(Production MySQL 8.4)]
+ Test[(Isolated SQLite and disposable MySQL tests)]
+ Browser --> Edge --> API
+ API --> Build --> ORM
+ API --> Attempt --> ORM
+ API --> Account --> ORM
+ API --> QA --> ORM
+ ORM --> DB
+ ORM -. isolated tests .-> Test

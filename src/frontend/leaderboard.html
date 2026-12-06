@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard | Team 6 Trivia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body class="min-h-screen flex flex-col bg-[var(--color-background)] text-[var(--color-text)]">
+
+    <nav aria-label="Main" class="border-b border-[var(--color-border)] bg-[var(--color-surface)]">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-bold text-[var(--color-accent)]">
+                Team 6 Trivia
+            </a>
+
+            <div class="flex gap-6">
+                <a href="index.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Home
+                </a>
+                <a href="browse.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Browse
+                </a>
+                <a href="create.html" class="text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition">
+                    Create
+                </a>
+                <span id="auth-nav" class="flex gap-4 items-center" aria-live="polite"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-1 w-full max-w-3xl mx-auto px-6 py-12">
+        <a id="lb-back" href="browse.html" class="inline-block mb-6 text-[var(--color-accent)] underline">&larr; Back to the quiz</a>
+        <h1 id="lb-title" class="text-3xl md:text-4xl font-bold mb-2" tabindex="-1">Leaderboard</h1>
+        <p id="lb-quiz" class="text-lg font-semibold mb-2"></p>
+        <p class="text-sm text-[var(--color-text-muted)] mb-6">
+            Each player's best finished score. Players appear under their public display name.
+            Only quizzes finished while signed in count.
+        </p>
+
+        <p id="lb-status" role="status" aria-live="polite" class="text-center py-12 text-[var(--color-text-muted)]">Loading the leaderboard...</p>
+
+        <div id="lb-unavailable" class="hidden text-center py-12" role="alert">
+            <p class="text-[var(--color-text-muted)] mb-4">This quiz isn't available, so it has no leaderboard.</p>
+            <a href="browse.html" class="text-[var(--color-accent)] underline">Browse quizzes</a>
+        </div>
+
+        <div id="lb-error" class="hidden text-center py-12" role="alert">
+            <p class="text-[var(--color-error)] mb-4">Couldn't load the leaderboard. Please try again.</p>
+            <button type="button" id="lb-retry"
+                    class="bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-button-text)] font-semibold px-5 py-2 rounded-xl transition">
+                Try again
+            </button>
+        </div>
+
+        <div id="lb-empty" class="hidden text-center py-12 text-[var(--color-text-muted)]">
+            <p class="mb-4">Nobody has a finished score for this quiz yet. Be the first!</p>
+            <a id="lb-play-empty" href="browse.html" class="inline-block bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-button-text)] font-semibold px-5 py-2 rounded-xl transition">Play the quiz</a>
+        </div>
+
+        <div id="lb-content" class="hidden">
+            <p id="lb-version-note" class="hidden mb-4 text-sm border border-[var(--color-border)] rounded-xl px-4 py-3 text-[var(--color-text-muted)]"></p>
+            <p id="lb-you" class="hidden mb-4 text-sm font-semibold" role="status"></p>
+            <div class="overflow-x-auto bg-[var(--color-surface)] border border-[var(--color-border)] rounded-2xl">
+                <table class="w-full text-left" aria-label="Leaderboard">
+                    <thead>
+                        <tr class="border-b border-[var(--color-border)] text-sm text-[var(--color-text-muted)]">
+                            <th scope="col" class="px-5 py-3 w-20">Rank</th>
+                            <th scope="col" class="px-5 py-3">Player</th>
+                            <th scope="col" class="px-5 py-3 text-right">Best score</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lb-rows"></tbody>
+                </table>
+            </div>
+            <nav id="lb-pager" class="hidden mt-8 flex items-center justify-between gap-4" aria-label="Leaderboard pages">
+                <button type="button" id="lb-prev"
+                        class="border border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] disabled:opacity-50 font-semibold px-4 py-2 rounded-xl transition">Previous</button>
+                <span id="lb-page-label" class="text-sm text-[var(--color-text-muted)]" aria-live="polite"></span>
+                <button type="button" id="lb-next"
+                        class="border border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] disabled:opacity-50 font-semibold px-4 py-2 rounded-xl transition">Next</button>
+            </nav>
+            <p class="mt-8"><a id="lb-play" href="browse.html" class="inline-block bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-button-text)] font-semibold px-5 py-2 rounded-xl transition">Play this quiz</a></p>
+        </div>
+    </main>
+
+    <footer class="border-t border-[var(--color-border)] py-6 text-center text-[var(--color-text-muted)]">
+        Team 6 Trivia
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/leaderboard.js"></script>
+</body>
+</html>

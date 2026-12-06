@@ -1,0 +1,30 @@
+digraph G { graph [rankdir=TB, bgcolor="white", pad="0.2", nodesep="0.3", ranksep="0.5", splines=polyline, fontname="Arial", fontsize=18, labelloc=t, label="Current class overview\nDecember 6 2026 | working tree"]; node [shape=plain,fontname="Arial",fontsize=15]; edge [fontname="Arial",fontsize=10,color="#52738d",arrowsize=0.7];
+"AuthUser" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>AuthUser</B></TD></TR><TR><TD ALIGN="LEFT">Django identity</TD></TR></TABLE>>];
+"User" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>User</B></TD></TR><TR><TD ALIGN="LEFT">auth_user: AuthUser?</TD></TR><TR><TD ALIGN="LEFT">display_name</TD></TR><TR><TD ALIGN="LEFT">shown_name / profile</TD></TR></TABLE>>];
+"Category" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>Category</B></TD></TR><TR><TD ALIGN="LEFT">name</TD></TR><TR><TD ALIGN="LEFT">get_quizzes()</TD></TR></TABLE>>];
+"Quiz" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>Quiz</B></TD></TR><TR><TD ALIGN="LEFT">category: Category?</TD></TR><TR><TD ALIGN="LEFT">owner: User?</TD></TR><TR><TD ALIGN="LEFT">visibility; share_token</TD></TR><TR><TD ALIGN="LEFT">get_questions()</TD></TR></TABLE>>];
+"Question" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>Question</B></TD></TR><TR><TD ALIGN="LEFT">quiz: Quiz</TD></TR><TR><TD ALIGN="LEFT">type; difficulty; points</TD></TR><TR><TD ALIGN="LEFT">as_subclass()</TD></TR></TABLE>>];
+"Choice" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>Choice</B></TD></TR><TR><TD ALIGN="LEFT">question: Question</TD></TR><TR><TD ALIGN="LEFT">text; is_correct</TD></TR></TABLE>>];
+"MultipleChoiceQuestion" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>MultipleChoiceQuestion</B></TD></TR><TR><TD ALIGN="LEFT">correct_option: Choice?</TD></TR><TR><TD ALIGN="LEFT">is_correct()</TD></TR></TABLE>>];
+"TrueFalseQuestion" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>TrueFalseQuestion</B></TD></TR><TR><TD ALIGN="LEFT">correct_answer: bool</TD></TR><TR><TD ALIGN="LEFT">is_correct()</TD></TR></TABLE>>];
+"FillInTheBlankQuestion" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>FillInTheBlankQuestion</B></TD></TR><TR><TD ALIGN="LEFT">accepted_answers: text</TD></TR><TR><TD ALIGN="LEFT">normalize(); is_correct()</TD></TR></TABLE>>];
+"QuizAttempt" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>QuizAttempt</B></TD></TR><TR><TD ALIGN="LEFT">quiz: Quiz?; user: User?</TD></TR><TR><TD ALIGN="LEFT">owner_token; score</TD></TR><TR><TD ALIGN="LEFT">order; position; deadlines</TD></TR><TR><TD ALIGN="LEFT">quiz_version; category_snapshot</TD></TR><TR><TD ALIGN="LEFT">complete()</TD></TR></TABLE>>];
+"QuizResponse" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>QuizResponse</B></TD></TR><TR><TD ALIGN="LEFT">attempt: QuizAttempt</TD></TR><TR><TD ALIGN="LEFT">question: Question?</TD></TR><TR><TD ALIGN="LEFT">selected_choice: Choice?</TD></TR><TR><TD ALIGN="LEFT">snapshot; status; points</TD></TR></TABLE>>];
+"QaImport" [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="6" COLOR="#52738d" BGCOLOR="#eef5fa"><TR><TD BGCOLOR="#d9e7f0"><B>QaImport</B></TD></TR><TR><TD ALIGN="LEFT">imported_by: AuthUser?</TD></TR><TR><TD ALIGN="LEFT">test/bug snapshot</TD></TR><TR><TD ALIGN="LEFT">source; status; run</TD></TR></TABLE>>];
+"User" -> "AuthUser" [label="auth 0..1"];
+"QaImport" -> "AuthUser" [label="imported by 0..1"];
+"Quiz" -> "User" [label="owner 0..1"];
+"Quiz" -> "Category" [label="category 0..1"];
+"Question" -> "Quiz" [label="quiz 1"];
+"Choice" -> "Question" [label="question 1"];
+"MultipleChoiceQuestion" -> "Choice" [label="correct option 0..1"];
+"QuizAttempt" -> "Quiz" [label="quiz 0..1"];
+"QuizAttempt" -> "User" [label="user 0..1"];
+"QuizResponse" -> "QuizAttempt" [label="attempt 1"];
+"QuizResponse" -> "Question" [label="question 0..1"];
+"QuizResponse" -> "Choice" [label="selected choice 0..1"];
+Question -> MultipleChoiceQuestion [dir=back,arrowtail=empty,label="inherits"];
+Question -> TrueFalseQuestion [dir=back,arrowtail=empty,label="inherits"];
+Question -> FillInTheBlankQuestion [dir=back,arrowtail=empty,label="inherits"];
+
+}

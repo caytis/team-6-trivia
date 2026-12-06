@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1250" viewBox="0 0 1320 1250" role="img"><title>Whole-system feature architecture</title><defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#4b6479"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="28" y="38" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#183247">Whole-system feature architecture</text>
+<text x="28" y="65" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Source review 2026-12-05 | 4196be805003 | Implementation inventory, not runtime certification</text>
+<rect x="30" y="100" width="1260" height="190" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="129" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Presentation | browser pages</text>
+<path d="M30 142H1290" stroke="#52738d"/>
+<text x="44" y="165" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Discovery: public catalog, title/description search, category and difficulty, pagination.</text>
+<text x="44" y="190" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Creation and sharing: three question types, category, timer, public/unlisted visibility and owner controls.</text>
+<text x="44" y="215" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Play and accounts: attempt, countdown/progress, feedback, score/review/average; login, history, display-name profile.</text>
+<path d="M660,290 L660,345" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="680" y="323" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#183247">Same-origin HTTP JSON / sessions</text>
+<rect x="30" y="345" width="390" height="360" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="374" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Quiz and catalog</text>
+<path d="M30 387H420" stroke="#52738d"/>
+<text x="44" y="410" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">QuizViewSet and serializers</text>
+<text x="44" y="435" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">QuestionFactory and models</text>
+<text x="44" y="460" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Public-only filtering before</text>
+<text x="44" y="485" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">pagination</text>
+<text x="44" y="510" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Unlisted token access; owner</text>
+<text x="44" y="535" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">sharing</text>
+<text x="44" y="560" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Atomic category/quiz/question</text>
+<text x="44" y="585" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">creation</text>
+<rect x="465" y="345" width="390" height="360" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="479" y="374" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Attempts and account data</text>
+<path d="M465 387H855" stroke="#52738d"/>
+<text x="479" y="410" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">QuizAttempt / QuizResponse views</text>
+<text x="479" y="435" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Transactional attempt_service</text>
+<text x="479" y="460" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Stored order, ownership and</text>
+<text x="479" y="485" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">deadlines</text>
+<text x="479" y="510" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Server grading and score</text>
+<text x="479" y="535" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">aggregation</text>
+<text x="479" y="560" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Django auth, profile and own</text>
+<text x="479" y="585" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">history</text>
+<rect x="900" y="345" width="390" height="360" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="914" y="374" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Quality and operations</text>
+<path d="M900 387H1290" stroke="#52738d"/>
+<text x="914" y="410" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Staff QA snapshot dashboard</text>
+<text x="914" y="435" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">JSON summary with permissions</text>
+<text x="914" y="460" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Manual CI report / defect-file</text>
+<text x="914" y="485" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">imports</text>
+<text x="914" y="510" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">CI: SQLite, MySQL, 3 browser</text>
+<text x="914" y="535" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">engines</text>
+<text x="914" y="560" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Caddy / Gunicorn / MySQL on Azure</text>
+<path d="M225,705 L225,760" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M660,705 L660,760" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
+<path d="M1095,705 L1095,760" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
+<rect x="30" y="760" width="1260" height="175" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="789" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Persistence boundary | Django ORM and production MySQL 8.4</text>
+<path d="M30 802H1290" stroke="#52738d"/>
+<text x="44" y="825" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Identity/profile; category/quiz/questions/choices; attempts, responses and saved review snapshots; QA imports.</text>
+<text x="44" y="850" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Retained GameSession / Player / Answer / UserAnswer / GameResult / Leaderboard models are compatibility structures.</text>
+<rect x="30" y="980" width="1260" height="165" rx="8" fill="#fff8e8" stroke="#a17b32" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="44" y="1009" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Outside the implemented UI in this source snapshot</text>
+<path d="M30 1022H1290" stroke="#a17b32"/>
+<text x="44" y="1045" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Friends, ghost comparison, room codes, WebSocket score broadcasts and dedicated leaderboard UI.</text>
+<text x="44" y="1070" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Password-management UI, profile-statistics view and history-entry retake control are not present on this branch.</text>
+<text x="28" y="1210" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Solid = inspected implementation/configuration. Dashed = absent or proposed functionality; no acceptance or deployed-version claim.</text>
+</svg>

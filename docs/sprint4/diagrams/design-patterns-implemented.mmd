@@ -1,0 +1,52 @@
+classDiagram
+ direction TB
+ class QuizBuilderSerializer {
+   +validate(data)
+   +create(validated_data)
+ }
+ class QuizPublicationService {
+   +publish(validated_data, profile)$
+ }
+ class QuestionFactory {
+   +create(quiz, question_data)$
+ }
+ class Category
+ class Quiz
+ class Choice
+ class MultipleChoiceQuestion
+ class TrueFalseQuestion
+ class FillInTheBlankQuestion
+ QuizBuilderSerializer --> QuizPublicationService : delegates
+ QuizPublicationService ..> Category : resolve or create
+ QuizPublicationService ..> Quiz : create
+ QuizPublicationService --> QuestionFactory : constructs in transaction
+ QuestionFactory ..> MultipleChoiceQuestion : creates
+ QuestionFactory ..> Choice : creates
+ QuestionFactory ..> TrueFalseQuestion : creates
+ QuestionFactory ..> FillInTheBlankQuestion : creates
+ class AttemptService {
+   <<module>>
+   +submit_response()
+   +grade(question, submitted)
+ }
+ class AnswerStrategies {
+   <<module>>
+   +strategy_for(question)
+ }
+ class AnswerEvaluationStrategy {
+   <<abstract>>
+   +evaluate(question, submitted)*
+ }
+ class MCAnswerStrategy
+ class TFAnswerStrategy
+ class TextAnswerStrategy
+ AttemptService --> AnswerStrategies : selects
+ AnswerStrategies --> AnswerEvaluationStrategy : returns strategy
+ AttemptService --> AnswerEvaluationStrategy : evaluates
+ AnswerEvaluationStrategy <|-- MCAnswerStrategy
+ AnswerEvaluationStrategy <|-- TFAnswerStrategy
+ AnswerEvaluationStrategy <|-- TextAnswerStrategy
+ MCAnswerStrategy ..> MultipleChoiceQuestion
+ MCAnswerStrategy ..> Choice
+ TFAnswerStrategy ..> TrueFalseQuestion
+ TextAnswerStrategy ..> FillInTheBlankQuestion

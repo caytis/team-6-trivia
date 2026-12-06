@@ -37,6 +37,9 @@ const els = {
     resultsAverage: document.getElementById("results-average"),
     resultsAverageLine: document.getElementById("results-average-line"),
     resultsAverageCompare: document.getElementById("results-average-compare"),
+    retakeNotice: document.getElementById("retake-notice"),
+    leaderboardLink: document.getElementById("leaderboard-link"),
+    resultsLeaderboardLink: document.getElementById("results-leaderboard-link"),
 };
 
 const game = {
@@ -517,6 +520,38 @@ function renderReview() {
         .join("");
 }
 
+// ---------- Leaderboard link and Play again notice ----------
+
+// The leaderboard of the quiz being played (unlisted quizzes carry their share token).
+function setLeaderboardLinks(quiz) {
+    const page = new URL("leaderboard.html", window.location.href);
+    page.searchParams.set("id", quiz.id);
+    const token = quiz.share_token || game.shareToken;
+    if (quiz.visibility === "UNLISTED" && token) page.searchParams.set("share", token);
+    els.leaderboardLink.href = page.href;
+    els.resultsLeaderboardLink.href = page.href;
+}
+
+// Arriving from History > Play again: say it is a new attempt and whether the quiz changed.
+async function showRetakeNotice(resultId) {
+    try {
+        const info = await api.getPlayAgain(resultId);
+        if (String(info.quiz_id) !== String(game.quiz.id)) return;
+        const lines = [`You're playing again. Your last score was ${info.previous_score} / ${info.previous_total}. This is a new attempt, so your saved result stays as it was.`];
+        if (info.quiz_changed) {
+            const parts = [];
+            if (info.changes.includes("title")) parts.push(`it was called "${info.previous_title}"`);
+            if (info.changes.includes("questions")) parts.push(`it had ${pluralize(info.previous_total, "question")} and now has ${info.current_total}`);
+            lines.push(`This quiz has changed since then: ${parts.join(", and ")}. This attempt uses the current version.`);
+        }
+        els.retakeNotice.textContent = lines.join(" ");
+        els.retakeNotice.classList.remove("hidden");
+    } catch (error) {
+        // Not signed in, or the result is not yours: just play normally.
+        console.warn("Play again details unavailable", error.status);
+    }
+}
+
 // ---------- Setup ----------
 
 // ---------- Sharing ----------
@@ -611,6 +646,9 @@ async function init() {
         game.questions = data.questions;
         renderIntro();
         renderSharePanel();
+        setLeaderboardLinks(game.quiz);
+        const retakeOf = params.get("retake");
+        if (retakeOf) showRetakeNotice(retakeOf);
         if (params.get("published")) {
             share.banner.textContent = game.quiz.visibility === "UNLISTED"
                 ? "Quiz published as unlisted. Share the link below; it is the only way to open it."

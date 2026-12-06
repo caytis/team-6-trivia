@@ -58,7 +58,14 @@
             <h1 id="detail-title" class="text-3xl font-bold mb-2" tabindex="-1"></h1>
             <p id="detail-meta" class="text-[var(--color-text-muted)] mb-2"></p>
             <p id="detail-note" class="hidden mb-4 text-sm border border-[var(--color-border)] rounded-xl px-4 py-3 text-[var(--color-text-muted)]"></p>
-            <p id="detail-score" class="text-xl font-semibold mb-6"></p>
+            <p id="detail-score" class="text-xl font-semibold mb-4"></p>
+            <div class="mb-6">
+                <button type="button" id="detail-play-again"
+                        class="bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] disabled:opacity-50 disabled:cursor-not-allowed text-[var(--color-button-text)] font-semibold px-5 py-2 rounded-xl transition">
+                    Play again
+                </button>
+                <p id="detail-play-msg" data-base="mt-3 text-sm" class="hidden mt-3 text-sm" role="alert"></p>
+            </div>
             <ol id="detail-rows" class="space-y-3" aria-label="Your answers"></ol>
             <div id="detail-error" class="hidden py-6" role="alert">
                 <p id="detail-error-text" class="text-[var(--color-error)] mb-4"></p>

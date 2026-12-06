@@ -29,6 +29,12 @@ for urlconf in ['backend.urls', 'backend.production_urls']:
         pass
     else:
         raise AssertionError(f'{urlconf} exposes test reset route')
+    try:
+        resolve('/__test__/quiz/1/', urlconf=urlconf)
+    except Resolver404:
+        pass
+    else:
+        raise AssertionError(f'{urlconf} exposes test quiz route')
 """)
 
     def test_reset_requires_post(self):
@@ -61,4 +67,13 @@ for prefix, engine, mismatch in [
             response = reset_database(RequestFactory().post('/__test__/reset/'))
         assert response.status_code == 403
         assert location.read_text() == 'retain this file'
+""")
+
+    def test_quiz_change_route_refuses_other_databases(self):
+        self.run_probe("""
+import os
+from django.test import RequestFactory
+os.environ.pop('TRIVIA_UI_TEST_DB', None)
+from tools.ui_tests.urls import change_quiz
+assert change_quiz(RequestFactory().delete('/__test__/quiz/1/'), 1).status_code == 403
 """)

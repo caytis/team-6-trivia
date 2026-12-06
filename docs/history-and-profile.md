@@ -20,23 +20,39 @@ UI: `history.html` (`?attempt=ID&page=N`). Loading, error and "Try again" states
 ## Profile
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/api/auth/profile/` | `{user}` for the signed-in user (401 for guests) |
+| GET | `/api/auth/profile/` | `{user, statistics}` for the signed-in user (401 for guests) |
 | PATCH | `/api/auth/profile/` | Update `display_name`; 400 `{errors:{display_name:[msg]}}`; requires `X-CSRFToken` |
 
 **Approved fields and visibility**
 
 | Field | Editable | Visible to |
 |---|---|---|
-| username | no | owner (and as the public name in existing quiz-owner displays) |
+| username | no | owner (and as the public name in existing quiz-owner displays, and on leaderboards when no display name is saved) |
 | email | no | owner only |
-| display name | yes | owner only (nav and Profile page) |
+| display name | yes | owner (nav and Profile page) **and everyone who can open a quiz leaderboard** (public since Sprint 4; see [leaderboard-and-play-again.md](leaderboard-and-play-again.md)). When blank, the username is shown there instead |
 | password data | never returned | nobody |
 
 * Display name rules: NFKC, trimmed, internal whitespace collapsed, 2-40 characters, no control characters. Blank stored value falls back to the username (`shown_name`), which covers all existing accounts.
 * The server always acts on the signed-in profile; no id is accepted from the client. Text is rendered with `textContent`. Saving an unchanged value writes nothing, so retries create no duplicates.
-* Team to confirm: whether display name should later replace the username in public displays.
+* Sprint 4: the display name (or the username when blank) is now shown publicly on quiz leaderboards. Email, credentials, answers and history stay private. Players who do not want to be recognised should pick a display name that is not their real name.
 
 UI: `profile.html`. Readable field errors, preserved input, a "Saved." confirmation, and a double-submit guard.
+
+## Out of scope
+Avatars, email change, public profiles, deleting history. Per-quiz leaderboards and Play again on History entries were added in Sprint 4: see [leaderboard-and-play-again.md](leaderboard-and-play-again.md). Password change and recovery are described below.
+
+## Tests
+Django: `python src/backend/manage.py test trivia.test_history trivia.test_profile` (36 tests; full suite 197). Playwright: `tests/ui/history-profile.spec.js`, IDs `TC-HIS-UI-001`..`007` and `TC-PRO-UI-001`..`006` (described in `tests/ui/cases.json`).
+
+## Saved-history statistics (Sprint 4)
+
+`GET /api/auth/profile/` now returns `{user, statistics}`; `PATCH` still returns `{user}`. `statistics` contains `attempt_count`, `scored_attempt_count`, `average_percent` (integer or null), and `best_categories` (array of `{id, name, attempt_count, average_percent}`). The authenticated session selects the profile; query parameters do not select a user or page, and the response is private/no-store.
+
+- All account-linked completed attempts count, including retakes; guests and incomplete attempts do not. Percentage = 100 × saved score / possible, where possible is the saved question-order length or, for legacy empty orders, saved response count. One point per correct answer (not configured question point weights). Zero possible counts toward attempts only. Average is the arithmetic mean of unrounded attempt percentages, rounded to the nearest whole percent (ties to even).
+- `QuizAttemptViewSet.create` saves `category_snapshot` (category ID and name at start). Migration `0012` deliberately leaves earlier snapshots null; no reconstruction from current quiz category. Deleted or moved quizzes and deleted categories retain known snapshots. Null/unknown/uncategorized snapshots never enter category ranking, but eligible attempts remain in overall totals. The schema supports one category per quiz, not multiple. Categories group by saved ID; label is the latest scored attempt's saved name, so a later rename without a new completed attempt does not change history. Ties are determined by exact unrounded means; all tied categories and their scored attempt counts are returned.
+- New users get 0, null, and an empty category array. The Profile UI shows unavailable values and Browse quizzes, hides statistics during loading or failures, and offers the existing retry. Reload reflects new completed attempts. Text uses `textContent`.
+
+Implementation: `src/backend/trivia/profile_stats.py::profile_statistics`, `auth_views.py::profile_view`, `views.py::QuizAttemptViewSet.create`, `models.py::QuizAttempt`, and `src/frontend/js/profile.js`. Tests: `trivia.test_profile_statistics`, `tests/ui/history-profile.spec.js` (TC-STAT-UI-001..003). See `docs/sprint4/profile-patterns-verification.md` for run status and demo.
 
 ## Password change and recovery
 
@@ -45,9 +61,3 @@ Open **Profile** to view your username and saved email. In **Change password**, 
 If you forgot your password, use **Forgot password?** on the sign-in page and enter the email saved on the account. Open the emailed link within one hour, enter and confirm a new password, then sign in again. If the link expired or has been used, request a new one. Recovery ends existing sessions for that account. After a network error while opening the reset page, reopen the original email link to retry.
 
 Both workflows require 8–128 characters, including spaces if entered. Django rejects common, all-digit, and account-similar passwords. See the [account API and session rules](accounts.md) and [hosted mail setup](deployment/README.md#password-recovery-email).
-
-## Out of scope
-Avatars, email change, public profiles, deleting history, quiz comparison.
-
-## Tests
-Django: `python src/backend/manage.py test trivia.test_history trivia.test_profile` (36 tests; full suite 197). Playwright: `tests/ui/history-profile.spec.js`, IDs `TC-HIS-UI-001`..`007` and `TC-PRO-UI-001`..`006` (described in `tests/ui/cases.json`).

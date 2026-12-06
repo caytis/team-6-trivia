@@ -1,0 +1,247 @@
+classDiagram
+direction TB
+class AuthUser {
+  <<Django framework>>
+}
+class User {
+  +AutoField id
+  +CharField username
+  +EmailField email
+  +CharField password_hash
+  +CharField display_name
+  +DateTimeField created_at
+  +BooleanField is_active
+  +OneToOneField auth_user
+  +register()
+  +login()
+  +update_profile()
+  +shown_name()
+  +get_stats()
+  +change_password()
+  +__str__()
+}
+User "0..1" --> "0..1" AuthUser : auth_user / SET_NULL
+class Category {
+  +AutoField id
+  +CharField name
+  +TextField description
+  +get_quizzes()
+  +get_questions()
+  +__str__()
+}
+class Quiz {
+  +AutoField id
+  +ForeignKey category
+  +CharField title
+  +TextField description
+  +PositiveIntegerField time_limit_seconds
+  +ForeignKey owner
+  +CharField visibility
+  +CharField share_token
+  +DateTimeField created_at
+  +DateTimeField updated_at
+  +get_questions()
+  +regenerate_share_token()
+  +__str__()
+}
+Quiz "0..*" --> "0..1" Category : category / SET_NULL
+Quiz "0..*" --> "0..1" User : owner / SET_NULL
+class Question {
+  +AutoField id
+  +ForeignKey quiz
+  +TextField text
+  +CharField question_type
+  +CharField difficulty
+  +IntegerField points
+  +URLField media_url
+  +choices()
+  +get_formatted_text()
+  +as_subclass()
+  +is_correct()
+  +__str__()
+}
+Question "0..*" --> "1" Quiz : quiz / CASCADE
+class MultipleChoiceQuestion {
+  +ForeignKey correct_option
+  +get_options()
+  +is_correct()
+}
+Question <|-- MultipleChoiceQuestion : multi table inheritance
+MultipleChoiceQuestion "0..*" --> "0..1" Choice : correct_option / SET_NULL
+class TrueFalseQuestion {
+  +BooleanField correct_answer
+  +is_correct()
+}
+Question <|-- TrueFalseQuestion : multi table inheritance
+class FillInTheBlankQuestion {
+  +TextField accepted_answers
+  +normalize()
+  +get_accepted_answers()
+  +is_correct()
+}
+Question <|-- FillInTheBlankQuestion : multi table inheritance
+class Choice {
+  +AutoField id
+  +ForeignKey question
+  +CharField text
+  +BooleanField is_correct
+  +__str__()
+}
+Choice "0..*" --> "1" Question : question / CASCADE
+class GameSession {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey host
+  +ForeignKey quiz
+  +CharField player_name
+  +IntegerField score
+  +CharField game_mode
+  +CharField status
+  +IntegerField current_question_index
+  +IntegerField max_players
+  +DateTimeField created_at
+  +DateTimeField started_at
+  +DateTimeField ended_at
+  +start()
+  +end()
+  +add_player()
+  +remove_player()
+  +get_current_question()
+  +get_leaderboard()
+  +__str__()
+}
+GameSession "0..*" --> "0..1" User : host / SET_NULL
+GameSession "0..*" --> "0..1" Quiz : quiz / SET_NULL
+class Player {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey session
+  +ForeignKey user
+  +IntegerField score
+  +BooleanField is_ready
+  +DateTimeField joined_at
+  +add_score()
+  +set_ready()
+  +leave_session()
+  +__str__()
+}
+Player "0..*" --> "1" GameSession : session / CASCADE
+Player "0..*" --> "1" User : user / CASCADE
+class Answer {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey question
+  +ForeignKey player
+  +TextField answer_text
+  +BooleanField is_correct
+  +DateTimeField answered_at
+  +check_answer()
+  +__str__()
+}
+Answer "0..*" --> "1" Question : question / CASCADE
+Answer "0..*" --> "1" Player : player / CASCADE
+class Leaderboard {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey session
+  +CharField type
+  +DateTimeField created_at
+  +get_top_players()
+  +update()
+  +__str__()
+}
+Leaderboard "0..*" --> "0..1" GameSession : session / CASCADE
+class LeaderboardEntry {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey leaderboard
+  +ForeignKey user
+  +IntegerField score
+  +IntegerField rank
+  +update_score()
+  +update_rank()
+  +__str__()
+}
+LeaderboardEntry "0..*" --> "1" Leaderboard : leaderboard / CASCADE
+LeaderboardEntry "0..*" --> "1" User : user / CASCADE
+class GameResult {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey session
+  +ForeignKey user
+  +IntegerField score
+  +DateTimeField completed_at
+  +save_result()
+  +__str__()
+}
+GameResult "0..*" --> "1" GameSession : session / CASCADE
+GameResult "0..*" --> "1" User : user / CASCADE
+class UserAnswer {
+  <<compatibility>>
+  +AutoField id
+  +ForeignKey game_session
+  +ForeignKey question
+  +ForeignKey selected_choice
+  +DateTimeField answered_at
+  +__str__()
+}
+UserAnswer "0..*" --> "1" GameSession : game_session / CASCADE
+UserAnswer "0..*" --> "1" Question : question / CASCADE
+UserAnswer "0..*" --> "0..1" Choice : selected_choice / SET_NULL
+class QuizAttempt {
+  +AutoField id
+  +ForeignKey quiz
+  +ForeignKey user
+  +CharField quiz_title
+  +CharField quiz_version
+  +JSONField category_snapshot
+  +CharField player_name
+  +IntegerField score
+  +DateTimeField started_at
+  +DateTimeField completed_at
+  +CharField owner_token
+  +JSONField question_order
+  +PositiveIntegerField current_position
+  +DateTimeField question_started_at
+  +DateTimeField question_deadline
+  +DateTimeField attempt_deadline
+  +is_complete()
+  +complete()
+  +__str__()
+}
+QuizAttempt "0..*" --> "0..1" Quiz : quiz / SET_NULL
+QuizAttempt "0..*" --> "0..1" User : user / SET_NULL
+class QuizResponse {
+  +AutoField id
+  +ForeignKey attempt
+  +ForeignKey question
+  +TextField question_text
+  +CharField question_type
+  +TextField correct_answer_text
+  +TextField answer_text
+  +ForeignKey selected_choice
+  +BooleanField is_correct
+  +IntegerField points_awarded
+  +BooleanField timed_out
+  +CharField status
+  +DateTimeField answered_at
+  +__str__()
+}
+QuizResponse "0..*" --> "1" QuizAttempt : attempt / CASCADE
+QuizResponse "0..*" --> "0..1" Question : question / SET_NULL
+QuizResponse "0..*" --> "0..1" Choice : selected_choice / SET_NULL
+class QaImport {
+  +AutoField id
+  +CharField kind
+  +CharField source_name
+  +DateTimeField imported_at
+  +ForeignKey imported_by
+  +BooleanField ok
+  +TextField error
+  +JSONField data
+  +CharField run_commit
+  +CharField run_branch
+  +DateTimeField run_started_at
+  +__str__()
+}
+QaImport "0..*" --> "0..1" AuthUser : imported_by / SET_NULL
