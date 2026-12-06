@@ -4,6 +4,8 @@ import os
 import shutil
 import subprocess
 import unittest
+import base64
+import shlex
 from unittest.mock import patch
 from tools.ci import azure_release
 
@@ -54,6 +56,13 @@ class AzureReleaseTests(unittest.TestCase):
         self.assertIn("team6-trivia-vm", command)
         self.assertNotIn("--no-wait", command)
         self.assertTrue(run.call_args.kwargs["check"])
+        script = command[command.index('--scripts') + 1]
+        remote_command = shlex.split(script.splitlines()[2])
+        self.assertEqual(remote_command[:2], ['python3', '-c'])
+        bundle = json.loads(base64.b64decode(remote_command[3]))
+        self.assertIn('PASSWORD_RESET_ORIGIN', bundle['compose.yml'])
+        self.assertIn('AZURE_EMAIL_ENDPOINT', bundle['compose.yml'])
+        self.assertEqual(remote_command[-2:], [IMAGE, COMMIT])
 
     def test_invalid_image_cannot_reach_azure(self):
         with patch.object(azure_release.subprocess, "run") as run:

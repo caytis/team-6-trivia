@@ -98,11 +98,24 @@ if ':' in reset_host:
 if reset_host.lower() not in {host.lower() for host in ALLOWED_HOSTS}:
     raise ImproperlyConfigured('PASSWORD_RESET_ORIGIN host must be in DJANGO_ALLOWED_HOSTS')
 PASSWORD_RECOVERY_IP_HEADER = 'HTTP_X_TRIVIA_CLIENT_IP'
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = required('SMTP_HOST')
-EMAIL_HOST_USER = required('SMTP_USERNAME')
-EMAIL_HOST_PASSWORD = required('SMTP_PASSWORD')
-DEFAULT_FROM_EMAIL = required('SMTP_FROM_EMAIL')
+EMAIL_PROVIDER = os.environ.get('EMAIL_PROVIDER', 'smtp').strip()
+if EMAIL_PROVIDER == 'azure':
+    EMAIL_BACKEND = 'backend.azure_email.EmailBackend'
+    AZURE_EMAIL_ENDPOINT = required('AZURE_EMAIL_ENDPOINT')
+    endpoint = urlsplit(AZURE_EMAIL_ENDPOINT)
+    if (not explicit_origin(AZURE_EMAIL_ENDPOINT)
+            or not (endpoint.hostname or '').endswith('.communication.azure.com')
+            or endpoint.port is not None):
+        raise ImproperlyConfigured('AZURE_EMAIL_ENDPOINT must be an Azure Communication Services HTTPS endpoint')
+    DEFAULT_FROM_EMAIL = required('AZURE_EMAIL_FROM')
+else:
+    if EMAIL_PROVIDER != 'smtp':
+        raise ImproperlyConfigured('EMAIL_PROVIDER must be azure or smtp')
+    EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+    EMAIL_HOST = required('SMTP_HOST')
+    EMAIL_HOST_USER = required('SMTP_USERNAME')
+    EMAIL_HOST_PASSWORD = required('SMTP_PASSWORD')
+    DEFAULT_FROM_EMAIL = required('SMTP_FROM_EMAIL')
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 EMAIL_TIMEOUT = 5

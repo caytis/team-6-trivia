@@ -57,6 +57,29 @@ class ProductionSettingsTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(json.loads(result.stdout), [False, True, True, 'django.db.backends.mysql'])
 
+    def test_azure_email_does_not_require_smtp_credentials(self):
+        result = self.run_settings(updates={
+            'EMAIL_PROVIDER': 'azure',
+            'AZURE_EMAIL_ENDPOINT': 'https://trivia.communication.azure.com',
+            'AZURE_EMAIL_FROM': 'DoNotReply@example.azurecomm.net',
+            'SMTP_HOST': '', 'SMTP_USERNAME': '', 'SMTP_PASSWORD': '', 'SMTP_FROM_EMAIL': '',
+        })
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_azure_email_requires_its_endpoint_and_sender(self):
+        for name in ['AZURE_EMAIL_ENDPOINT', 'AZURE_EMAIL_FROM']:
+            result = self.run_settings(updates={
+                'EMAIL_PROVIDER': 'azure', 'AZURE_EMAIL_ENDPOINT': 'https://trivia.communication.azure.com',
+                'AZURE_EMAIL_FROM': 'DoNotReply@example.azurecomm.net', name: '',
+            })
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(name, result.stderr)
+
+    def test_unknown_email_provider_is_rejected(self):
+        result = self.run_settings(updates={'EMAIL_PROVIDER': 'typo'})
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn('EMAIL_PROVIDER', result.stderr)
+
     def test_rejects_wildcard_malformed_hosts_and_non_origin_urls(self):
         for name, value in [
             ('PASSWORD_RESET_ORIGIN', 'http://trivia.example.com'),

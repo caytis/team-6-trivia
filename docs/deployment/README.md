@@ -341,7 +341,19 @@ This exception does not change any CI result, branch gate or deployment conditio
 
 ## Password recovery email
 
-Apply migration 0011 through the normal release. Coordinate the environment update with the hosting operator before merging because main deploys automatically. Before deploying this version, add the following to the protected `/etc/trivia/production.env` on the host.
+Apply migration 0011 through the normal release. Coordinate the environment update with the hosting operator before merging because main deploys automatically. Before deploying this version, add the selected provider's settings to the protected `/etc/trivia/production.env` on the host.
+
+### Azure managed email (hosted VM)
+
+Use the separate [email Terraform root](../../infra/terraform/email/README.md) to provision an Email Communication Service, free Azure-managed sender domain, Communication Service, domain association and resource-scoped permission for the existing VM identity. No new VM, paid custom domain or SMTP password is required. Sending email is metered; include these resources in the semester-end cleanup. Terraform's protected remote state still contains provider-generated resource keys; do not publish or export it.
+
+Set `EMAIL_PROVIDER=azure`, `AZURE_EMAIL_ENDPOINT` and `AZURE_EMAIL_FROM` from the `host_environment` Terraform output, and set `PASSWORD_RESET_ORIGIN=https://t6trivia.northcentralus.cloudapp.azure.com`. The origin must remain trusted and its hostname allowed. The Azure backend authenticates using `ManagedIdentityCredential` from inside the VM container and sends over HTTPS. It does not write reset messages to a file or fall back to logging links. Keep engagement/link tracking disabled.
+
+CD now transfers the public deployment files from the validated CI checkout to `/opt/trivia/releases/<commit>/`. It executes that version's release script, so the container environment matches the tested image instead of relying on cloud-init's original Compose file. After a healthy release, `/opt/trivia/deploy` becomes a symlink to that version. The first promotion preserves the original directory as `deploy.bootstrap.<id>`. A failed release keeps the previous operator path. Existing image rollback instructions remain valid; provisioned email settings must remain compatible with the target image.
+
+### Existing SMTP provider
+
+Set `EMAIL_PROVIDER=smtp` (the default) and use these settings instead:
 
 | Variable | Value |
 |---|---|
@@ -352,4 +364,4 @@ Apply migration 0011 through the normal release. Coordinate the environment upda
 
 Provision a sending domain and SMTP account, verify the sender and required DNS records with the provider, and allow outbound TCP 587 from the app. Keep Caddy as the sole public entry point because it sets the client IP used by throttling. Keep reset page POST bodies out of request logging and disable provider link tracking or rewriting for reset messages so the fragment reaches the browser intact. See [Django SMTP settings](https://docs.djangoproject.com/en/5.2/topics/email/).
 
-For hosted acceptance, register a disposable account tied to a team-controlled mailbox and request a reset on the public HTTPS host. Verify that exactly one message arrives, its URL uses the public HTTPS host, the reset succeeds once, and an old-password sign-in fails. Record the date, host, release SHA, redacted mailbox identity, provider message ID if available, and expected/actual outcomes. Do not record the full URL, password, or message body. The isolated mailbox in automated tests verifies app behavior. Hosted SMTP delivery remains pending.
+For hosted acceptance with either provider, register a disposable account tied to a team-controlled mailbox and request a reset on the public HTTPS host. Verify that exactly one message arrives (check junk mail too), its URL uses the public HTTPS host, the reset succeeds once, and an old-password sign-in fails. Record the date, host, release SHA, redacted mailbox identity, provider message ID if available, and expected/actual outcomes. Do not record the full URL, password, or message body. The isolated mailbox in automated tests verifies app behavior; provisioned resources alone do not prove mailbox delivery.

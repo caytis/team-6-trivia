@@ -29,6 +29,13 @@ cleanup() {
 }
 trap cleanup EXIT
 dc config --quiet
+# Both supported email providers must load from the production image. This
+# Azure check does not acquire a token or send mail from disposable CI hosts.
+dc run --rm --no-deps -e EMAIL_PROVIDER=azure \
+  -e AZURE_EMAIL_ENDPOINT=https://smoke.communication.azure.com \
+  -e AZURE_EMAIL_FROM=DoNotReply@smoke.azurecomm.net \
+  -e SMTP_HOST= -e SMTP_USERNAME= -e SMTP_PASSWORD= -e SMTP_FROM_EMAIL= \
+  app python -c 'from django.core.mail import get_connection; assert get_connection().__class__.__module__ == "backend.azure_email"'
 dc up -d --wait --wait-timeout 180 db
 dc run --rm --no-deps app python manage.py migrate --noinput
 dc up -d --wait --wait-timeout 120 app caddy
