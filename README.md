@@ -2,6 +2,8 @@
 
 Create trivia quizzes, share them, and play in your browser. Quizzes support multiple-choice, true/false and fill-in-the-blank questions. You can browse and play as a guest; an account lets you save completed attempts, view history, edit your display name and manage quizzes you publish.
 
+Current instructions reviewed against repository source on **December 6, 2026**. Dated walkthroughs below retain their original scope; this update does not claim a new hosted or fresh-install walkthrough.
+
 **Hosted application:** [Team 6 Trivia](https://t6trivia.northcentralus.cloudapp.azure.com). Open that link to use the hosted copy without installing anything. Local installation below runs a separate copy with its own database. A quiz created locally does not appear on the hosted site.
 
 - [Running environment](#running-environment)
@@ -9,7 +11,9 @@ Create trivia quizzes, share them, and play in your browser. Quizzes support mul
 - [Optional manual Python and MySQL setup](#optional-manual-python-and-mysql-setup)
 - [Create and play your first quiz](#create-and-play-your-first-quiz)
 - [Accounts history and profile](#accounts-history-and-profile)
+- [Change or recover your password](#change-or-recover-your-password)
 - [Publish and share quizzes](#publish-and-share-quizzes)
+- [Staff QA dashboard](#staff-qa-dashboard)
 - [Troubleshooting](#troubleshooting)
 - [Testing and technical documentation](#testing-and-technical-documentation)
 
@@ -163,10 +167,33 @@ The [illustrated walkthrough](docs/user-manual/README.md) shows the core control
 1. Choose **Create account** and enter a username, email, password and confirmation. Username length is 3–30 characters; passwords are 8–128 characters and must pass the displayed validation. Use your own details and password. Successful registration signs you in.
 2. To return later, choose **Sign in** with your username or email and password. Keep the same site/hostname while using the session; `localhost` and `127.0.0.1` are different browser cookie hosts.
 3. Start and complete a quiz **while signed in**. Open **History** to view completed attempts, newest first. Select an entry to review saved answers; use the page controls for older entries.
-4. Open **Profile** to see your username/email and edit your display name. Choose **Save** and check for the confirmation. The profile also shows completed attempt count (including retakes), mean attempt percentage and best saved category with ties/counts. New accounts show 0 and unavailable averages/categories. Reload after completing a quiz. Email/password editing is not supported.
+4. Open **Profile** to see your username/email and edit your display name (2–40 characters). Choose **Save** and check for the confirmation. Username and email are read-only. The current Profile page does not display quiz statistics; review individual scores in **History**. Password changes use the separate form described below.
 5. Choose **Play again** on a History entry (or on its saved summary) to start a fresh attempt of that quiz: the quiz page opens with a note about your last score, and says so if the quiz changed since. Press **Start Quiz**. Your saved result is never changed; the finished retake becomes its own History entry. If the quiz was deleted or is no longer published the entry says so instead of offering the button.
-6. Choose **View leaderboard** on a quiz page (or on the results screen) to see each signed-in player's best score for that quiz, ranked, with display names; your own row is marked "(you)". Only quizzes finished while signed in count, and only the best score per player. **Your display name, or your username if you have none, is public on leaderboards.** Email, passwords and answers are never shown.
+6. Choose **View leaderboard** on a quiz page (or on the results screen) to see each signed-in player's best score for that quiz version, ranked, with display names; your own row is marked "(you)". Equal scores share a rank; use **Previous** and **Next** for more than 20 players. Adding or removing questions starts a separate board; renaming a quiz does not. Only quizzes finished while signed in count, and only the best score per player. **Your display name, or your username if you have none, is public on leaderboards.** Email, passwords and answers are never shown.
 7. Choose **Log out** when finished. Guest attempts and attempts started before signing in are not transferred into account history. Incomplete attempts are not listed.
+
+## Change or recover your password
+
+**Change a known password:** Sign in, open **Profile**, and find **Change password**. Enter your current password, a different new password, and its confirmation. Choose **Change password** and wait for **Password changed.** This browser stays signed in; other sessions must sign in again.
+
+**Forgotten password on the hosted site:**
+
+1. Open **Sign in → Forgot password?** Enter the email saved on your account and choose **Send reset link**.
+2. Check that mailbox, including spam/junk. The page always gives the same confirmation for a valid email format; confirmation alone does not establish that an account exists or a message arrived. Repeated requests are limited, so avoid repeatedly submitting the form.
+3. Open the email's link within **one hour**. Enter and confirm a different new password, then choose **Reset password**.
+4. After confirmation, choose **Sign in** and use the new password. Reset links work only once, and existing account sessions must sign in again. For an expired/used link, request a new one. If the link check failed due to a connection problem, reopen the original email link to retry.
+
+Both forms require **8–128 characters** and reject common, all-digit and account-similar passwords. After an error, re-enter the password fields and correct the displayed validation message.
+
+**Local development:** The default Docker/manual setup saves reset messages to private files instead of delivering email. After requesting a reset locally, list the message files from the repository root:
+
+```sh
+docker compose exec web ls -lt /app/.reset-mail
+```
+
+Open the newest `.log` file in `src/backend/.reset-mail/` with a text editor and use its reset link in the same local browser. Manual Python setup uses that same folder by default. Keep reset messages private and out of submissions/source control. The default link uses `http://localhost:8000`; use that hostname consistently for the local walkthrough. A developer who changes the local address must also set `PASSWORD_RESET_ORIGIN` for the running backend.
+
+Hosted delivery uses the separately configured email provider; visitors do not configure it. If no message arrives, confirm you entered your saved email, check spam, allow time for delivery, then report the issue to the team. Operators use the [password recovery email runbook](docs/deployment/README.md#password-recovery-email).
 
 ## Publish and share quizzes
 
@@ -176,7 +203,13 @@ The [illustrated walkthrough](docs/user-manual/README.md) shows the core control
 - Signed-in owners can use **My Quizzes → Open and manage sharing** to change **Who can see this quiz?** or **Reset link** for an unlisted quiz. Resetting invalidates the previous unlisted link; send recipients the replacement.
 - A `localhost` link works only on the computer running that copy. Share the hosted site's generated link for access by other people. Local accounts, quizzes and results do not sync to the hosted database.
 
-This revision does not provide password recovery/change UI or multiplayer workflows. Use the controls present in your submitted version; future features need updated instructions when delivered.
+Multiplayer rooms, friends and ghost-score play are not available in the current browser UI.
+
+## Staff QA dashboard
+
+Staff with dashboard-view permission can sign in at `/admin/` and open **QA dashboard** at `/admin/trivia/qaimport/`. This is separate from ordinary player accounts. It shows imported test outcomes, pass rate and defect counts, including stale/error notices. Opening the page does not run tests or fetch live GitHub/Jira data.
+
+Staff with import permission can choose **Refresh**, upload the CI `qa-report.json` and the team's `bugs.csv`, and choose **Import snapshot**. See the [dashboard guide](docs/sprint4/qa-dashboard.md) for report downloads, permissions and metric definitions. Local development superusers have access; public visitors should use the normal quiz pages.
 
 ## Troubleshooting
 
@@ -190,6 +223,8 @@ This revision does not provide password recovery/change UI or multiplayer workfl
 | Cannot load/save quizzes or submit an answer | Confirm Django is still running and inspect its logs. Hosted users should report the page, action and visible error to the team. Avoid sharing credentials or private data with error reports. |
 | Empty quiz list | Create the three-question example above; local databases do not include hosted quizzes. |
 | History is empty | Finish an attempt that was started while signed in on the same copy of the site. Guest/incomplete attempts are excluded. |
+| Password reset email does not arrive | Hosted: check the saved account email and spam folder; repeated requests are limited. Local: read the private message file as described above; default local setup does not send inbox email. |
+| Reset link is invalid or expired | Request a new link and use it within one hour. A successfully used link cannot be reused. For a network failure during link checking, reopen the original email link. |
 | Share link no longer works | Ask the owner for the current link; the quiz may be unlisted, reset or removed. |
 | Manual run reports `No module named django` | Use the exact `.venv` Python path above and install `src/backend/requirements.txt` with that interpreter. `npm ci` installs JavaScript test tools, not Django. |
 | Manual database connection refused/access denied | Start your local MySQL server and check `DB_*` values, database grants and port. The Compose-only database is not reachable from the host by default. |
