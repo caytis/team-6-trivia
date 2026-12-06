@@ -134,7 +134,7 @@ If checking an answer fails, the page asks you to try again and re-enables the c
 | Admin management needed | Open `/admin/`; the current Compose development setup configures `admin` / `admin`. This is local development access, separate from guest play |
 | Terminal game | Local development: `docker compose exec web python manage.py play_quiz`. The former import/schema blocker has been repaired; no new manual CLI walkthrough is claimed here |
 | Accounts, saved history and profile | See the current sections below; screenshots for these newer pages are still pending |
-| Multiplayer and planned Sprint 4 extensions | Multiplayer, leaderboard UI, profile statistics, history-entry replay, difficulty filtering and password recovery/change are not available in this source revision; consult the root README for implemented timer/sharing behavior |
+| Multiplayer and planned Sprint 4 extensions | Multiplayer, leaderboard UI, history-entry replay, difficulty filtering and password recovery/change are not available in this source revision; consult the root README for implemented timer/sharing behavior |
 
 Keep terminal startup/admin instructions in the project README. Do not enter an unreported workaround as a successful step: record failures/corrections in the teammate checklist. Confirmed product bugs should be logged in Jira without fixing them as part of the manual work.
 
@@ -173,7 +173,7 @@ Select **Create account** in the top bar, enter a username, email, and a passwor
 
 ## History and profile (new)
 
-When signed in, the top bar also shows **My quizzes**, **History** and **Profile**. **History** lists your finished quizzes, newest first, with points and percent; select one to see each question, your answer, the correct answer and the points. Quizzes you leave unfinished are not listed, and a quiz that was later edited or deleted still shows what you saw when you played it. **Profile** shows your username and email (fixed) and lets you change your display name, which only you see. See `docs/history-and-profile.md`. (Screenshots of the two new pages are still to be added.)
+When signed in, the top bar also shows **My quizzes**, **History** and **Profile**. **History** lists your finished quizzes, newest first, with points and percent; select one to see each question, your answer, the correct answer and the points. Quizzes you leave unfinished are not listed, and a quiz that was later edited or deleted still shows what you saw when you played it. **Profile** shows your username and email (fixed) and lets you change your display name, which appears in navigation and on leaderboards. The profile also lists completed attempts (including retakes), average attempt percentage and best saved category (all ties and scored attempt counts). If you have no results, the average and category are unavailable; choose Browse quizzes to get started. Reload after finishing a new quiz; if loading fails, choose Try again. See `docs/history-and-profile.md`. (Screenshots of the two new pages are still to be added.)
 
 ## Leaderboard and Play again (new)
 

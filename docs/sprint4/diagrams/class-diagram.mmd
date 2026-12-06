@@ -193,6 +193,8 @@ class QuizAttempt {
   +ForeignKey quiz
   +ForeignKey user
   +CharField quiz_title
+  +CharField quiz_version
+  +JSONField category_snapshot
   +CharField player_name
   +IntegerField score
   +DateTimeField started_at
