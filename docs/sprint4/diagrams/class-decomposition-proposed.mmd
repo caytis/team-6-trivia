@@ -1,0 +1,18 @@
+classDiagram
+  User "1" *-- "1" UserLifecycle : planned
+  GameSession "1" *-- "1" SessionProgress : planned
+  GameSession "1" *-- "1" SessionTiming : planned
+  User "1" <-- "*" GameSession : host
+  GameSession "1" <-- "*" Player
+  User "1" <-- "*" Player
+  Quiz "1" <-- "*" Question
+  Question "1" *-- "1" QuestionPresentation : planned
+  Question <|-- MultipleChoiceQuestion
+  Question <|-- TrueFalseQuestion
+  Question <|-- FillInTheBlankQuestion
+  MultipleChoiceQuestion "1" <-- "*" Choice
+  Quiz "1" *-- "1" QuizTiming : planned
+  Player "1" *-- "1" PlayerTiming : planned
+  Answer "1" *-- "1" AnswerTiming : planned
+  Player "1" <-- "*" Answer
+  Question "1" <-- "*" Answer

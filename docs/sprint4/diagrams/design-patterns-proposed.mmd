@@ -1,0 +1,55 @@
+classDiagram
+ direction LR
+ class QuizBuilderSerializer {
+   +validate(data)
+ }
+ class QuestionFactory {
+   +create(kind, data)
+ }
+ class Question {
+   +is_correct(answer)
+ }
+ class MultipleChoiceQuestion
+ class TrueFalseQuestion
+ class FillInTheBlankQuestion
+ QuizBuilderSerializer --> QuestionFactory : uses implemented factory
+ QuestionFactory ..> MultipleChoiceQuestion : creates
+ QuestionFactory ..> TrueFalseQuestion : creates
+ QuestionFactory ..> FillInTheBlankQuestion : creates
+ Question <|-- MultipleChoiceQuestion
+ Question <|-- TrueFalseQuestion
+ Question <|-- FillInTheBlankQuestion
+ class AttemptService {
+   <<module>>
+   +submit_response()
+   +grade(question,answer)
+ }
+ AttemptService --> Question : as_subclass / subtype evaluation
+ note for AttemptService "MC comparison lives in grade; TF and blank delegate is_correct"
+ class AnswerEvaluationStrategy {
+   <<interface planned>>
+   +evaluate(question,answer)
+ }
+ class MCAnswerStrategy {
+   <<planned>>
+ }
+ class TFAnswerStrategy {
+   <<planned>>
+ }
+ class TextAnswerStrategy {
+   <<planned>>
+ }
+ AnswerEvaluationStrategy <|.. MCAnswerStrategy
+ AnswerEvaluationStrategy <|.. TFAnswerStrategy
+ AnswerEvaluationStrategy <|.. TextAnswerStrategy
+ class QuizPublicationService {
+   <<planned facade>>
+   +publish(data)
+ }
+ class QuizViewSet
+ class Category
+ class Quiz
+ QuizViewSet ..> QuizPublicationService : planned delegation
+ QuizPublicationService ..> Category : resolve
+ QuizPublicationService ..> Quiz : persist
+ QuizPublicationService ..> QuestionFactory : create questions

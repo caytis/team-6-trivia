@@ -1,0 +1,12 @@
+flowchart TB
+ Build[QuizViewSet.build] --> Serializer[QuizBuilderSerializer.validate / create atomic]
+ Serializer --> Factory[QuestionFactory.create]
+ Factory --> MC[MultipleChoiceQuestion]
+ Factory --> TF[TrueFalseQuestion]
+ Factory --> Blank[FillInTheBlankQuestion]
+ Submit[QuizResponseViewSet.create] --> Service[attempt_service.submit_response]
+ Service --> Order[Owner token / stored order / row locks / deadline]
+ Order --> Grade[attempt_service.grade]
+ Grade --> Compare[MC choice comparison]
+ Grade --> Policy[TF and blank subtype is_correct]
+ Service --> Persist[QuizResponse snapshot and attempt score]

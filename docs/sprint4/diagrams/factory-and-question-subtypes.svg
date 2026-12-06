@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1090" viewBox="0 0 1320 1090" role="img"><title>Question construction and current answer grading</title><defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#4b6479"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="28" y="38" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#183247">Question construction and current answer grading</text>
+<text x="28" y="65" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Source review 2026-12-05 | 4196be805003 | Implementation inventory, not runtime certification</text>
+<rect x="30" y="100" width="1260" height="200" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="129" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Construction | Simple Factory implemented</text>
+<path d="M30 142H1290" stroke="#52738d"/>
+<text x="44" y="165" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">POST /api/quizzes/build/ -&gt; QuizViewSet.build -&gt; QuizBuilderSerializer.validate and create (atomic).</text>
+<text x="44" y="190" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Serializer resolves category and quiz; QuestionFactory.create(quiz, question_data) creates MC, true/false or blank</text>
+<text x="44" y="215" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">subtype.</text>
+<text x="44" y="240" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Factory owns question construction; serializer retains validation, quiz ownership/visibility and the transaction.</text>
+<path d="M660,300 L660,355" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
+<text x="680" y="335" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#183247">Persisted question subtypes used by gameplay</text>
+<rect x="30" y="355" width="1260" height="270" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="384" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Answer handling | transactional application service</text>
+<path d="M30 397H1290" stroke="#52738d"/>
+<text x="44" y="420" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">POST /api/quiz-responses/ -&gt; QuizResponseViewSet.create -&gt; attempt_service.submit_response.</text>
+<text x="44" y="445" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Lock owning attempt; enforce stored order and deadline; retry an identical saved response without scoring twice.</text>
+<text x="44" y="470" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Load Question.as_subclass(); grade() validates the submitted value.</text>
+<text x="44" y="495" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">MC compares the selected Choice with correct_option; true/false and blank delegate to subtype is_correct().</text>
+<text x="44" y="520" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Save QuizResponse and snapshots; recompute attempt score (+1 correct, 0 otherwise).</text>
+<rect x="30" y="680" width="610" height="235" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
+<text x="44" y="709" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Existing polymorphism</text>
+<path d="M30 722H640" stroke="#52738d"/>
+<text x="44" y="745" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Question -&gt; MC / TrueFalse / FillInTheBlank subclasses.</text>
+<text x="44" y="769" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Subtype grading exists, but not every branch delegates the</text>
+<text x="44" y="793" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">same way.</text>
+<text x="44" y="817" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">No injected AnswerEvaluationStrategy object is present.</text>
+<rect x="680" y="680" width="610" height="235" rx="8" fill="#fff8e8" stroke="#a17b32" stroke-width="1.7" stroke-dasharray="7 5"/>
+<text x="694" y="709" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Design proposals only</text>
+<path d="M680 722H1290" stroke="#a17b32"/>
+<text x="694" y="745" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Composition-based Strategy evaluators and a publication</text>
+<text x="694" y="769" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Facade remain proposals.</text>
+<text x="694" y="793" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">Observer / multiplayer notifications are not implemented.</text>
+<text x="694" y="817" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">This evidence does not establish three implemented GoF</text>
+<text x="694" y="841" font-family="Arial, sans-serif" font-size="18" font-weight="400" fill="#183247">patterns.</text>
+<text x="28" y="1050" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">QuestionViewSet.check rejects standalone grading. It is not the current answer-submission path.</text>
+</svg>
