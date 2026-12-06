@@ -3,11 +3,12 @@ from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.exceptions import NotAuthenticated, PermissionDenied, ValidationError
-from rest_framework.permissions import BasePermission
+from rest_framework.permissions import BasePermission, IsAdminUser
 from rest_framework.pagination import PageNumberPagination
 from django.db.models import Q
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+import hmac
 from secrets import token_urlsafe
 from datetime import timedelta
 from .auth_views import current_profile, session_profile
@@ -134,11 +135,34 @@ class QuizViewSet(viewsets.ModelViewSet):
         return qs.filter(visible)
 
     def _require_owner(self, quiz):
-        # Quizzes with an owner can only be changed by that owner. Guest-created
-        # quizzes (no owner) keep the earlier open behavior.
-        profile = current_profile(self.request)
-        if quiz.owner_id is not None and (profile is None or quiz.owner_id != profile.id):
+        """Only the quiz's owner may change it.
+
+        A quiz made by a signed-in user belongs to that user. A quiz made by a guest belongs to the browser
+        session that created it (creator_token). Quizzes with neither (made before this rule) can be changed
+        only by staff.
+        """
+        request = self.request
+        if getattr(request.user, "is_staff", False):
+            return
+        if quiz.owner_id is not None:
+            profile = current_profile(request)
+            allowed = profile is not None and quiz.owner_id == profile.id
+        else:
+            allowed = bool(quiz.creator_token) and hmac.compare_digest(
+                quiz.creator_token, request.session.get("trivia_attempt_owner_token", "")
+            )
+        if not allowed:
             raise PermissionDenied("Only the quiz owner can change this quiz.")
+
+    def _stamp_guest_creator(self, quiz, request):
+        if quiz.owner_id is None:
+            quiz.creator_token = session_owner_token(request)
+            quiz.save(update_fields=["creator_token"])
+
+    def perform_create(self, serializer):
+        profile = current_profile(self.request)
+        quiz = serializer.save(owner=profile)
+        self._stamp_guest_creator(quiz, self.request)
 
     def perform_update(self, serializer):
         self._require_owner(serializer.instance)
@@ -217,6 +241,7 @@ class QuizViewSet(viewsets.ModelViewSet):
         serializer = QuizBuilderSerializer(data=request.data, context=context)
         serializer.is_valid(raise_exception=True)
         quiz = serializer.save()
+        self._stamp_guest_creator(quiz, request)
         return Response(QuizSerializer(quiz, context=context).data, status=status.HTTP_201_CREATED)
 
 
@@ -271,14 +296,18 @@ class AnswerViewSet(viewsets.GenericViewSet):
     serializer_class = AnswerSerializer
 
 
+# These two endpoints belong to the old game-session design and are not used by the app. They return
+# account ids with scores, so they are limited to staff. The quiz leaderboard is /api/quizzes/<id>/leaderboard/.
 class LeaderboardViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Leaderboard.objects.all()
     serializer_class = LeaderboardSerializer
+    permission_classes = [IsAdminUser]
 
 
 class LeaderboardEntryViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = LeaderboardEntry.objects.all()
     serializer_class = LeaderboardEntrySerializer
+    permission_classes = [IsAdminUser]
 
 
 class GameResultViewSet(OwnRecordsMixin, viewsets.ReadOnlyModelViewSet):

@@ -75,10 +75,10 @@ TRIVIA-43 ("View a per-quiz leaderboard based on each player's best score") is m
 
 ## Known limits and defects found (not fixed here)
 
-See [sprint4/leaderboard-play-again-defects.md](sprint4/leaderboard-play-again-defects.md) for ready-to-file Jira bug drafts.
+See [sprint4/leaderboard-play-again-defects.md](sprint4/leaderboard-play-again-defects.md) for the write-up of each defect.
 
-* The old `/api/leaderboards/` and `/api/leaderboard-entries/` endpoints are readable by anyone and return account ids with scores.
-* A quiz created by a guest has no owner and can be renamed or deleted by anyone with its id (existing, documented behavior). That can remove a quiz's leaderboard.
+* The old `/api/leaderboards/` and `/api/leaderboard-entries/` endpoints were readable by anyone (BUG-S4-001). They are now limited to staff.
+* A quiz created by a guest could be renamed or deleted by anyone with its id (BUG-S4-002). It now belongs to the browser session that made it (`Quiz.creator_token`). Guest quizzes made before this fix can only be changed by staff.
 * There is no screen for editing a published quiz's questions, so a new quiz version can only appear through the admin site. The version rules are covered by the Django tests, not by a browser test.
 * A player's name appears under the display name they have **now**, not the one they had when they played.
 
