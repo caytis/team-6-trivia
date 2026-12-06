@@ -6,7 +6,7 @@ There are 18 project-owned persistent model classes. AuthUser is Django-owned; i
 
 ## Class-size findings
 
-Current declared fields include User 8, Quiz 10, Question 7, GameSession 12, QuizAttempt 14, QuizResponse 13 and QaImport 11. Player and Answer each have 6. The three question subtypes each declare one additional field and inherit seven Question fields, excluding their implicit framework parent link. Methods and field inventories are listed exhaustively in the model reference; count totals are source structure, not a claim that the five-field course limit has been satisfied.
+Current declared fields include User 8, Quiz 10, Question 7, GameSession 12, QuizAttempt 16, QuizResponse 13 and QaImport 11. Player and Answer each have 6. The three question subtypes each declare one additional field and inherit seven Question fields, excluding their implicit framework parent link. Methods and field inventories are listed exhaustively in the model reference; count totals are source structure, not a claim that the five-field course limit has been satisfied.
 
 ## Earlier proposed decomposition
 
@@ -18,4 +18,4 @@ Any future decomposition must preserve auth/profile links, quiz owner and share-
 
 ## Current patterns
 
-See the [reviewed pattern record](design-patterns-correction.md). Simple Factory is present; subtype grading and a transactional attempt service are present. Composition-based Strategy, publication Facade and Observer proposals are not implemented. The original Sprint 2 design record remains in its original folder as history.
+See the [reviewed pattern record](design-patterns-correction.md). Simple Factory, composition-based Strategy and publication Facade are implemented in the updated working tree. Observer and decomposition remain proposals. See the current Section 5.6 record; runtime verification is pending. The original Sprint 2 design record remains in its original folder as history.

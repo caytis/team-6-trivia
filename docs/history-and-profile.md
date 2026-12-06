@@ -20,7 +20,7 @@ UI: `history.html` (`?attempt=ID&page=N`). Loading, error and "Try again" states
 ## Profile
 | Method | Path | Purpose |
 |---|---|---|
-| GET | `/api/auth/profile/` | `{user}` for the signed-in user (401 for guests) |
+| GET | `/api/auth/profile/` | `{user, statistics}` for the signed-in user (401 for guests) |
 | PATCH | `/api/auth/profile/` | Update `display_name`; 400 `{errors:{display_name:[msg]}}`; requires `X-CSRFToken` |
 
 **Approved fields and visibility**
@@ -43,3 +43,13 @@ Avatars, password change, email change, public profiles, deleting history. Per-q
 
 ## Tests
 Django: `python src/backend/manage.py test trivia.test_history trivia.test_profile` (36 tests; full suite 197). Playwright: `tests/ui/history-profile.spec.js`, IDs `TC-HIS-UI-001`..`007` and `TC-PRO-UI-001`..`006` (described in `tests/ui/cases.json`).
+
+## Saved-history statistics (Sprint 4)
+
+`GET /api/auth/profile/` now returns `{user, statistics}`; `PATCH` still returns `{user}`. `statistics` contains `attempt_count`, `scored_attempt_count`, `average_percent` (integer or null), and `best_categories` (array of `{id, name, attempt_count, average_percent}`). The authenticated session selects the profile; query parameters do not select a user or page, and the response is private/no-store.
+
+- All account-linked completed attempts count, including retakes; guests and incomplete attempts do not. Percentage = 100 × saved score / possible, where possible is the saved question-order length or, for legacy empty orders, saved response count. One point per correct answer (not configured question point weights). Zero possible counts toward attempts only. Average is the arithmetic mean of unrounded attempt percentages, rounded to the nearest whole percent (ties to even).
+- `QuizAttemptViewSet.create` saves `category_snapshot` (category ID and name at start). Migration `0012` deliberately leaves earlier snapshots null; no reconstruction from current quiz category. Deleted or moved quizzes and deleted categories retain known snapshots. Null/unknown/uncategorized snapshots never enter category ranking, but eligible attempts remain in overall totals. The schema supports one category per quiz, not multiple. Categories group by saved ID; label is the latest scored attempt's saved name, so a later rename without a new completed attempt does not change history. Ties are determined by exact unrounded means; all tied categories and their scored attempt counts are returned.
+- New users get 0, null, and an empty category array. The Profile UI shows unavailable values and Browse quizzes, hides statistics during loading or failures, and offers the existing retry. Reload reflects new completed attempts. Text uses `textContent`.
+
+Implementation: `src/backend/trivia/profile_stats.py::profile_statistics`, `auth_views.py::profile_view`, `views.py::QuizAttemptViewSet.create`, `models.py::QuizAttempt`, and `src/frontend/js/profile.js`. Tests: `trivia.test_profile_statistics`, `tests/ui/history-profile.spec.js` (TC-STAT-UI-001..003). See `docs/sprint4/profile-patterns-verification.md` for run status and demo.

@@ -23,7 +23,7 @@ Declared fields include explicit IDs, foreign keys, nullable fields and timestam
 | LeaderboardEntry | 5 | 3 | Retained compatibility |
 | GameResult | 5 | 2 | Retained compatibility |
 | UserAnswer | 5 | 1 | Retained compatibility |
-| QuizAttempt | 14 | 3 | Current application |
+| QuizAttempt | 16 | 3 | Current application |
 | QuizResponse | 13 | 1 | Current application |
 | QaImport | 11 | 1 | Current application |
 
@@ -226,6 +226,8 @@ Base: `django.db.models.Model`. Methods: `is_complete`, `complete`, `__str__`.
 | `quiz` | ForeignKey | Quiz; SET_NULL; nullable |
 | `user` | ForeignKey | User; SET_NULL; nullable |
 | `quiz_title` | CharField | max_length=255; default='' |
+| `quiz_version` | CharField | max_length=16; default=''; db_index=True |
+| `category_snapshot` | JSONField | nullable; saved category ID/name; default=None |
 | `player_name` | CharField | max_length=150; default='Guest' |
 | `score` | IntegerField | default=0 |
 | `started_at` | DateTimeField | auto_now_add=True |

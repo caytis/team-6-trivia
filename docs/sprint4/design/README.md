@@ -22,16 +22,18 @@ PNG files are rendered from the matching SVGs. The class, database and compatibi
 - [Current architecture](architecture-guide.md): tiers, feature boundaries, lifecycle, ownership, timer/scoring semantics, QA and hosting.
 - [Model reference](model-reference.md): all 18 persistent classes, fields, methods, nullability and deletion rules.
 - [Class design](class-design-and-original-patterns.md): current class-size findings and limitations of the historical decomposition.
-- [Pattern review](design-patterns-correction.md): implemented Simple Factory, subtype polymorphism, application service and unimplemented proposals.
+- [Pattern review](design-patterns-correction.md): implemented Simple Factory, Strategy and Facade; historical proposals are separate.
 - [Accounts](accounts.md), [history/profile](history-and-profile.md), [catalog](catalog.md), [CI/CD hosting](ci-cd-and-hosting-design.md) and [QA dashboard](../qa-dashboard.md).
 - [Combined Sprint 4 submission](../Trivia_Game_Document_Sprint%204.docx): design and architecture figures synchronized with this collection.
 
 ## Retained proposals and history
 
-[Class decomposition PNG](../diagrams/class-decomposition-proposed.png) and [Mermaid](../diagrams/class-decomposition-proposed.mmd) remain historical proposals. They are not implemented and do not cover all current fields. [Strategy and Facade Mermaid](../diagrams/design-patterns-proposed.mmd) marks the proposed classes as planned; it does not establish three implemented GoF patterns. Earlier submitted diagrams and dated records remain in their original sprint/source documents. Sprint burndown stays in [burndown](../burndown/README.md).
+[Class decomposition PNG](../diagrams/class-decomposition-proposed.png) and [Mermaid](../diagrams/class-decomposition-proposed.mmd) remain historical proposals. They are not implemented and do not cover all current fields. [Strategy and Facade Mermaid](../diagrams/design-patterns-proposed.mmd) is retained as a historical proposal, superseded for current implementation by the [implemented pattern class diagram](../diagrams/design-patterns-implemented.mmd). Earlier submitted diagrams and dated records remain in their original sprint/source documents. Sprint burndown stays in [burndown](../burndown/README.md).
 
 No separate local Figma export, wireframe source, sequence, activity or state diagram was found in the repository inventory. User-manual screenshots document the product rather than a UI design source.
 
 ## Verification boundary
 
 The source/configuration hashes used for this review are in [source snapshot](source-snapshot.json). Documentation checks verify model membership, relationship inventories, image generation, links and synchronized Word images. No application code, database, hosted data, Jira status, or historical test results are changed by this update.
+
+The `source-snapshot.json` remains the December 5 historical baseline. December 6 implementation changes and verification status are described in the updated pattern/profile records; no new commit hash is claimed.

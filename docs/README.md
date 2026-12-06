@@ -4,7 +4,7 @@ A trivia website built with Django and MySQL.
 
 **Hosted site:** [Team 6 Trivia](https://t6trivia.northcentralus.cloudapp.azure.com).
 
-The frontend supports quiz creation and play through Django REST Framework APIs, with multiple-choice, true/false, and fill-in-the-blank questions. Guests can browse and play without installing software. Optional accounts provide history and profile pages; see [accounts](accounts.md) and [history/profile](history-and-profile.md). Jordan reported a successful public home/create/play/results/styling walkthrough on [November 14, 2026](deployment/evidence/2026-11-14.md).
+The frontend supports quiz creation and play through Django REST Framework APIs, with multiple-choice, true/false, and fill-in-the-blank questions. Guests can browse and play without installing software. Optional accounts provide history, profile pages and saved-history statistics; see [accounts](accounts.md) and [history/profile](history-and-profile.md). Jordan reported a successful public home/create/play/results/styling walkthrough on [November 14, 2026](deployment/evidence/2026-11-14.md).
 
 Start with the [root README user manual](../README.md) for the running environment, complete startup commands and current user workflows. The [illustrated walkthrough](user-manual/README.md) supplements those instructions with dated screenshots. Final Sprint 4 validation is tracked in the [README verification record](user-manual/sprint4-readme-validation.md); the earlier teammate record remains historical.
 
@@ -158,3 +158,5 @@ The `play_quiz` management command uses the restored compatibility models and sh
 ## Manual setup without Docker
 
 See the [current Python and MySQL instructions](../README.md#optional-manual-python-and-mysql-setup). They use MySQL 8.4 and explicit process environment variables; the default settings do not automatically load a `.env` file.
+
+Sprint 4: [implemented design patterns](sprint4/design/design-patterns-correction.md) and [profile statistics verification/demo](sprint4/profile-patterns-verification.md).

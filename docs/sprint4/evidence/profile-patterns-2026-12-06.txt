@@ -1,0 +1,54 @@
+2026-12-06 | Django focused and regression suite
+$ python src/backend/manage.py test trivia.test_design_patterns trivia.test_profile_statistics trivia.test_history trivia.test_profile trivia.test_quiz_attempts trivia.test_anonymous_attempt_state trivia.test_gameplay_contracts trivia.test_sprint2
+Traceback (most recent call last):
+  File "/tmp/trivia/team-6-trivia - Copy/src/backend/manage.py", line 11, in main
+    from django.core.management import execute_from_command_line
+ModuleNotFoundError: No module named 'django'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/trivia/team-6-trivia - Copy/src/backend/manage.py", line 22, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/trivia/team-6-trivia - Copy/src/backend/manage.py", line 13, in main
+    raise ImportError(
+    ...<3 lines>...
+    ) from exc
+ImportError: Couldn't import Django. Are you sure it's installed and available on your PYTHONPATH environment variable? Did you forget to activate a virtual environment?
+Exit code: 1
+$ python src/backend/manage.py test --settings=backend.ci_mysql_settings trivia.test_design_patterns trivia.test_profile_statistics
+Traceback (most recent call last):
+  File "/tmp/trivia/team-6-trivia - Copy/src/backend/manage.py", line 11, in main
+    from django.core.management import execute_from_command_line
+ModuleNotFoundError: No module named 'django'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/tmp/trivia/team-6-trivia - Copy/src/backend/manage.py", line 22, in <module>
+    main()
+    ~~~~^^
+  File "/tmp/trivia/team-6-trivia - Copy/src/backend/manage.py", line 13, in main
+    raise ImportError(
+    ...<3 lines>...
+    ) from exc
+ImportError: Couldn't import Django. Are you sure it's installed and available on your PYTHONPATH environment variable? Did you forget to activate a virtual environment?
+Exit code: 1
+$ npm run test:ui -- tests/ui/history-profile.spec.js --project=chromium --project=firefox --project=webkit
+
+> test:ui
+> playwright test tests/ui/history-profile.spec.js --project=chromium --project=firefox --project=webkit
+
+error: unknown command 'test'
+Exit code: 1
+
+Dependency installation attempts:
+- pip install Django==5.2.18 djangorestframework==3.18.3: DNS resolution failed.
+- npm ci: EAI_AGAIN resolving registry.npmjs.org.
+
+Static checks (not runtime tests):
+Python syntax exit: 0
+Profile JS syntax exit: 0
+Playwright spec syntax exit: 0
+UI case JSON exit: 0
