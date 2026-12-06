@@ -1,6 +1,6 @@
 # Team 6 Trivia user manual
 
-Current-behavior text updated 2026-11-30; original illustrated walkthrough captured for Sprint 2 on 2026-10-24. Yellow numbered highlights identify the controls described in the numbered steps. Screenshots show real pages with sample data from that earlier version, not UI mockups or new production captures. Your quiz titles, IDs and category list may differ; current scoring and account behavior are described in the text.
+Current-behavior text reviewed against repository source on 2026-12-06; original illustrated walkthrough captured for Sprint 2 on 2026-10-24. Yellow numbered highlights identify the controls described in the numbered steps. Screenshots show real pages with sample data from that earlier version, not UI mockups or new production captures. Your quiz titles, IDs and category list may differ; current scoring and account behavior are described in the text. This text review does not claim a new hosted or fresh-install walkthrough.
 
 Use the [root README user manual](../../README.md) for the running environment, complete startup steps and current workflows. This illustrated guide supplements it; older screenshots may omit newer controls. The [Sprint 4 verification record](sprint4-readme-validation.md) tracks the remaining fresh-environment and final-release walkthrough. The [earlier teammate checklist](teammate-walkthrough.md) is retained as historical evidence, not a completed new walkthrough.
 
@@ -134,7 +134,8 @@ If checking an answer fails, the page asks you to try again and re-enables the c
 | Admin management needed | Open `/admin/`; the current Compose development setup configures `admin` / `admin`. This is local development access, separate from guest play |
 | Terminal game | Local development: `docker compose exec web python manage.py play_quiz`. The former import/schema blocker has been repaired; no new manual CLI walkthrough is claimed here |
 | Accounts, saved history and profile | See the current sections below; screenshots for these newer pages are still pending |
-| Multiplayer and planned Sprint 4 extensions | Multiplayer, leaderboard UI, history-entry replay, difficulty filtering and password recovery/change are not available in this source revision; consult the root README for implemented timer/sharing behavior |
+| Leaderboards, replay, filters and passwords | Available now: see Browse above and the current account, leaderboard/replay and password sections below |
+| Multiplayer and profile statistics | Multiplayer rooms, friends and ghost-score play are unavailable in the current browser UI. Profile statistics are not displayed in the current source; use History for individual results |
 
 Keep terminal startup/admin instructions in the project README. Do not enter an unreported workaround as a successful step: record failures/corrections in the teammate checklist. Confirmed product bugs should be logged in Jira without fixing them as part of the manual work.
 
@@ -151,7 +152,7 @@ npx playwright test --config tools/manual/playwright.config.js
 
 Agent verification and automated regression are separate from independent customer validation. Use the [Sprint 4 verification record](sprint4-readme-validation.md) for the current release; the earlier checklist retains its historical status.
 
-## Hosting status (updated 2026-11-15)
+## Hosting evidence (November 2026)
 
 The public site is [https://t6trivia.northcentralus.cloudapp.azure.com](https://t6trivia.northcentralus.cloudapp.azure.com). The [November 14 walkthrough record](../deployment/evidence/2026-11-14.md) documents Jordan's successful public guest-flow checks. The [Azure/CI/CD runbook](../deployment/README.md) describes release and recovery operations. Local development credentials are separate from hosted credentials. Existing screenshots retain their original capture provenance; this update does not claim new production screenshots or verification of every optional account feature.
 
@@ -167,25 +168,31 @@ question; legacy correct-choice flags are also supported by gameplay grading.
 The terminal game rejects unsupported parent-only question rows before recording
 an attempt; recreate those questions through the builder or concrete subtype admin.
 
-## Accounts (new)
+## Accounts
 
-Select **Create account** in the top bar, enter a username, email, and a password twice, and you are signed in. Your name appears in the top bar and stays after a refresh; **Log out** ends the session. Guests can still browse and play without an account. See `docs/accounts.md` for rules and limits. (Screenshots of the two new pages are still to be added.)
+Select **Create account** in the top bar, enter a username (3–30 characters), email, and a password twice, and you are signed in. To return, choose **Sign in** and enter your username or email and password. Your name appears in the top bar and stays after a refresh; **Log out** ends the session. Guests can still browse and play without an account. See the [account guide](../accounts.md) for rules and limits. Screenshots of the account pages have not been added to this illustrated guide.
 
-## History and profile (new)
+## History and profile
 
-When signed in, the top bar also shows **My quizzes**, **History** and **Profile**. **History** lists your finished quizzes, newest first, with points and percent; select one to see each question, your answer, the correct answer and the points. Quizzes you leave unfinished are not listed, and a quiz that was later edited or deleted still shows what you saw when you played it. **Profile** shows your username and email (fixed) and lets you change your display name, which appears in navigation and on leaderboards. The profile also lists completed attempts (including retakes), average attempt percentage and best saved category (all ties and scored attempt counts). If you have no results, the average and category are unavailable; choose Browse quizzes to get started. Reload after finishing a new quiz; if loading fails, choose Try again. See `docs/history-and-profile.md`. (Screenshots of the two new pages are still to be added.)
+When signed in, the top bar also shows **My quizzes**, **History** and **Profile**. **History** lists your finished quizzes, newest first, with points and percent; select one to see each question, your answer, the correct answer and the points. Quizzes you leave unfinished are not listed, and a quiz that was later edited or deleted still shows its saved result. **Profile** shows your username and email (read-only) and lets you change your display name (2–40 characters), which appears in navigation and publicly on leaderboards. Choose **Save** and check for the confirmation. The current Profile page does not show quiz statistics; use History to review individual results. If profile loading fails, choose **Try again**. Password changes use the separate form below. See the [history/profile guide](../history-and-profile.md) for the data contract; its statistics section describes work not present in this source revision. Screenshots of these pages have not been added to this illustrated guide.
 
-## Leaderboard and Play again (new)
+## Leaderboard and Play again
 
-**Leaderboard.** On any quiz page, choose **View leaderboard** (also on the results screen). The table lists each signed-in player once with their rank, display name and best score out of the points possible. Players with the same score share a rank. Only quizzes finished while signed in count; a lower later score never replaces your best. If you are signed in, your row is marked "(you)". Your display name (or your username if you have not set one) is public here; your email and answers are never shown. Use **Previous** and **Next** for more than 20 players and **Play this quiz** to go back and play. A quiz nobody has finished shows an empty message, and an unavailable quiz or a failed load shows a message with **Try again** where it helps.
+**Leaderboard.** On any quiz page, choose **View leaderboard** (also on the results screen). The table lists each signed-in player once with their rank, display name and best score out of the points possible for that quiz version. Adding or removing questions starts a separate board; renaming the quiz does not. Players with the same score share a rank. Only quizzes finished while signed in count; a lower later score never replaces your best. If you are signed in, your row is marked "(you)". Your display name (or your username if you have not set one) is public here; your email and answers are never shown. Use **Previous** and **Next** for more than 20 players and **Play this quiz** to go back and play. A quiz nobody has finished shows an empty message, and an unavailable quiz or a failed load shows a message with **Try again** where it helps.
 
-**Play again.** In **History**, choose **Play again** next to a finished quiz, or on its saved summary. The quiz page opens with a note about your last score, and tells you if the quiz changed since. Press **Start Quiz** to begin a fresh attempt. Your saved result stays exactly as it was; the finished retake is added as its own History entry. If the quiz was deleted or is no longer published, the entry says so instead. See `docs/leaderboard-and-play-again.md`. (Screenshots of the two new screens are still to be added.)
+**Play again.** In **History**, choose **Play again** next to a finished quiz, or on its saved summary. The quiz page opens with a note about your last score, and tells you if the quiz changed since. Press **Start Quiz** to begin a fresh attempt. Your saved result stays exactly as it was; the finished retake is added as its own History entry. If the quiz was deleted, is no longer accessible or has no questions, the entry explains why replay is unavailable. See the [leaderboard/replay guide](../leaderboard-and-play-again.md). Screenshots of these screens have not been added to this illustrated guide.
 
 ## Change or recover your password
 
-1. To change a password you know, sign in and open **Profile**. Enter your current password, the new password, and the same new password again. Select **Change password**. The current browser stays signed in.
-2. If you forgot your password, open **Sign in**, select **Forgot password?**, and enter your saved account email. The page confirms the request. Check your inbox and spam folder.
-3. Open the email's link within one hour, enter and confirm a new password, and select **Reset password**. Use **Sign in** to return with the new password. Request a new link if yours is invalid or expired.
-4. Choose 8–128 characters and avoid common passwords, all digits, and passwords similar to your username or email. If the service cannot check the link, reopen it from your email and retry.
+1. To change a password you know, sign in and open **Profile**. Enter your current password, a different new password, and the same new password again. Select **Change password** and wait for **Password changed.** The current browser stays signed in; other sessions must sign in again.
+2. If you forgot your password on the hosted site, open **Sign in**, select **Forgot password?**, enter your saved account email and select **Send reset link**. Check your inbox and spam folder. The same confirmation appears for any valid email format, so it does not prove that mail was delivered. Repeated requests are limited.
+3. Open the email's link within one hour, enter and confirm a different new password, and select **Reset password**. Use **Sign in** to return with the new password. Existing sessions must sign in again; a used link cannot be reused. Request a new link if yours is invalid or expired.
+4. Choose 8–128 characters and avoid common passwords, all digits, and passwords similar to your username or email. After an error, re-enter password fields. If the service cannot check the link due to a connection problem, reopen it from your email and retry.
+
+The default **local** setup writes reset messages into private `src/backend/.reset-mail/*.log` files instead of sending inbox email. Open the newest file in a text editor and use its link at `http://localhost:8000`. See the [root manual's local recovery instructions](../../README.md#change-or-recover-your-password) for Docker commands and address settings. Do not publish these messages or reset links.
 
 See the [profile guide](../history-and-profile.md) and [hosted delivery setup](../deployment/README.md#password-recovery-email).
+
+## Staff QA dashboard
+
+Authorized staff can sign in at `/admin/` and open **QA dashboard** (`/admin/trivia/qaimport/`). It shows imported test results, pass rate and defect counts; these are snapshots, not live GitHub/Jira data. Opening the page does not run tests. Staff with import permission can choose **Refresh**, upload `qa-report.json` and `bugs.csv`, then choose **Import snapshot**. Ordinary player accounts do not have dashboard access. Follow the [dashboard guide](../sprint4/qa-dashboard.md) for report downloads, permissions and stale/error indicators.
