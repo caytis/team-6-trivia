@@ -2,8 +2,6 @@
 
 Create trivia quizzes, share them, and play in your browser. Quizzes support multiple-choice, true/false and fill-in-the-blank questions. You can browse and play as a guest; an account lets you save completed attempts, view history, edit your display name and manage quizzes you publish.
 
-Current instructions reviewed against repository source on **December 6, 2026**. Dated walkthroughs below retain their original scope; this update does not claim a new hosted or fresh-install walkthrough.
-
 **Hosted application:** [Team 6 Trivia](https://t6trivia.northcentralus.cloudapp.azure.com). Open that link to use the hosted copy without installing anything. Local installation below runs a separate copy with its own database. A quiz created locally does not appear on the hosted site.
 
 - [Running environment](#running-environment)
