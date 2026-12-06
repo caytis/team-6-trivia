@@ -31,6 +31,7 @@ from .models import (
     GameResult,
     QuizAttempt,
     QuizResponse,
+    quiz_version_key,
 )
 from .serializers import (
     UserSerializer,
@@ -325,6 +326,7 @@ class QuizAttemptViewSet(viewsets.GenericViewSet):
             quiz=quiz,
             user=session_profile(request),  # None for guests; history lists only linked attempts
             quiz_title=quiz.title,
+            quiz_version=quiz_version_key(question_ids),
             player_name=serializer.validated_data.get("player_name", "Guest"),
             owner_token=session_owner_token(request),
             question_order=question_ids,

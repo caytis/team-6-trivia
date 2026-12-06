@@ -1,3 +1,4 @@
+import hashlib
 import re
 import secrets
 
@@ -6,6 +7,15 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.db import models
 from django.utils import timezone
 from django.contrib.auth.hashers import make_password, check_password
+
+
+def quiz_version_key(question_ids):
+    """Short key for a quiz version: the ordered question IDs an attempt was played against.
+
+    Attempts are only comparable (leaderboard, retake notice) when they share this key. Editing a
+    quiz's questions (adding or removing one) changes the key; changing a title does not.
+    """
+    return hashlib.sha1(",".join(str(pk) for pk in question_ids).encode()).hexdigest()[:12]
 
 
 class GameStatus(models.TextChoices):
@@ -155,6 +165,10 @@ class Quiz(models.Model):
 
     def get_questions(self):
         return self.questions.all()
+
+    def version_key(self):
+        """Key of the quiz as it would be played right now (see quiz_version_key)."""
+        return quiz_version_key(self.questions.order_by("id").values_list("id", flat=True))
 
     def regenerate_share_token(self):
         """Issue a new share link; the old link stops working."""
@@ -527,6 +541,8 @@ class QuizAttempt(models.Model):
     # Set only when the attempt was started while signed in. Guest attempts stay unlinked.
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="quiz_attempts")
     quiz_title = models.CharField(max_length=255, blank=True, default="")  # title when the attempt started
+    # Which version of the quiz was played (quiz_version_key of its question IDs when the attempt started).
+    quiz_version = models.CharField(max_length=16, blank=True, default="", db_index=True)
     player_name = models.CharField(max_length=150, default="Guest")
     score = models.IntegerField(default=0)
     started_at = models.DateTimeField(auto_now_add=True)
