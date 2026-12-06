@@ -51,7 +51,7 @@ class QuizSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Quiz
-        exclude = ["owner"]
+        exclude = ["owner", "creator_token"]
         # Sharing settings change only through the owner-only sharing actions.
         read_only_fields = ["id", "created_at", "updated_at", "visibility", "share_token"]
 

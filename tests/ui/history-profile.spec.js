@@ -124,12 +124,12 @@ test('TC-HIS-UI-005 one user cannot open another user\'s result', async ({ brows
 test('TC-HIS-UI-006 results stay readable after the quiz is renamed or deleted', async ({ page, catalog }) => {
   await register(page, unique());
   const attemptId = await playViaApi(page, catalog.mixed.id);
-  const headers = await csrfHeaders(page);
-  const renamed = await page.request.patch(`/api/quizzes/${catalog.mixed.id}/`, { data: { title: 'Renamed Later' }, headers });
-  expect(renamed.ok()).toBeTruthy();
+  // Only a quiz's owner may change it through the API, so the test server changes it (see tools/ui_tests/urls.py).
+  const renamed = await page.request.post(`/__test__/quiz/${catalog.mixed.id}/`, { data: { title: 'Renamed Later' } });
+  expect(renamed.status()).toBe(204);
   await page.goto('/history.html');
   await expect(page.locator('#history-list li').first()).toContainText('UI Mixed Trivia');
-  const removed = await page.request.delete(`/api/quizzes/${catalog.mixed.id}/`, { headers });
+  const removed = await page.request.delete(`/__test__/quiz/${catalog.mixed.id}/`);
   expect(removed.status()).toBe(204);
   await page.goto('/history.html');
   await expect(page.locator('#history-list li').first()).toContainText('(quiz deleted)');

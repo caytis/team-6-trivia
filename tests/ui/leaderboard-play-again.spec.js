@@ -271,8 +271,9 @@ test('TC-RT-UI-002 starting a retake without finishing it adds nothing to histor
 
 test('TC-RT-UI-003 a quiz that changed since the result is explained and the old result keeps its title', async ({ browser, catalog }) => {
   const { page } = await historyWithOneResult(browser, catalog);
-  const renamed = await page.request.patch(`/api/quizzes/${catalog.mixed.id}/`, { headers: await csrf(page.request), data: { title: 'UI Mixed Trivia v2' } });
-  expect(renamed.ok()).toBeTruthy();
+  // Only a quiz's owner may change it through the API, so the test server changes it (see tools/ui_tests/urls.py).
+  const renamed = await page.request.post(`/__test__/quiz/${catalog.mixed.id}/`, { data: { title: 'UI Mixed Trivia v2' } });
+  expect(renamed.status()).toBe(204);
   await page.goto('/history.html');
   await expect(page.locator('#history-list li').first()).toContainText('UI Mixed Trivia'); // snapshot title
   await page.getByRole('button', { name: /^Play again/ }).click();
@@ -318,7 +319,7 @@ test('TC-RT-UI-004 deleted and unpublished quizzes show an unavailable state and
   const direct = await player.request.post('/api/quiz-attempts/', { headers: await csrf(player.request), data: { quiz: hidden.id } });
   expect(direct.status()).toBe(400);
   expect((await player.request.get(`/api/history/${attemptId}/play-again/`)).status()).toBe(409);
-  const removed = await player.request.delete(`/api/quizzes/${catalog.other.id}/`, { headers: await csrf(player.request) });
+  const removed = await player.request.delete(`/__test__/quiz/${catalog.other.id}/`);
   expect(removed.status()).toBe(204);
   await player.goto('/history.html');
   await expect(player.locator('#history-list li', { hasText: 'UI World Capitals' })).toContainText('Quiz deleted');

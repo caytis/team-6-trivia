@@ -5,10 +5,12 @@ from tempfile import gettempdir
 
 from django.conf import settings
 from django.core.management import call_command
-from django.http import HttpResponse, HttpResponseForbidden
+import json
+
+from django.http import HttpResponse, HttpResponseForbidden, HttpResponseNotFound
 from django.urls import path
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
 
 from backend.urls import urlpatterns as application_urls
 
@@ -30,4 +32,34 @@ def reset_database(request):
     return HttpResponse(status=204)
 
 
-urlpatterns = [path('__test__/reset/', reset_database), *application_urls]
+def _disposable_database():
+    database = settings.DATABASES['default']
+    location = Path(database['NAME']).resolve()
+    expected = os.environ.get('TRIVIA_UI_TEST_DB')
+    return (database['ENGINE'] == 'django.db.backends.sqlite3' and expected
+            and location == Path(expected).resolve() and location.name == 'ui.sqlite3')
+
+
+@csrf_exempt
+@require_http_methods(['POST', 'DELETE'])
+def change_quiz(request, pk):
+    """Rename (POST {"title": ...}) or delete (DELETE) a quiz as the test harness.
+
+    Quizzes can only be changed by their owner through the API (BUG-S4-002), so browser cases that need a
+    quiz to change after someone played it use this route instead. Same disposable-database guard as reset.
+    """
+    if not _disposable_database():
+        return HttpResponseForbidden('Not a disposable Playwright database.')
+    from trivia.models import Quiz
+    quiz = Quiz.objects.filter(pk=pk).first()
+    if quiz is None:
+        return HttpResponseNotFound('No such quiz.')
+    if request.method == 'DELETE':
+        quiz.delete()
+    else:
+        quiz.title = json.loads(request.body or '{}')['title']
+        quiz.save(update_fields=['title'])
+    return HttpResponse(status=204)
+
+
+urlpatterns = [path('__test__/reset/', reset_database), path('__test__/quiz/<int:pk>/', change_quiz), *application_urls]
