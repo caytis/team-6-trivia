@@ -4,13 +4,14 @@ from pathlib import Path
 from tempfile import gettempdir
 
 from django.conf import settings
+from django.core import mail
 from django.core.management import call_command
 import json
 
-from django.http import HttpResponse, HttpResponseForbidden, HttpResponseNotFound
+from django.http import HttpResponse, HttpResponseForbidden, HttpResponseNotFound, JsonResponse
 from django.urls import path
 from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_http_methods, require_POST
+from django.views.decorators.http import require_GET, require_http_methods, require_POST
 
 from backend.urls import urlpatterns as application_urls
 
@@ -29,6 +30,7 @@ def reset_database(request):
             or location.name != 'ui.sqlite3'):
         return HttpResponseForbidden('Not a disposable Playwright database.')
     call_command('flush', verbosity=0, interactive=False)
+    getattr(mail, 'outbox', []).clear()
     return HttpResponse(status=204)
 
 
@@ -62,4 +64,12 @@ def change_quiz(request, pk):
     return HttpResponse(status=204)
 
 
-urlpatterns = [path('__test__/reset/', reset_database), path('__test__/quiz/<int:pk>/', change_quiz), *application_urls]
+@require_GET
+def mailbox(request):
+    return JsonResponse({
+        'messages': [message.body for message in getattr(mail, 'outbox', [])
+                     if message.to == [request.GET.get('email')]],
+    }, headers={'Cache-Control': 'no-store'})
+
+
+urlpatterns = [path('__test__/reset/', reset_database), path('__test__/mailbox/', mailbox), path('__test__/quiz/<int:pk>/', change_quiz), *application_urls]

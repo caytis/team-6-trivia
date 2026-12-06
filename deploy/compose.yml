@@ -30,6 +30,11 @@ services:
       DB_USER: ${DB_USER:?required}
       DB_PASSWORD: ${DB_PASSWORD:?required}
       DB_HOST: db
+      PASSWORD_RESET_ORIGIN: ${PASSWORD_RESET_ORIGIN:?required}
+      SMTP_HOST: ${SMTP_HOST:?required}
+      SMTP_USERNAME: ${SMTP_USERNAME:?required}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:?required}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:?required}
     depends_on:
       db: {condition: service_healthy}
     read_only: true

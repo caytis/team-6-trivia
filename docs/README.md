@@ -160,3 +160,7 @@ The `play_quiz` management command uses the restored compatibility models and sh
 See the [current Python and MySQL instructions](../README.md#optional-manual-python-and-mysql-setup). They use MySQL 8.4 and explicit process environment variables; the default settings do not automatically load a `.env` file.
 
 Sprint 4: [implemented design patterns](sprint4/design/design-patterns-correction.md) and [profile statistics verification/demo](sprint4/profile-patterns-verification.md).
+
+## Password change and recovery
+
+**Profile** lets signed-in players change their password. **Forgot password?** on the sign-in page starts recovery by email. See the [profile guide](history-and-profile.md), [account API](accounts.md), and [verification and demo](sprint3/password-verification-2026-12-03.md).

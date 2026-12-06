@@ -181,3 +181,7 @@ The following updates supersede the October feature-status claims above. They ar
 | Future work | Separate publication visibility, friends, ghost comparison and complete real-time room/WebSocket flows are not established by this hosting work. |
 
 Source references: `trivia/urls.py`, `views.py`, `attempt_service.py`, `auth_views.py`, `history_views.py` and `models.py` under `src/backend`; `deploy/compose.yml`, `deploy/Caddyfile`, `deploy/release.sh`; `.github/workflows/ci.yml`, `deploy.yml`; `tools/ci/azure_release.py`. Historical verification remains in [the November 7 record](deployment/evidence/2026-11-07.md); current closeout and known evidence gaps are listed in the runbook.
+
+## Account password management · 2026-12-03
+
+The profile UI calls the same-origin Django auth API to change the current user's password. Recovery starts from sign-in, reads the linked profile's saved email, and sends a Django reset token through SMTP. The reset UI takes the credential from the email link's fragment and posts it to the token check and reset endpoints. Password mutation locks the authoritative Django auth row and saves the new hash. A separate MySQL table stores recovery request counters. See the [account API and session rules](accounts.md) and [deployment configuration](deployment/README.md#password-recovery-email).

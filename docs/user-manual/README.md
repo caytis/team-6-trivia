@@ -180,3 +180,12 @@ When signed in, the top bar also shows **My quizzes**, **History** and **Profile
 **Leaderboard.** On any quiz page, choose **View leaderboard** (also on the results screen). The table lists each signed-in player once with their rank, display name and best score out of the points possible. Players with the same score share a rank. Only quizzes finished while signed in count; a lower later score never replaces your best. If you are signed in, your row is marked "(you)". Your display name (or your username if you have not set one) is public here; your email and answers are never shown. Use **Previous** and **Next** for more than 20 players and **Play this quiz** to go back and play. A quiz nobody has finished shows an empty message, and an unavailable quiz or a failed load shows a message with **Try again** where it helps.
 
 **Play again.** In **History**, choose **Play again** next to a finished quiz, or on its saved summary. The quiz page opens with a note about your last score, and tells you if the quiz changed since. Press **Start Quiz** to begin a fresh attempt. Your saved result stays exactly as it was; the finished retake is added as its own History entry. If the quiz was deleted or is no longer published, the entry says so instead. See `docs/leaderboard-and-play-again.md`. (Screenshots of the two new screens are still to be added.)
+
+## Change or recover your password
+
+1. To change a password you know, sign in and open **Profile**. Enter your current password, the new password, and the same new password again. Select **Change password**. The current browser stays signed in.
+2. If you forgot your password, open **Sign in**, select **Forgot password?**, and enter your saved account email. The page confirms the request. Check your inbox and spam folder.
+3. Open the email's link within one hour, enter and confirm a new password, and select **Reset password**. Use **Sign in** to return with the new password. Request a new link if yours is invalid or expired.
+4. Choose 8–128 characters and avoid common passwords, all digits, and passwords similar to your username or email. If the service cannot check the link, reopen it from your email and retry.
+
+See the [profile guide](../history-and-profile.md) and [hosted delivery setup](../deployment/README.md#password-recovery-email).

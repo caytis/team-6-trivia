@@ -58,6 +58,7 @@ function renderAuthNav(state) {
 }
 
 async function loadAuthNav() {
+    if (!document.getElementById("auth-nav")) return;
     try {
         renderAuthNav(await authApi.me());
     } catch (err) {
