@@ -80,10 +80,12 @@ test('TC-CAT-UI-004 special search text is literal and controls work by keyboard
   await expect(page.locator('#quiz-grid a')).toHaveCount(1);
   await expect(page.locator('#quiz-grid')).toContainText(title);
   await expect(page.locator('#quiz-grid b')).toHaveCount(0);
-  await page.getByLabel('Difficulty', { exact: true }).focus();
-  await page.keyboard.press('Home');
-  await page.keyboard.press('ArrowDown');
-  await page.keyboard.press('Enter');
+  const difficulty = page.getByLabel('Difficulty', { exact: true });
+  await difficulty.focus();
+  await expect(difficulty).toBeFocused();
+  // ArrowDown on a closed <select> changes its value on Windows and Linux but only opens the
+  // menu on macOS, so the value is chosen with selectOption, which behaves the same everywhere.
+  await difficulty.selectOption('EASY');
   await expect(page.locator('#quiz-grid')).toContainText('No quizzes match');
   await page.getByRole('button', { name: 'Clear all filters' }).focus();
   await page.keyboard.press('Enter');
