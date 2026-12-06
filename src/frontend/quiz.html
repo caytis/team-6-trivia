@@ -56,12 +56,18 @@
             <p id="quiz-category" class="text-xs font-semibold uppercase tracking-widest text-[var(--color-accent)] mb-3"></p>
             <h1 id="quiz-title" class="text-3xl md:text-4xl font-bold mb-3"></h1>
             <p id="quiz-description" class="text-[var(--color-text-muted)] mb-6"></p>
-            <p id="quiz-stats" class="text-sm font-medium mb-8"></p>
+            <p id="quiz-stats" class="text-sm font-medium mb-6"></p>
+            <!-- Shown when you arrive from History > Play again -->
+            <p id="retake-notice" class="hidden mb-6 p-3 rounded-xl border border-[var(--color-border)] text-sm" role="status"></p>
 
             <button id="start-btn" type="button"
                     class="w-full bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] disabled:opacity-50 disabled:cursor-not-allowed text-[var(--color-button-text)] font-semibold py-3 rounded-xl transition">
                 Start Quiz
             </button>
+            <a id="leaderboard-link" href="leaderboard.html"
+               class="mt-3 block text-center border border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] font-semibold py-3 rounded-xl transition">
+                View leaderboard
+            </a>
 
             <!-- Share link (everyone who can see the quiz) and owner-only sharing settings -->
             <div id="share-panel" class="hidden mt-8 pt-6 border-t border-[var(--color-border)]">
@@ -157,6 +163,10 @@
                         class="flex-1 bg-[var(--color-primary)] hover:bg-[var(--color-primary-hover)] text-[var(--color-button-text)] font-semibold py-3 rounded-xl transition">
                     Play Again
                 </button>
+                <a id="results-leaderboard-link" href="leaderboard.html"
+                   class="flex-1 border border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] font-semibold py-3 rounded-xl transition">
+                    View leaderboard
+                </a>
                 <a href="browse.html"
                    class="flex-1 border border-[var(--color-border)] hover:bg-[var(--color-surface-hover)] font-semibold py-3 rounded-xl transition">
                     Browse More Quizzes

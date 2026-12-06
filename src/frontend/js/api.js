@@ -71,6 +71,15 @@ const api = {
     // Signed-in history: completed attempts (20 per page) and one saved summary.
     getHistory: (page = 1) => apiRequest(`/history/?page=${encodeURIComponent(page)}`),
     getHistoryDetail: (attemptId) => apiRequest(`/history/${encodeURIComponent(attemptId)}/`),
+    // Check whether a past result's quiz can be played again, and how it changed. Creates nothing.
+    getPlayAgain: (attemptId) => apiRequest(`/history/${encodeURIComponent(attemptId)}/play-again/`),
+    // Best score per player for one quiz (20 per page). Unlisted quizzes need their share token.
+    getLeaderboard: (quizId, { page = 1, shareToken = "", version = "" } = {}) => {
+        const query = new URLSearchParams({ page });
+        if (shareToken) query.set("share_token", shareToken);
+        if (version) query.set("version", version);
+        return apiRequest(`/quizzes/${encodeURIComponent(quizId)}/leaderboard/?${query}`);
+    },
     getMyQuizzes: () => apiRequest("/quizzes/mine/"),
     updateSharing: (quizId, visibility) =>
         apiRequest(`/quizzes/${quizId}/sharing/`, { method: "PATCH", body: JSON.stringify({ visibility }) }),

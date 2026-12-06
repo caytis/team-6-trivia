@@ -164,7 +164,9 @@ The [illustrated walkthrough](docs/user-manual/README.md) shows the core control
 2. To return later, choose **Sign in** with your username or email and password. Keep the same site/hostname while using the session; `localhost` and `127.0.0.1` are different browser cookie hosts.
 3. Start and complete a quiz **while signed in**. Open **History** to view completed attempts, newest first. Select an entry to review saved answers; use the page controls for older entries.
 4. Open **Profile** to see your username/email and edit your display name. Choose **Save** and check for the confirmation. The current profile supports display-name editing, not email/password editing or statistics.
-5. Choose **Log out** when finished. Guest attempts and attempts started before signing in are not transferred into account history. Incomplete attempts are not listed.
+5. Choose **Play again** on a History entry (or on its saved summary) to start a fresh attempt of that quiz: the quiz page opens with a note about your last score, and says so if the quiz changed since. Press **Start Quiz**. Your saved result is never changed; the finished retake becomes its own History entry. If the quiz was deleted or is no longer published the entry says so instead of offering the button.
+6. Choose **View leaderboard** on a quiz page (or on the results screen) to see each signed-in player's best score for that quiz, ranked, with display names; your own row is marked "(you)". Only quizzes finished while signed in count, and only the best score per player. **Your display name, or your username if you have none, is public on leaderboards.** Email, passwords and answers are never shown.
+7. Choose **Log out** when finished. Guest attempts and attempts started before signing in are not transferred into account history. Incomplete attempts are not listed.
 
 ## Publish and share quizzes
 
@@ -174,7 +176,7 @@ The [illustrated walkthrough](docs/user-manual/README.md) shows the core control
 - Signed-in owners can use **My Quizzes → Open and manage sharing** to change **Who can see this quiz?** or **Reset link** for an unlisted quiz. Resetting invalidates the previous unlisted link; send recipients the replacement.
 - A `localhost` link works only on the computer running that copy. Share the hosted site's generated link for access by other people. Local accounts, quizzes and results do not sync to the hosted database.
 
-This revision does not provide the planned leaderboard page, profile statistics, replay action on each History entry, password recovery/change UI, staff QA dashboard or multiplayer workflows. Use the controls present in your submitted version; future features need updated instructions when delivered.
+This revision does not provide profile statistics, password recovery/change UI or multiplayer workflows. Use the controls present in your submitted version; future features need updated instructions when delivered.
 
 ## Troubleshooting
 

@@ -27,19 +27,19 @@ UI: `history.html` (`?attempt=ID&page=N`). Loading, error and "Try again" states
 
 | Field | Editable | Visible to |
 |---|---|---|
-| username | no | owner (and as the public name in existing quiz-owner displays) |
+| username | no | owner (and as the public name in existing quiz-owner displays, and on leaderboards when no display name is saved) |
 | email | no | owner only |
-| display name | yes | owner only (nav and Profile page) |
+| display name | yes | owner (nav and Profile page) **and everyone who can open a quiz leaderboard** (public since Sprint 4; see [leaderboard-and-play-again.md](leaderboard-and-play-again.md)). When blank, the username is shown there instead |
 | password data | never returned | nobody |
 
 * Display name rules: NFKC, trimmed, internal whitespace collapsed, 2-40 characters, no control characters. Blank stored value falls back to the username (`shown_name`), which covers all existing accounts.
 * The server always acts on the signed-in profile; no id is accepted from the client. Text is rendered with `textContent`. Saving an unchanged value writes nothing, so retries create no duplicates.
-* Team to confirm: whether display name should later replace the username in public displays.
+* Sprint 4: the display name (or the username when blank) is now shown publicly on quiz leaderboards. Email, credentials, answers and history stay private. Players who do not want to be recognised should pick a display name that is not their real name.
 
 UI: `profile.html`. Readable field errors, preserved input, a "Saved." confirmation, and a double-submit guard.
 
 ## Out of scope
-Avatars, password change, email change, public profiles, deleting history, quiz comparison.
+Avatars, password change, email change, public profiles, deleting history. Per-quiz leaderboards and Play again on History entries were added in Sprint 4: see [leaderboard-and-play-again.md](leaderboard-and-play-again.md).
 
 ## Tests
 Django: `python src/backend/manage.py test trivia.test_history trivia.test_profile` (36 tests; full suite 197). Playwright: `tests/ui/history-profile.spec.js`, IDs `TC-HIS-UI-001`..`007` and `TC-PRO-UI-001`..`006` (described in `tests/ui/cases.json`).
