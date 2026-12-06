@@ -10,3 +10,5 @@ DATABASES = {
 }
 FRONTEND_DIR = BASE_DIR.parent / 'frontend'  # noqa: F405
 ROOT_URLCONF = 'tools.ui_tests.urls'
+EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+PASSWORD_RESET_ORIGIN = 'http://127.0.0.1:8765'

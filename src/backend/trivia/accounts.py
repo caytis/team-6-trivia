@@ -86,22 +86,28 @@ def validate_registration(data):
             if User.objects.filter(email__iexact=email).exists():
                 errors["email"] = ["An account with that email already exists."]
 
-    if not password:
+    probe = get_user_model()(username=username, email=email)
+    errors.update(validate_new_password(password, confirm, probe))
+
+    return {"username": username, "email": email, "password": password}, errors
+
+
+def validate_new_password(password, confirm, user):
+    errors = {}
+    if not isinstance(password, str) or not password:
         errors["password"] = ["Enter a password."]
     elif len(password) > PASSWORD_MAX:
         errors["password"] = [f"Password must be at most {PASSWORD_MAX} characters."]
     else:
-        probe = get_user_model()(username=username, email=email)
         try:
-            validate_password(password, probe)
+            validate_password(password, user)
         except DjangoValidationError as exc:
             errors["password"] = list(exc.messages)
-    if password and confirm != password:
-        errors["password_confirm"] = ["The two passwords do not match."]
-    elif not confirm:
+    if not isinstance(confirm, str) or not confirm:
         errors["password_confirm"] = ["Confirm your password."]
-
-    return {"username": username, "email": email, "password": password}, errors
+    elif password and confirm != password:
+        errors["password_confirm"] = ["The two passwords do not match."]
+    return errors
 
 
 def register_user(username, email, password):

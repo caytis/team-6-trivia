@@ -15,3 +15,4 @@ tests
 tools
 infra
 **/*.log
+**/.reset-mail

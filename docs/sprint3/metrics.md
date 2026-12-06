@@ -119,3 +119,7 @@ python -m coverage report > ..\..\docs\sprint3\evidence\coverage\sprint<N>-cover
 For an earlier sprint, run the same commands in a `git worktree` of its closing commit. Then add the sprint to
 `SPRINTS` in `tools/sprint3/metrics.py`, add its defects to `bugs.csv`, and run
 `python tools/sprint3/metrics.py` to regenerate the tables above.
+
+## Password workflow · 2026-12-03
+
+The password work adds eleven Django cases and five browser cases across three engines. Use the [Sprint 4 cumulative register](../sprint4/test-case-register.xlsx) and [dated verification](password-verification-2026-12-03.md) for execution results and outstanding hosted delivery evidence.
