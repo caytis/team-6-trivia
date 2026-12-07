@@ -9,6 +9,7 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 
 from . import accounts
 from .models import User
+from .profile_stats import profile_statistics
 
 MAX_BODY = 8192
 
@@ -131,4 +132,9 @@ def profile_view(request):
         if profile.display_name != name:  # retrying the same save changes nothing
             profile.display_name = name
             profile.save(update_fields=["display_name"])
-    return JsonResponse({"user": accounts.serialize_account(profile)})
+    data = {"user": accounts.serialize_account(profile)}
+    if request.method == "GET":
+        data["statistics"] = profile_statistics(profile)
+    response = JsonResponse(data)
+    response["Cache-Control"] = "private, no-store"
+    return response

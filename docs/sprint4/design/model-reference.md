@@ -1,6 +1,6 @@
 # Current model and schema reference
 
-Reviewed 2026-12-05 against `4196be80500312da27571f426f1254e812ff11a1` on `doc-updates`. This inventory is generated from `src/backend/trivia/models.py`. It describes declared source structure, not an executed database inspection. Migration files through `0010_qa_dashboard_import` were reviewed. Framework auth/session/permission tables are outside the project-owned class inventory.
+Reviewed 2026-12-06 against the Sprint 4 source in `src/backend/trivia/models.py` and migrations through `0014_merge_category_snapshot`. This inventory describes declared source structure, not an executed database inspection. Framework auth/session/permission tables are outside the project-owned class inventory.
 
 ## Counting convention
 
@@ -10,7 +10,7 @@ Declared fields include explicit IDs, foreign keys, nullable fields and timestam
 | --- | ---: | ---: | --- |
 | User | 8 | 7 | Current application |
 | Category | 3 | 3 | Current application |
-| Quiz | 10 | 3 | Current application |
+| Quiz | 11 | 4 | Current application |
 | Question | 7 | 5 | Current application |
 | MultipleChoiceQuestion | 1 | 2 | Current application |
 | TrueFalseQuestion | 1 | 1 | Current application |
@@ -26,6 +26,7 @@ Declared fields include explicit IDs, foreign keys, nullable fields and timestam
 | QuizAttempt | 16 | 3 | Current application |
 | QuizResponse | 13 | 1 | Current application |
 | QaImport | 11 | 1 | Current application |
+| PasswordRecoveryLimit | 4 | 0 | Current application |
 
 ## User
 
@@ -54,7 +55,7 @@ Base: `django.db.models.Model`. Methods: `get_quizzes`, `get_questions`, `__str_
 
 ## Quiz
 
-Base: `django.db.models.Model`. Methods: `get_questions`, `regenerate_share_token`, `__str__`.
+Base: `django.db.models.Model`. Methods: `get_questions`, `version_key`, `regenerate_share_token`, `__str__`.
 
 | Declared field | Type | Relationship and constraints |
 | --- | --- | --- |
@@ -64,6 +65,7 @@ Base: `django.db.models.Model`. Methods: `get_questions`, `regenerate_share_toke
 | `description` | TextField |  |
 | `time_limit_seconds` | PositiveIntegerField |  |
 | `owner` | ForeignKey | User; SET_NULL; nullable |
+| `creator_token` | CharField | max_length=64; blank=True; default=''; editable=False; guest creator session capability |
 | `visibility` | CharField | max_length=10; default=Visibility.PUBLIC |
 | `share_token` | CharField | unique; max_length=32; default=new_share_token |
 | `created_at` | DateTimeField | auto_now_add=True |
@@ -277,11 +279,27 @@ Base: `django.db.models.Model`. Methods: `__str__`.
 | `run_branch` | CharField | max_length=255 |
 | `run_started_at` | DateTimeField |  |
 
+## PasswordRecoveryLimit
+
+Base: `django.db.models.Model`. No declared methods.
+
+| Declared field | Type | Relationship and constraints |
+| --- | --- | --- |
+| `id` | BigAutoField | primary_key=True |
+| `key` | CharField | max_length=64; HMAC-derived scope key |
+| `window` | PositiveBigIntegerField | db_index=True; fixed UTC hour |
+| `count` | PositiveSmallIntegerField | default=0 |
+
+The named unique constraint `recovery_key_window_unique` covers `(key, window)`. `password_views.py` uses these buckets to enforce recovery request limits across workers (10 per IP and 3 per normalized email per UTC hour). There is no foreign key to a profile and no raw email or reset token stored in this table. Django's linked auth user stores the password hash; reset tokens are generated and checked by Django, not persisted in this model.
+
 ## Cross-record invariants
 
 - Player has a unique constraint on `(session, user)`.
 - QuizResponse has a unique constraint on `(attempt, question)`; a nullable question link permits retained history after deletion.
 - Quiz.share_token, User.username and User.email are unique. User.auth_user is nullable one-to-one.
 - QuizAttempt.quiz and user use SET_NULL; QuizResponse.question and selected_choice use SET_NULL. QuizResponse.attempt uses CASCADE. Saved prompt/answer/title fields keep history readable after content changes.
+- `Quiz.creator_token` is a non-public session capability for guest ownership checks. The API excludes it from serialization; it is separate from the share token.
+- `QuizAttempt.category_snapshot` stores category identity and label at attempt start; profile statistics use this saved data, not the quiz's current category. Missing snapshots are excluded from category rankings.
+- `PasswordRecoveryLimit` enforces uniqueness on `(key, window)` independently of user records.
 - QA imports reference the Django auth user, not the trivia profile. Failed imports are retained.
-- Session, player and leaderboard structures are retained compatibility models; no complete live multiplayer or per-quiz leaderboard UI is established by their presence.
+- Session, player and leaderboard structures are retained compatibility models; no complete live multiplayer UI is established by their presence. The current per-quiz leaderboard is calculated from completed account-linked `QuizAttempt` records, rather than these legacy leaderboard tables.

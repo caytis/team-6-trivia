@@ -4,8 +4,9 @@ from django.db.models import Avg, Count
 from django.utils import timezone
 from rest_framework.exceptions import APIException, ValidationError
 
+from .answer_strategies import strategy_for
 from .models import (
-    Choice, FillInTheBlankQuestion, MultipleChoiceQuestion, Question,
+    FillInTheBlankQuestion, MultipleChoiceQuestion, Question,
     Quiz, QuizAttempt, QuizResponse, TrueFalseQuestion,
 )
 
@@ -50,33 +51,8 @@ def answer_snapshot(question):
 
 
 def grade(question, submitted):
-    """Normalize and grade a user response without trusting client score fields."""
-    if isinstance(question, MultipleChoiceQuestion):
-        selected = None
-        try:
-            selected = question.options.get(pk=int(submitted))
-        except (ValueError, TypeError, Choice.DoesNotExist):
-            # Accept text for older clients, but only an option belonging to this question.
-            selected = question.options.filter(text__iexact=str(submitted).strip()).first()
-        if selected is None:
-            raise ValidationError({"answer_text": "Choose a valid option for this question."})
-        correct_id = question.correct_option_id
-        correct = selected.pk == correct_id
-        # Older data may use Choice.is_correct instead of the subtype FK.
-        if correct_id is None:
-            correct = selected.is_correct
-        return selected.text, selected, correct
-    if isinstance(question, TrueFalseQuestion):
-        value = str(submitted).strip().casefold()
-        if value not in {"true", "false"}:
-            raise ValidationError({"answer_text": "Answer must be true or false."})
-        return value, None, question.is_correct(value)
-    if isinstance(question, FillInTheBlankQuestion):
-        answer = FillInTheBlankQuestion.normalize(submitted)
-        if not answer:
-            raise ValidationError({"answer_text": "Enter an answer."})
-        return answer, None, question.is_correct(answer)
-    raise ValidationError({"question": "This question type is not supported for gameplay."})
+    """Delegate grading to the strategy for this persisted question subtype."""
+    return strategy_for(question).evaluate(question, submitted)
 
 
 @transaction.atomic

@@ -1,7 +1,6 @@
 
-from django.db import transaction
 from rest_framework import serializers
-from .question_factory import QuestionFactory
+from .publication import QuizPublicationService
 from .models import (
     Difficulty,
     QuestionType,
@@ -240,28 +239,8 @@ class QuizBuilderSerializer(serializers.Serializer):
             raise serializers.ValidationError({"questions": "Add at least one question."})
         return data
 
-    @transaction.atomic
     def create(self, validated_data):
-        category = validated_data.get("category")
-        if category is None:
-            category = Category.objects.create(
-                name=validated_data["new_category_name"].strip(),
-                description=validated_data["new_category_description"],
-            )
-
-        quiz = Quiz.objects.create(
-            category=category,
-            title=validated_data["title"],
-            description=validated_data["description"],
-            time_limit_seconds=validated_data["time_limit_seconds"],
-            visibility=validated_data["visibility"],
-            owner=self.context.get("profile"),  # None for guests
-        )
-
-        for question_data in validated_data["questions"]:
-            QuestionFactory.create(quiz, question_data)
-
-        return quiz
+        return QuizPublicationService.publish(validated_data, self.context.get("profile"))
 
 
 class QuizAttemptSerializer(serializers.ModelSerializer):

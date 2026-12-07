@@ -1,58 +1,297 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1250" viewBox="0 0 1320 1250" role="img"><title>Whole-system feature architecture</title><defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#4b6479"/></marker></defs><rect width="100%" height="100%" fill="white"/>
-<text x="28" y="38" font-family="Arial, sans-serif" font-size="27" font-weight="700" fill="#183247">Whole-system feature architecture</text>
-<text x="28" y="65" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Source review 2026-12-05 | 4196be805003 | Implementation inventory, not runtime certification</text>
-<rect x="30" y="100" width="1260" height="190" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
-<text x="44" y="129" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Presentation | browser pages</text>
-<path d="M30 142H1290" stroke="#52738d"/>
-<text x="44" y="165" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Discovery: public catalog, title/description search, category and difficulty, pagination.</text>
-<text x="44" y="190" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Creation and sharing: three question types, category, timer, public/unlisted visibility and owner controls.</text>
-<text x="44" y="215" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Play and accounts: attempt, countdown/progress, feedback, score/review/average; login, history, display-name profile.</text>
-<path d="M660,290 L660,345" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
-<text x="680" y="323" font-family="Arial, sans-serif" font-size="14" font-weight="400" fill="#183247">Same-origin HTTP JSON / sessions</text>
-<rect x="30" y="345" width="390" height="360" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
-<text x="44" y="374" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Quiz and catalog</text>
-<path d="M30 387H420" stroke="#52738d"/>
-<text x="44" y="410" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">QuizViewSet and serializers</text>
-<text x="44" y="435" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">QuestionFactory and models</text>
-<text x="44" y="460" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Public-only filtering before</text>
-<text x="44" y="485" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">pagination</text>
-<text x="44" y="510" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Unlisted token access; owner</text>
-<text x="44" y="535" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">sharing</text>
-<text x="44" y="560" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Atomic category/quiz/question</text>
-<text x="44" y="585" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">creation</text>
-<rect x="465" y="345" width="390" height="360" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
-<text x="479" y="374" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Attempts and account data</text>
-<path d="M465 387H855" stroke="#52738d"/>
-<text x="479" y="410" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">QuizAttempt / QuizResponse views</text>
-<text x="479" y="435" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Transactional attempt_service</text>
-<text x="479" y="460" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Stored order, ownership and</text>
-<text x="479" y="485" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">deadlines</text>
-<text x="479" y="510" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Server grading and score</text>
-<text x="479" y="535" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">aggregation</text>
-<text x="479" y="560" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Django auth, profile and own</text>
-<text x="479" y="585" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">history</text>
-<rect x="900" y="345" width="390" height="360" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
-<text x="914" y="374" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Quality and operations</text>
-<path d="M900 387H1290" stroke="#52738d"/>
-<text x="914" y="410" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Staff QA snapshot dashboard</text>
-<text x="914" y="435" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">JSON summary with permissions</text>
-<text x="914" y="460" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Manual CI report / defect-file</text>
-<text x="914" y="485" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">imports</text>
-<text x="914" y="510" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">CI: SQLite, MySQL, 3 browser</text>
-<text x="914" y="535" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">engines</text>
-<text x="914" y="560" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Caddy / Gunicorn / MySQL on Azure</text>
-<path d="M225,705 L225,760" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
-<path d="M660,705 L660,760" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
-<path d="M1095,705 L1095,760" fill="none" stroke="#4b6479" stroke-width="1.7" marker-end="url(#a)"/>
-<rect x="30" y="760" width="1260" height="175" rx="8" fill="#eef5fa" stroke="#52738d" stroke-width="1.7"/>
-<text x="44" y="789" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Persistence boundary | Django ORM and production MySQL 8.4</text>
-<path d="M30 802H1290" stroke="#52738d"/>
-<text x="44" y="825" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Identity/profile; category/quiz/questions/choices; attempts, responses and saved review snapshots; QA imports.</text>
-<text x="44" y="850" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Retained GameSession / Player / Answer / UserAnswer / GameResult / Leaderboard models are compatibility structures.</text>
-<rect x="30" y="980" width="1260" height="165" rx="8" fill="#fff8e8" stroke="#a17b32" stroke-width="1.7" stroke-dasharray="7 5"/>
-<text x="44" y="1009" font-family="Arial, sans-serif" font-size="19" font-weight="700" fill="#183247">Outside the implemented UI in this source snapshot</text>
-<path d="M30 1022H1290" stroke="#a17b32"/>
-<text x="44" y="1045" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Friends, ghost comparison, room codes, WebSocket score broadcasts and dedicated leaderboard UI.</text>
-<text x="44" y="1070" font-family="Arial, sans-serif" font-size="19" font-weight="400" fill="#183247">Password-management UI, profile-statistics view and history-entry retake control are not present on this branch.</text>
-<text x="28" y="1210" font-family="Arial, sans-serif" font-size="15" font-weight="400" fill="#183247">Solid = inspected implementation/configuration. Dashed = absent or proposed functionality; no acceptance or deployed-version claim.</text>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Generated by graphviz version 2.42.4 (0)
+ -->
+<!-- Title: Architecture Pages: 1 -->
+<svg width="5038pt" height="2206pt"
+ viewBox="0.00 0.00 1813.68 794.18" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(2.78 2.78) rotate(0) translate(15.84 778.34)">
+<title>Architecture</title>
+<polygon fill="white" stroke="transparent" points="-15.84,15.84 -15.84,-778.34 1797.84,-778.34 1797.84,15.84 -15.84,15.84"/>
+<text text-anchor="middle" x="891" y="-740.1" font-family="Arial" font-size="23.00">Team 6 Trivia — whole&#45;system architecture</text>
+<text text-anchor="middle" x="891" y="-715.1" font-family="Arial" font-size="23.00">Sprint 4 | integrated application design</text>
+<g id="clust2" class="cluster">
+<title>cluster_app</title>
+<path fill="white" stroke="#b5c9d7" d="M20,-225.5C20,-225.5 1498,-225.5 1498,-225.5 1504,-225.5 1510,-231.5 1510,-237.5 1510,-237.5 1510,-550.5 1510,-550.5 1510,-556.5 1504,-562.5 1498,-562.5 1498,-562.5 20,-562.5 20,-562.5 14,-562.5 8,-556.5 8,-550.5 8,-550.5 8,-237.5 8,-237.5 8,-231.5 14,-225.5 20,-225.5"/>
+<text text-anchor="middle" x="759" y="-545.7" font-family="Arial" font-size="16.00">Application tier — Gunicorn + Django / DRF</text>
+</g>
+<g id="clust6" class="cluster">
+<title>cluster_data</title>
+<path fill="white" stroke="#b5c9d7" d="M665,-8C665,-8 913,-8 913,-8 919,-8 925,-14 925,-20 925,-20 925,-196.5 925,-196.5 925,-202.5 919,-208.5 913,-208.5 913,-208.5 665,-208.5 665,-208.5 659,-208.5 653,-202.5 653,-196.5 653,-196.5 653,-20 653,-20 653,-14 659,-8 665,-8"/>
+<text text-anchor="middle" x="789" y="-191.7" font-family="Arial" font-size="16.00">Data tier</text>
+</g>
+<!-- Browser -->
+<g id="node1" class="node">
+<title>Browser</title>
+<path fill="#eef5fa" stroke="#54758e" d="M773.5,-704.5C773.5,-704.5 626.5,-704.5 626.5,-704.5 620.5,-704.5 614.5,-698.5 614.5,-692.5 614.5,-692.5 614.5,-676.5 614.5,-676.5 614.5,-670.5 620.5,-664.5 626.5,-664.5 626.5,-664.5 773.5,-664.5 773.5,-664.5 779.5,-664.5 785.5,-670.5 785.5,-676.5 785.5,-676.5 785.5,-692.5 785.5,-692.5 785.5,-698.5 779.5,-704.5 773.5,-704.5"/>
+<text text-anchor="middle" x="700" y="-688.1" font-family="Arial" font-size="13.00">Guest / player / creator</text>
+<text text-anchor="middle" x="700" y="-674.1" font-family="Arial" font-size="13.00">HTML · CSS · JavaScript</text>
+</g>
+<!-- Proxy -->
+<g id="node3" class="node">
+<title>Proxy</title>
+<path fill="#d9e8f1" stroke="#54758e" d="M922,-635.5C922,-635.5 658,-635.5 658,-635.5 652,-635.5 646,-629.5 646,-623.5 646,-623.5 646,-607.5 646,-607.5 646,-601.5 652,-595.5 658,-595.5 658,-595.5 922,-595.5 922,-595.5 928,-595.5 934,-601.5 934,-607.5 934,-607.5 934,-623.5 934,-623.5 934,-629.5 928,-635.5 922,-635.5"/>
+<text text-anchor="middle" x="790" y="-619.1" font-family="Arial" font-size="13.00">Caddy · HTTPS</text>
+<text text-anchor="middle" x="790" y="-605.1" font-family="Arial" font-size="13.00">Frontend/static files · API/admin/health proxy</text>
+</g>
+<!-- Browser&#45;&gt;Proxy -->
+<g id="edge1" class="edge">
+<title>Browser&#45;&gt;Proxy</title>
+<path fill="none" stroke="#60788b" d="M725.55,-664.48C736,-656.7 748.18,-647.63 759.13,-639.48"/>
+<polygon fill="#60788b" stroke="#60788b" points="760.53,-641.27 764.39,-635.57 757.81,-637.62 760.53,-641.27"/>
+</g>
+<!-- Staff -->
+<g id="node2" class="node">
+<title>Staff</title>
+<path fill="#eef5fa" stroke="#54758e" d="M945.5,-704.5C945.5,-704.5 814.5,-704.5 814.5,-704.5 808.5,-704.5 802.5,-698.5 802.5,-692.5 802.5,-692.5 802.5,-676.5 802.5,-676.5 802.5,-670.5 808.5,-664.5 814.5,-664.5 814.5,-664.5 945.5,-664.5 945.5,-664.5 951.5,-664.5 957.5,-670.5 957.5,-676.5 957.5,-676.5 957.5,-692.5 957.5,-692.5 957.5,-698.5 951.5,-704.5 945.5,-704.5"/>
+<text text-anchor="middle" x="880" y="-688.1" font-family="Arial" font-size="13.00">Authorized staff</text>
+<text text-anchor="middle" x="880" y="-674.1" font-family="Arial" font-size="13.00">Admin / QA dashboard</text>
+</g>
+<!-- Staff&#45;&gt;Proxy -->
+<g id="edge2" class="edge">
+<title>Staff&#45;&gt;Proxy</title>
+<path fill="none" stroke="#60788b" d="M854.45,-664.48C844,-656.7 831.82,-647.63 820.87,-639.48"/>
+<polygon fill="#60788b" stroke="#60788b" points="822.19,-637.62 815.61,-635.57 819.47,-641.27 822.19,-637.62"/>
+</g>
+<!-- API -->
+<g id="node4" class="node">
+<title>API</title>
+<path fill="#d9e8f1" stroke="#54758e" d="M971,-528.5C971,-528.5 609,-528.5 609,-528.5 603,-528.5 597,-522.5 597,-516.5 597,-516.5 597,-504.5 597,-504.5 597,-498.5 603,-492.5 609,-492.5 609,-492.5 971,-492.5 971,-492.5 977,-492.5 983,-498.5 983,-504.5 983,-504.5 983,-516.5 983,-516.5 983,-522.5 977,-528.5 971,-528.5"/>
+<text text-anchor="middle" x="790" y="-507.1" font-family="Arial" font-size="13.00">URL routing · session authentication · CSRF · access checks</text>
+</g>
+<!-- Proxy&#45;&gt;API -->
+<g id="edge13" class="edge">
+<title>Proxy&#45;&gt;API</title>
+<path fill="none" stroke="#60788b" d="M790,-595.13C790,-578.25 790,-553.72 790,-535.58"/>
+<polygon fill="#60788b" stroke="#60788b" points="792.28,-535.23 790,-528.73 787.73,-535.23 792.28,-535.23"/>
+<text text-anchor="middle" x="839" y="-573.5" font-family="Arial" font-size="10.00">/api · /admin · /healthz</text>
+</g>
+<!-- Catalog -->
+<g id="node5" class="node">
+<title>Catalog</title>
+<path fill="#eef5fa" stroke="#54758e" d="M239.5,-456.5C239.5,-456.5 28.5,-456.5 28.5,-456.5 22.5,-456.5 16.5,-450.5 16.5,-444.5 16.5,-444.5 16.5,-414.5 16.5,-414.5 16.5,-408.5 22.5,-402.5 28.5,-402.5 28.5,-402.5 239.5,-402.5 239.5,-402.5 245.5,-402.5 251.5,-408.5 251.5,-414.5 251.5,-414.5 251.5,-444.5 251.5,-444.5 251.5,-450.5 245.5,-456.5 239.5,-456.5"/>
+<text text-anchor="middle" x="134" y="-440.1" font-family="Arial" font-size="13.00">Catalog / publication / sharing</text>
+<text text-anchor="middle" x="134" y="-426.1" font-family="Arial" font-size="13.00">QuizViewSet · QuizBuilderSerializer</text>
+<text text-anchor="middle" x="134" y="-412.1" font-family="Arial" font-size="13.00">Owner / guest&#45;session authorization</text>
+</g>
+<!-- API&#45;&gt;Catalog -->
+<g id="edge3" class="edge">
+<title>API&#45;&gt;Catalog</title>
+<path fill="none" stroke="#60788b" d="M596.78,-492.73C445.31,-479.58 260,-463.5 260,-463.5 260,-463.5 251.8,-461.35 239.58,-458.15"/>
+<polygon fill="#60788b" stroke="#60788b" points="240.14,-455.95 233.28,-456.5 238.99,-460.35 240.14,-455.95"/>
+</g>
+<!-- Gameplay -->
+<g id="node6" class="node">
+<title>Gameplay</title>
+<path fill="#eef5fa" stroke="#54758e" d="M517.5,-456.5C517.5,-456.5 280.5,-456.5 280.5,-456.5 274.5,-456.5 268.5,-450.5 268.5,-444.5 268.5,-444.5 268.5,-414.5 268.5,-414.5 268.5,-408.5 274.5,-402.5 280.5,-402.5 280.5,-402.5 517.5,-402.5 517.5,-402.5 523.5,-402.5 529.5,-408.5 529.5,-414.5 529.5,-414.5 529.5,-444.5 529.5,-444.5 529.5,-450.5 523.5,-456.5 517.5,-456.5"/>
+<text text-anchor="middle" x="399" y="-440.1" font-family="Arial" font-size="13.00">Gameplay / attempts / responses</text>
+<text text-anchor="middle" x="399" y="-426.1" font-family="Arial" font-size="13.00">attempt_service · deadlines · completion</text>
+<text text-anchor="middle" x="399" y="-412.1" font-family="Arial" font-size="13.00">Saved category at attempt creation</text>
+</g>
+<!-- API&#45;&gt;Gameplay -->
+<g id="edge4" class="edge">
+<title>API&#45;&gt;Gameplay</title>
+<path fill="none" stroke="#60788b" d="M696.52,-492.44C624.81,-479.35 538,-463.5 538,-463.5 538,-463.5 528.79,-461.31 515.11,-458.06"/>
+<polygon fill="#60788b" stroke="#60788b" points="515.37,-455.79 508.52,-456.5 514.32,-460.22 515.37,-455.79"/>
+</g>
+<!-- Account -->
+<g id="node7" class="node">
+<title>Account</title>
+<path fill="#eef5fa" stroke="#54758e" d="M783.5,-456.5C783.5,-456.5 558.5,-456.5 558.5,-456.5 552.5,-456.5 546.5,-450.5 546.5,-444.5 546.5,-444.5 546.5,-414.5 546.5,-414.5 546.5,-408.5 552.5,-402.5 558.5,-402.5 558.5,-402.5 783.5,-402.5 783.5,-402.5 789.5,-402.5 795.5,-408.5 795.5,-414.5 795.5,-414.5 795.5,-444.5 795.5,-444.5 795.5,-450.5 789.5,-456.5 783.5,-456.5"/>
+<text text-anchor="middle" x="671" y="-440.1" font-family="Arial" font-size="13.00">Accounts / profile / history</text>
+<text text-anchor="middle" x="671" y="-426.1" font-family="Arial" font-size="13.00">auth_views · accounts · history_views</text>
+<text text-anchor="middle" x="671" y="-412.1" font-family="Arial" font-size="13.00">Retakes · own history · profile settings</text>
+</g>
+<!-- API&#45;&gt;Account -->
+<g id="edge5" class="edge">
+<title>API&#45;&gt;Account</title>
+<path fill="none" stroke="#60788b" d="M764.18,-492.36C750.05,-482.98 732.15,-471.1 715.82,-460.26"/>
+<polygon fill="#60788b" stroke="#60788b" points="717.03,-458.33 710.35,-456.63 714.51,-462.12 717.03,-458.33"/>
+</g>
+<!-- Ranking -->
+<g id="node8" class="node">
+<title>Ranking</title>
+<path fill="#eef5fa" stroke="#54758e" d="M995,-463.5C995,-463.5 825,-463.5 825,-463.5 819,-463.5 813,-457.5 813,-451.5 813,-451.5 813,-407.5 813,-407.5 813,-401.5 819,-395.5 825,-395.5 825,-395.5 995,-395.5 995,-395.5 1001,-395.5 1007,-401.5 1007,-407.5 1007,-407.5 1007,-451.5 1007,-451.5 1007,-457.5 1001,-463.5 995,-463.5"/>
+<text text-anchor="middle" x="910" y="-447.1" font-family="Arial" font-size="13.00">Per&#45;quiz leaderboard</text>
+<text text-anchor="middle" x="910" y="-433.1" font-family="Arial" font-size="13.00">leaderboard_views</text>
+<text text-anchor="middle" x="910" y="-419.1" font-family="Arial" font-size="13.00">Completed scores by version</text>
+<text text-anchor="middle" x="910" y="-405.1" font-family="Arial" font-size="13.00">Legacy endpoints: staff only</text>
+</g>
+<!-- API&#45;&gt;Ranking -->
+<g id="edge6" class="edge">
+<title>API&#45;&gt;Ranking</title>
+<path fill="none" stroke="#60788b" d="M816.04,-492.36C827.26,-484.97 840.84,-476.03 854.14,-467.27"/>
+<polygon fill="#60788b" stroke="#60788b" points="855.65,-469.01 859.82,-463.53 853.14,-465.21 855.65,-469.01"/>
+</g>
+<!-- Password -->
+<g id="node9" class="node">
+<title>Password</title>
+<path fill="#eef5fa" stroke="#54758e" d="M1250.5,-456.5C1250.5,-456.5 1035.5,-456.5 1035.5,-456.5 1029.5,-456.5 1023.5,-450.5 1023.5,-444.5 1023.5,-444.5 1023.5,-414.5 1023.5,-414.5 1023.5,-408.5 1029.5,-402.5 1035.5,-402.5 1035.5,-402.5 1250.5,-402.5 1250.5,-402.5 1256.5,-402.5 1262.5,-408.5 1262.5,-414.5 1262.5,-414.5 1262.5,-444.5 1262.5,-444.5 1262.5,-450.5 1256.5,-456.5 1250.5,-456.5"/>
+<text text-anchor="middle" x="1143" y="-440.1" font-family="Arial" font-size="13.00">Password change / recovery</text>
+<text text-anchor="middle" x="1143" y="-426.1" font-family="Arial" font-size="13.00">password_views · reset tokens</text>
+<text text-anchor="middle" x="1143" y="-412.1" font-family="Arial" font-size="13.00">Rate limits · PasswordRecoveryLimit</text>
+</g>
+<!-- API&#45;&gt;Password -->
+<g id="edge7" class="edge">
+<title>API&#45;&gt;Password</title>
+<path fill="none" stroke="#60788b" d="M873.83,-492.44C938.15,-479.35 1016,-463.5 1016,-463.5 1016,-463.5 1024.27,-461.35 1036.58,-458.15"/>
+<polygon fill="#60788b" stroke="#60788b" points="1037.21,-460.34 1042.93,-456.5 1036.07,-455.93 1037.21,-460.34"/>
+</g>
+<!-- QA -->
+<g id="node10" class="node">
+<title>QA</title>
+<path fill="#eef5fa" stroke="#54758e" d="M1490.5,-449.5C1490.5,-449.5 1291.5,-449.5 1291.5,-449.5 1285.5,-449.5 1279.5,-443.5 1279.5,-437.5 1279.5,-437.5 1279.5,-421.5 1279.5,-421.5 1279.5,-415.5 1285.5,-409.5 1291.5,-409.5 1291.5,-409.5 1490.5,-409.5 1490.5,-409.5 1496.5,-409.5 1502.5,-415.5 1502.5,-421.5 1502.5,-421.5 1502.5,-437.5 1502.5,-437.5 1502.5,-443.5 1496.5,-449.5 1490.5,-449.5"/>
+<text text-anchor="middle" x="1391" y="-433.1" font-family="Arial" font-size="13.00">Staff QA dashboard</text>
+<text text-anchor="middle" x="1391" y="-419.1" font-family="Arial" font-size="13.00">qa_views · qa_dashboard · admin</text>
+</g>
+<!-- API&#45;&gt;QA -->
+<g id="edge8" class="edge">
+<title>API&#45;&gt;QA</title>
+<path fill="none" stroke="#60788b" d="M968.08,-492.47C1105.04,-479.37 1271,-463.5 1271,-463.5 1271,-463.5 1291.41,-457.89 1315.39,-451.29"/>
+<polygon fill="#60788b" stroke="#60788b" points="1316.23,-453.42 1321.89,-449.51 1315.02,-449.04 1316.23,-453.42"/>
+</g>
+<!-- Facade -->
+<g id="node11" class="node">
+<title>Facade</title>
+<path fill="#e5f0e9" stroke="#60876c" d="M280.5,-349.5C280.5,-349.5 119.5,-349.5 119.5,-349.5 113.5,-349.5 107.5,-343.5 107.5,-337.5 107.5,-337.5 107.5,-321.5 107.5,-321.5 107.5,-315.5 113.5,-309.5 119.5,-309.5 119.5,-309.5 280.5,-309.5 280.5,-309.5 286.5,-309.5 292.5,-315.5 292.5,-321.5 292.5,-321.5 292.5,-337.5 292.5,-337.5 292.5,-343.5 286.5,-349.5 280.5,-349.5"/>
+<text text-anchor="middle" x="200" y="-333.1" font-family="Arial" font-size="13.00">QuizPublicationService</text>
+<text text-anchor="middle" x="200" y="-319.1" font-family="Arial" font-size="13.00">Facade · atomic publication</text>
+</g>
+<!-- Catalog&#45;&gt;Facade -->
+<g id="edge9" class="edge">
+<title>Catalog&#45;&gt;Facade</title>
+<path fill="none" stroke="#60788b" d="M151.51,-402.5C161.36,-387.88 173.58,-369.73 183.29,-355.31"/>
+<polygon fill="#60788b" stroke="#60788b" points="185.27,-356.45 187.01,-349.78 181.5,-353.9 185.27,-356.45"/>
+</g>
+<!-- ORM -->
+<g id="node15" class="node">
+<title>ORM</title>
+<path fill="#eef5fa" stroke="#54758e" d="M904.5,-174.5C904.5,-174.5 673.5,-174.5 673.5,-174.5 667.5,-174.5 661.5,-168.5 661.5,-162.5 661.5,-162.5 661.5,-150.5 661.5,-150.5 661.5,-144.5 667.5,-138.5 673.5,-138.5 673.5,-138.5 904.5,-138.5 904.5,-138.5 910.5,-138.5 916.5,-144.5 916.5,-150.5 916.5,-150.5 916.5,-162.5 916.5,-162.5 916.5,-168.5 910.5,-174.5 904.5,-174.5"/>
+<text text-anchor="middle" x="789" y="-153.1" font-family="Arial" font-size="13.00">Django ORM · transactions · migrations</text>
+</g>
+<!-- Catalog&#45;&gt;ORM -->
+<g id="edge15" class="edge">
+<title>Catalog&#45;&gt;ORM</title>
+<path fill="none" stroke="#60788b" d="M233.28,-402.5C248.9,-398.41 260,-395.5 260,-395.5 260,-395.5 737,-356.5 737,-356.5 737,-356.5 769.03,-233.94 782.81,-181.18"/>
+<polygon fill="#60788b" stroke="#60788b" points="785.03,-181.68 784.48,-174.81 780.63,-180.53 785.03,-181.68"/>
+</g>
+<!-- Strategy -->
+<g id="node13" class="node">
+<title>Strategy</title>
+<path fill="#e5f0e9" stroke="#60876c" d="M476.5,-349.5C476.5,-349.5 321.5,-349.5 321.5,-349.5 315.5,-349.5 309.5,-343.5 309.5,-337.5 309.5,-337.5 309.5,-321.5 309.5,-321.5 309.5,-315.5 315.5,-309.5 321.5,-309.5 321.5,-309.5 476.5,-309.5 476.5,-309.5 482.5,-309.5 488.5,-315.5 488.5,-321.5 488.5,-321.5 488.5,-337.5 488.5,-337.5 488.5,-343.5 482.5,-349.5 476.5,-349.5"/>
+<text text-anchor="middle" x="399" y="-333.1" font-family="Arial" font-size="13.00">AnswerEvaluationStrategy</text>
+<text text-anchor="middle" x="399" y="-319.1" font-family="Arial" font-size="13.00">MC / TF / Text strategies</text>
+</g>
+<!-- Gameplay&#45;&gt;Strategy -->
+<g id="edge11" class="edge">
+<title>Gameplay&#45;&gt;Strategy</title>
+<path fill="none" stroke="#60788b" d="M399,-402.5C399,-388.27 399,-370.69 399,-356.47"/>
+<polygon fill="#60788b" stroke="#60788b" points="401.28,-356.28 399,-349.78 396.73,-356.28 401.28,-356.28"/>
+</g>
+<!-- Gameplay&#45;&gt;ORM -->
+<g id="edge16" class="edge">
+<title>Gameplay&#45;&gt;ORM</title>
+<path fill="none" stroke="#60788b" d="M508.52,-402.5C525.75,-398.41 538,-395.5 538,-395.5 538,-395.5 767,-381.5 767,-381.5 767,-381.5 781,-238.98 786.66,-181.3"/>
+<polygon fill="#60788b" stroke="#60788b" points="788.94,-181.4 787.31,-174.7 784.41,-180.95 788.94,-181.4"/>
+</g>
+<!-- Stats -->
+<g id="node14" class="node">
+<title>Stats</title>
+<path fill="#e5f0e9" stroke="#60876c" d="M716,-356.5C716,-356.5 518,-356.5 518,-356.5 512,-356.5 506,-350.5 506,-344.5 506,-344.5 506,-314.5 506,-314.5 506,-308.5 512,-302.5 518,-302.5 518,-302.5 716,-302.5 716,-302.5 722,-302.5 728,-308.5 728,-314.5 728,-314.5 728,-344.5 728,-344.5 728,-350.5 722,-356.5 716,-356.5"/>
+<text text-anchor="middle" x="617" y="-340.1" font-family="Arial" font-size="13.00">profile_statistics</text>
+<text text-anchor="middle" x="617" y="-326.1" font-family="Arial" font-size="13.00">Completed attempts · mean score</text>
+<text text-anchor="middle" x="617" y="-312.1" font-family="Arial" font-size="13.00">Best categories (saved metadata)</text>
+</g>
+<!-- Account&#45;&gt;Stats -->
+<g id="edge12" class="edge">
+<title>Account&#45;&gt;Stats</title>
+<path fill="none" stroke="#60788b" d="M656.67,-402.5C649.9,-390.2 641.75,-375.41 634.6,-362.44"/>
+<polygon fill="#60788b" stroke="#60788b" points="636.53,-361.22 631.4,-356.63 632.54,-363.42 636.53,-361.22"/>
+</g>
+<!-- Account&#45;&gt;ORM -->
+<g id="edge17" class="edge">
+<title>Account&#45;&gt;ORM</title>
+<path fill="none" stroke="#60788b" d="M743.78,-402.39C773.93,-391.57 802,-381.5 802,-381.5 802,-381.5 802,-216.5 802,-216.5 802,-216.5 797.79,-197.4 794.16,-180.93"/>
+<polygon fill="#60788b" stroke="#60788b" points="796.38,-180.42 792.76,-174.57 791.94,-181.4 796.38,-180.42"/>
+</g>
+<!-- Ranking&#45;&gt;ORM -->
+<g id="edge18" class="edge">
+<title>Ranking&#45;&gt;ORM</title>
+<path fill="none" stroke="#60788b" d="M895.16,-395.27C870.28,-339.54 820.76,-228.63 799.31,-180.58"/>
+<polygon fill="#60788b" stroke="#60788b" points="801.32,-179.51 796.59,-174.5 797.16,-181.37 801.32,-179.51"/>
+</g>
+<!-- Password&#45;&gt;ORM -->
+<g id="edge23" class="edge">
+<title>Password&#45;&gt;ORM</title>
+<path fill="none" stroke="#60788b" d="M1108.74,-402.27C1038.84,-348.76 881,-227.93 816.87,-178.84"/>
+<polygon fill="#60788b" stroke="#60788b" points="817.87,-176.74 811.33,-174.59 815.1,-180.35 817.87,-176.74"/>
+</g>
+<!-- Mail -->
+<g id="node17" class="node">
+<title>Mail</title>
+<path fill="#eef5fa" stroke="#54758e" d="M1761.5,-347.5C1761.5,-347.5 1530.5,-347.5 1530.5,-347.5 1524.5,-347.5 1518.5,-341.5 1518.5,-335.5 1518.5,-335.5 1518.5,-323.5 1518.5,-323.5 1518.5,-317.5 1524.5,-311.5 1530.5,-311.5 1530.5,-311.5 1761.5,-311.5 1761.5,-311.5 1767.5,-311.5 1773.5,-317.5 1773.5,-323.5 1773.5,-323.5 1773.5,-335.5 1773.5,-335.5 1773.5,-341.5 1767.5,-347.5 1761.5,-347.5"/>
+<text text-anchor="middle" x="1646" y="-326.1" font-family="Arial" font-size="13.00">Azure Communication Services / SMTP</text>
+</g>
+<!-- Password&#45;&gt;Mail -->
+<g id="edge24" class="edge">
+<title>Password&#45;&gt;Mail</title>
+<path fill="none" stroke="#60788b" d="M1243.85,-402.5C1259.72,-398.41 1271,-395.5 1271,-395.5 1271,-395.5 1514,-356.5 1514,-356.5 1514,-356.5 1531.02,-353.15 1552.84,-348.85"/>
+<polygon fill="#60788b" stroke="#60788b" points="1553.49,-351.04 1559.43,-347.55 1552.61,-346.58 1553.49,-351.04"/>
+<text text-anchor="middle" x="1445.5" y="-373.5" font-family="Arial" font-size="10.00">reset email</text>
+</g>
+<!-- QA&#45;&gt;ORM -->
+<g id="edge19" class="edge">
+<title>QA&#45;&gt;ORM</title>
+<path fill="none" stroke="#60788b" d="M1494.24,-409.49C1610.08,-388.16 1782,-356.5 1782,-356.5 1782,-356.5 1782,-302.5 1782,-302.5 1782,-302.5 1178.47,-214.37 912.44,-175.52"/>
+<polygon fill="#60788b" stroke="#60788b" points="912.59,-173.25 905.83,-174.56 911.93,-177.75 912.59,-173.25"/>
+</g>
+<!-- Factory -->
+<g id="node12" class="node">
+<title>Factory</title>
+<path fill="#e5f0e9" stroke="#60876c" d="M414.5,-273.5C414.5,-273.5 207.5,-273.5 207.5,-273.5 201.5,-273.5 195.5,-267.5 195.5,-261.5 195.5,-261.5 195.5,-245.5 195.5,-245.5 195.5,-239.5 201.5,-233.5 207.5,-233.5 207.5,-233.5 414.5,-233.5 414.5,-233.5 420.5,-233.5 426.5,-239.5 426.5,-245.5 426.5,-245.5 426.5,-261.5 426.5,-261.5 426.5,-267.5 420.5,-273.5 414.5,-273.5"/>
+<text text-anchor="middle" x="311" y="-257.1" font-family="Arial" font-size="13.00">QuestionFactory</text>
+<text text-anchor="middle" x="311" y="-243.1" font-family="Arial" font-size="13.00">Simple Factory · question subtypes</text>
+</g>
+<!-- Facade&#45;&gt;Factory -->
+<g id="edge10" class="edge">
+<title>Facade&#45;&gt;Factory</title>
+<path fill="none" stroke="#60788b" d="M228.59,-309.44C243.23,-299.68 261.18,-287.72 276.58,-277.45"/>
+<polygon fill="#60788b" stroke="#60788b" points="277.98,-279.25 282.13,-273.75 275.46,-275.46 277.98,-279.25"/>
+</g>
+<!-- Facade&#45;&gt;ORM -->
+<g id="edge20" class="edge">
+<title>Facade&#45;&gt;ORM</title>
+<path fill="none" stroke="#60788b" d="M273.93,-309.47C289.34,-305.5 301,-302.5 301,-302.5 301,-302.5 435,-273.5 435,-273.5 435,-273.5 630.04,-209.59 730.58,-176.64"/>
+<polygon fill="#60788b" stroke="#60788b" points="731.3,-178.8 736.77,-174.62 729.88,-174.48 731.3,-178.8"/>
+</g>
+<!-- Factory&#45;&gt;ORM -->
+<g id="edge21" class="edge">
+<title>Factory&#45;&gt;ORM</title>
+<path fill="none" stroke="#60788b" d="M406.87,-233.45C491.33,-216.66 613.56,-192.37 696.88,-175.81"/>
+<polygon fill="#60788b" stroke="#60788b" points="697.38,-178.03 703.32,-174.53 696.5,-173.57 697.38,-178.03"/>
+</g>
+<!-- Stats&#45;&gt;ORM -->
+<g id="edge22" class="edge">
+<title>Stats&#45;&gt;ORM</title>
+<path fill="none" stroke="#60788b" d="M643.5,-302.16C677.31,-268.54 735.19,-211 766.8,-179.57"/>
+<polygon fill="#60788b" stroke="#60788b" points="768.63,-180.96 771.64,-174.76 765.42,-177.73 768.63,-180.96"/>
+</g>
+<!-- DB -->
+<g id="node16" class="node">
+<title>DB</title>
+<path fill="#d9e8f1" stroke="#54758e" d="M910.5,-101.21C910.5,-105.92 856.04,-109.75 789,-109.75 721.96,-109.75 667.5,-105.92 667.5,-101.21 667.5,-101.21 667.5,-24.29 667.5,-24.29 667.5,-19.58 721.96,-15.75 789,-15.75 856.04,-15.75 910.5,-19.58 910.5,-24.29 910.5,-24.29 910.5,-101.21 910.5,-101.21"/>
+<path fill="none" stroke="#54758e" d="M910.5,-101.21C910.5,-96.49 856.04,-92.66 789,-92.66 721.96,-92.66 667.5,-96.49 667.5,-101.21"/>
+<text text-anchor="middle" x="789" y="-80.35" font-family="Arial" font-size="13.00">MySQL 8.4</text>
+<text text-anchor="middle" x="789" y="-66.35" font-family="Arial" font-size="13.00">Persistent production data</text>
+<text text-anchor="middle" x="789" y="-52.35" font-family="Arial" font-size="13.00">Saved attempts · category snapshots</text>
+<text text-anchor="middle" x="789" y="-38.35" font-family="Arial" font-size="13.00">Recovery limits</text>
+</g>
+<!-- ORM&#45;&gt;DB -->
+<g id="edge14" class="edge">
+<title>ORM&#45;&gt;DB</title>
+<path fill="none" stroke="#60788b" d="M789,-138.24C789,-131.83 789,-124.19 789,-116.27"/>
+<polygon fill="#60788b" stroke="#60788b" points="791.28,-116.08 789,-109.58 786.73,-116.08 791.28,-116.08"/>
+</g>
+</g>
 </svg>

@@ -351,10 +351,12 @@ class QuizAttemptViewSet(viewsets.GenericViewSet):
             raise ValidationError({"quiz": "This quiz has no questions to play."})
         now = timezone.now()
         limit = quiz.time_limit_seconds
+        category = quiz.category
         attempt = QuizAttempt.objects.create(
             quiz=quiz,
             user=session_profile(request),  # None for guests; history lists only linked attempts
             quiz_title=quiz.title,
+            category_snapshot={"id": category.pk, "name": category.name} if category else None,
             quiz_version=quiz_version_key(question_ids),
             player_name=serializer.validated_data.get("player_name", "Guest"),
             owner_token=session_owner_token(request),

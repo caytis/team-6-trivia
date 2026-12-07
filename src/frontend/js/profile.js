@@ -15,13 +15,23 @@ function showProfile(user) {
     els.input.value = user.display_name;
 }
 
+function showStatistics(stats) {
+    document.getElementById("stats-attempts").textContent = String(stats.attempt_count);
+    document.getElementById("stats-average").textContent = stats.average_percent === null
+        ? "Not available yet" : `${stats.average_percent}% (${stats.scored_attempt_count} scored ${stats.scored_attempt_count === 1 ? "attempt" : "attempts"})`;
+    document.getElementById("stats-best").textContent = stats.best_categories.length
+        ? stats.best_categories.map(category => `${category.name}: ${category.average_percent}% (${category.attempt_count} ${category.attempt_count === 1 ? "attempt" : "attempts"})`).join("; ")
+        : "Not available yet";
+}
+
 async function loadProfile() {
     for (const el of [els.guest, els.loadError, els.card]) el.classList.add("hidden");
     els.status.classList.remove("hidden");
     try {
-        const { user } = await authApi.profile();
+        const { user, statistics } = await authApi.profile();
         els.status.classList.add("hidden");
         showProfile(user);
+        showStatistics(statistics);
         els.card.classList.remove("hidden");
     } catch (error) {
         els.status.classList.add("hidden");

@@ -544,6 +544,8 @@ class QuizAttempt(models.Model):
     # Set only when the attempt was started while signed in. Guest attempts stay unlinked.
     user = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name="quiz_attempts")
     quiz_title = models.CharField(max_length=255, blank=True, default="")  # title when the attempt started
+    # Saved category identity and label; never look up the quiz’s current category for history.
+    category_snapshot = models.JSONField(null=True, blank=True, default=None)
     # Which version of the quiz was played (quiz_version_key of its question IDs when the attempt started).
     quiz_version = models.CharField(max_length=16, blank=True, default="", db_index=True)
     player_name = models.CharField(max_length=150, default="Guest")

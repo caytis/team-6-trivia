@@ -265,3 +265,55 @@ test('TC-PRO-UI-006 markup in a display name is shown as text and another user\'
   await a.context().close();
   await b.context().close();
 });
+
+// Profile statistics use the real saved history and never another account's results.
+test('TC-STAT-UI-001 new profile and guest statistics states', async ({ page }) => {
+  await page.goto('/profile.html');
+  await expect(page.locator('#profile-guest')).toBeVisible();
+  await expect(page.locator('#stats-attempts')).toBeHidden();
+  await register(page, unique());
+  await page.goto('/profile.html');
+  await expect(page.locator('#stats-attempts')).toHaveText('0');
+  await expect(page.locator('#stats-average')).toHaveText('Not available yet');
+  await expect(page.locator('#stats-best')).toHaveText('Not available yet');
+  await expect(page.getByRole('link', { name: 'Browse quizzes', exact: true })).toHaveAttribute('href', 'browse.html');
+});
+
+test('TC-STAT-UI-002 refresh, differently sized retakes, and private totals', async ({ page, browser, catalog }) => {
+  await register(page, unique());
+  await playViaApi(page, catalog.mixed.id, { MULTIPLE_CHOICE: 'Rome', TRUE_FALSE: 'true', FILL_IN_THE_BLANK: 'wrong' });
+  await page.goto('/profile.html');
+  await expect(page.locator('#stats-average')).toHaveText('0% (1 scored attempt)');
+  await playViaApi(page, catalog.other.id);
+  await playViaApi(page, catalog.other.id);
+  await page.reload();
+  await expect(page.locator('#stats-attempts')).toHaveText('3');
+  await expect(page.locator('#stats-average')).toHaveText('67% (3 scored attempts)');
+  await expect(page.locator('#stats-best')).toHaveText('UI Geography: 100% (2 attempts)');
+  const context = await browser.newContext();
+  try {
+    const second = await context.newPage();
+    await register(second, unique());
+    await second.goto('/profile.html');
+    await expect(second.locator('#stats-attempts')).toHaveText('0');
+    await expect(second.locator('#stats-best')).toHaveText('Not available yet');
+  } finally { await context.close(); }
+});
+
+test('TC-STAT-UI-003 loading, failed request and retry without fabricated statistics', async ({ page }) => {
+  await register(page, unique());
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route('**/api/auth/profile/', async route => {
+    await gate;
+    await route.fulfill({ status: 503, body: 'Unavailable' });
+  }, { times: 1 });
+  await page.goto('/profile.html');
+  await expect(page.locator('#profile-status')).toContainText('Loading');
+  await expect(page.locator('#stats-attempts')).toBeHidden();
+  release();
+  await expect(page.locator('#profile-load-error')).toBeVisible();
+  await expect(page.locator('#stats-average')).toBeHidden();
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await expect(page.locator('#stats-attempts')).toHaveText('0');
+});
